@@ -1,6 +1,6 @@
 /* 離線快取（v21）：第一次開啟時把整個工具存進裝置，之後沒有網路也能開，而且一點就開。
    ★ 每次更新程式或圖片，都要把下面的 VERSION 改掉（例如 v21 → v22），裝置才會抓新版。 */
-const VERSION='v76';
+const VERSION='v77';
 const CACHE='calm-monster-'+VERSION;
 const FILES=[
   './',
@@ -22,6 +22,7 @@ const FILES=[
   'css/print.css',
   'css/cansay.css',
   'css/words.css',
+  'css/mediate.css',
   'css/phone.css',
   'js/data.js',
   'js/family.js',
@@ -59,6 +60,7 @@ const FILES=[
   'js/print.js',
   'js/cansay.js',
   'js/words.js',
+  'js/mediate.js',
   'img/yard_house.webp',
   'img/yard_bg_summer.webp',
   'img/yard_bg_autumn.webp',
