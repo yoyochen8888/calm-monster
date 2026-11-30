@@ -1,0 +1,27 @@
+/* v82：小遊戲共通結束卡。遊戲可以 Q 彈（冷靜流程不會出現這張卡）。 */
+.gend-bg{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:var(--t-sp-4);
+  background:color-mix(in srgb,var(--t-ink) 34%,transparent);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  animation:gendFade .25s ease}
+.gend{width:100%;max-width:400px;max-height:92vh;overflow:auto;text-align:center;color:var(--t-ink);
+  background:var(--t-card);border-radius:var(--t-r-l);padding:var(--t-sp-5) var(--t-sp-5) var(--t-sp-5);
+  box-shadow:inset 0 2px 0 var(--t-rim),0 var(--t-thick) 0 var(--t-line-2),0 22px 30px -12px var(--t-drop);
+  animation:gendPop .5s var(--t-boing)}
+.gend-top{display:inline-flex;align-items:center;gap:var(--t-sp-2);padding:var(--t-sp-1) var(--t-sp-4) var(--t-sp-1) var(--t-sp-2);
+  background:var(--t-butter-l);border-radius:var(--t-r-pill);box-shadow:inset 0 2px 0 var(--t-rim),0 3px 0 var(--t-butter)}
+.gend-top b{font-size:var(--t-fs-l)}
+.gend-hero{display:flex;justify-content:center;min-height:96px;margin:var(--t-sp-3) 0 var(--t-sp-1);animation:gendHop .7s var(--t-boing) .25s backwards}
+.gend-say{position:relative;margin:var(--t-sp-2) auto var(--t-sp-3);padding:var(--t-sp-4) var(--t-sp-4) var(--t-sp-3);text-align:left;
+  background:var(--t-paper);border-radius:var(--t-r-m);font-size:var(--t-fs-s);line-height:1.7;
+  box-shadow:inset 0 2px 0 var(--t-rim),0 3px 0 var(--t-line-2)}
+.gend-say small{position:absolute;top:-11px;left:var(--t-sp-4);padding:2px var(--t-sp-3);border-radius:var(--t-r-pill);
+  background:var(--t-mint-l);font-size:var(--t-fs-xs);font-weight:700;box-shadow:0 2px 0 var(--t-mint)}
+.gend-what{margin:var(--t-sp-2) 0;font-size:var(--t-fs-l);line-height:1.6;font-weight:700;text-wrap:balance}
+.gend-star{display:inline-flex;align-items:center;gap:var(--t-sp-1);margin:var(--t-sp-1) 0 var(--t-sp-4);padding:var(--t-sp-1) var(--t-sp-4) var(--t-sp-1) var(--t-sp-2);
+  border-radius:var(--t-r-pill);background:var(--t-butter-l);font-size:var(--t-fs-s);font-weight:700}
+.gend-star.gend-done{padding:var(--t-sp-1) var(--t-sp-4);background:var(--t-line);color:var(--t-ink-soft);font-weight:400}
+.gend-row{display:flex;gap:var(--t-sp-3);justify-content:center;flex-wrap:wrap}
+.gend-calm{margin-top:var(--t-sp-3)}
+@keyframes gendFade{from{opacity:0}to{opacity:1}}
+@keyframes gendPop{0%{opacity:0;transform:translateY(18px) scale(.9)}60%{opacity:1}100%{transform:none}}
+@keyframes gendHop{0%{transform:translateY(10px) scale(.85);opacity:0}100%{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.gend,.gend-bg,.gend-hero{animation:none}}
