@@ -14,8 +14,8 @@
    - 使用者已同意由 Claude 直接合併，合併後把成果給使用者看。
 6. 一版只做一件事（使用者偏好一版一版做）。
 
-## 載入順序（v79）
-程式：data → family → art → icons → core → calm-flow → home → records → games → corners → corners2 → parent → ambient → intro → wish → review → joy → clues → adult2 → emo4 → emo8 → emo12 → emo14 → flow2 → co2 → flow3 → solve → games2 → icons2 → ico3d → learn2 → review3 → yard → season → print → cansay → words → mediate → weekneed → backup → main
+## 載入順序（v80）
+程式：data → family → art → icons → core → calm-flow → home → records → games → corners → corners2 → parent → ambient → intro → wish → review → joy → clues → adult2 → emo4 → emo8 → emo12 → emo14 → flow2 → co2 → flow3 → solve → games2 → icons2 → ico3d → emo3d → learn2 → review3 → yard → season → print → cansay → words → mediate → weekneed → backup → main
 樣式：tokens → style → clay → corners2 → games2 → adult2 → flow2 → co2 → flow3 → solve → learn2 → review3 → season → print → cansay → words → mediate → ico3d → phone（phone 永遠最後）
 
 - 後面的檔案用「覆蓋或包住前面的函式」的方式加功能（例如 `const _old=renderX; renderX=function(){...}`）。新功能優先開新檔，不大改舊檔，方便單獨拿掉。
@@ -41,6 +41,7 @@
 - `js/yard.js` 2.5D 院子與主角；`js/season.js` 四季；`js/corners.js`、`js/corners2.js` 小角落；`pond/` 全螢幕軟陶魚池
 - `js/icons.js`、`js/icons2.js` 自己畫的黏土圖示（`CICO`、`clayIcon()`）
 - `js/ico3d.js`（v79）3D 黏土圖示：包住 `clayIcon()`，`img/ico/{名稱}.webp` 有就用圖（`ICO3D`、`ICO3D_ALIAS`）；冷靜流程大圖會動的（推牆、營火、烏龜縮頭）維持程式畫；底部導覽、上方按鈕、🆘 也換。新圖示用 `tools/icon_cut.py` 切。**原本寫 `xxx svg{width…}` 的樣式，要在 `css/ico3d.css` 補一條 `.ico3d` 的**
+- `js/emo3d.js`（v80）畫面上的 emoji 自動換成 3D 圖示（`EMO3D` 對照表、MutationObserver）；只改畫面，資料裡的 emoji 不動。**有程式會讀畫面文字再改的地方要加進 `emo3dSkip()`**（例如遊戲按鈕標題 `GAME_ICO`）；不想被換的元素加 `.no-emo3d`
 
 ## 設計原則（改文字和畫面前先對照）
 - **鼓勵用描述的，不用評價的**：工具自己不說「好棒、好乖、好聰明、了不起、好厲害、好孩子、好專心、好認真、很善良」。這些字只能出現在「盡量避免」的說明裡。
