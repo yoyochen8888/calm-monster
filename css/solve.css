@@ -1,0 +1,13 @@
+/* v73 解決辦法卡：大圖示＋短句，看圖就能選（冷靜流程裡不彈、不閃） */
+.scards{display:grid;gap:var(--t-sp-3);grid-template-columns:repeat(3,minmax(0,1fr));margin:var(--t-sp-3) 0 var(--t-sp-2)}
+.scards.n1{grid-template-columns:minmax(0,220px);justify-content:center}
+.scards.n2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:440px;margin-left:auto;margin-right:auto}
+.scards.n4{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:700px){.scards.n4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.scard{display:flex;flex-direction:column;align-items:center;gap:var(--t-sp-1);padding:var(--t-sp-3) var(--t-sp-2);min-height:112px}
+.scard .scico{display:block;line-height:0;font-style:normal}
+.scard b{font-size:var(--t-fs-m);line-height:1.35;font-weight:600;color:var(--t-ink)}
+/* 冷靜流程裡：選了只換顏色，不放大、不彈 */
+#actArea .scard,#actArea .scard:hover{transform:none;transition:background-color .3s var(--t-soften),border-color .3s var(--t-soften)}
+/* 情緒紀錄裡的一行 */
+.svline{color:var(--t-ink)}
