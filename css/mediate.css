@@ -1,0 +1,7 @@
+/* v77 兩個孩子吵起來：四步 */
+.medbox .medsafe{background:var(--t-coral-l);border-radius:var(--t-r-s);padding:var(--t-sp-2) var(--t-sp-3);font-weight:500}
+.medbox .medsteps{margin:var(--t-sp-2) 0;padding-left:1.4em;line-height:1.7}
+.medbox .medsteps li{margin-bottom:var(--t-sp-2)}
+.medbox .medsteps b{display:block;color:var(--t-accent)}
+.medbox .medno{background:var(--t-butter-l);border-radius:var(--t-r-s);padding:var(--t-sp-2) var(--t-sp-3);font-size:var(--t-fs-s)}
+#medDrawer{margin-top:var(--t-sp-2)}
