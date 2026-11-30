@@ -12,23 +12,18 @@
       長按不會跳出選字、輸入時畫面不會自己放大。
    ========================================================= */
 :root{
-  /* 色彩：奶油米底、深咖啡字，不用純黑純白 */
-  --bg:#FDFBF7; --card:#FFFCF4; --paper:#FFFDF8;
-  --ink:#5C4A3D; --soft:#756353; --line:#EEE3CF; --line-2:#E3D3B8;
-  /* 低飽和的面色＋各自的「厚度」顏色（同色系深一階） */
-  --mint:#A8DCC5;   --mint-d:#7DBFA3;   --mint-l:#E6F5EE;
-  --butter:#FBE3A0; --butter-d:#E3C266; --butter-l:#FFF6DA;
-  --coral:#F8B9AE;  --coral-d:#E29486;  --coral-l:#FFEDE8;
-  --sky:#B9DDF2;    --sky-d:#8DBFDD;    --sky-l:#EAF5FC;
-  --lilac:#D9CCEF;  --lilac-d:#B6A3D9;  --lilac-l:#F4EEFA;
-  --accent:#3F7F68; --accent-2:var(--mint-l); --warn:#E88A7C;
-  --r:26px;
-  /* 黏土的光影 */
-  --rim:rgba(255,255,255,.78);          /* 上緣亮邊 */
-  --drop:rgba(140,105,70,.20);          /* 落在桌面的柔影 */
-  /* 動態曲線 */
-  --boing:cubic-bezier(.34,1.56,.64,1); /* 平常：Q 彈 */
-  --soften:cubic-bezier(.25,.8,.3,1);   /* 冷靜流程：慢慢停下來，不彈 */
+  /* v81：這些舊名字全部指向 tokens.css，數值只在 tokens.css 改一次就好 */
+  --bg:var(--t-bg); --card:var(--t-card); --paper:var(--t-paper);
+  --ink:var(--t-ink); --soft:var(--t-ink-soft); --line:var(--t-line); --line-2:var(--t-line-2);
+  --mint:var(--t-mint);     --mint-d:var(--t-mint-d);     --mint-l:var(--t-mint-l);
+  --butter:var(--t-butter); --butter-d:var(--t-butter-d); --butter-l:var(--t-butter-l);
+  --coral:var(--t-coral);   --coral-d:var(--t-coral-d);   --coral-l:var(--t-coral-l);
+  --sky:var(--t-sky);       --sky-d:var(--t-sky-d);       --sky-l:var(--t-sky-l);
+  --lilac:var(--t-lilac);   --lilac-d:var(--t-lilac-d);   --lilac-l:var(--t-lilac-l);
+  --accent:var(--t-accent); --accent-2:var(--t-mint-l); --warn:var(--t-warn);
+  --r:var(--t-r-l);
+  --rim:var(--t-rim); --drop:var(--t-drop);
+  --boing:var(--t-boing); --soften:var(--t-soften);
 }
 
 /* ---------- 底色與字 ---------- */
@@ -59,7 +54,7 @@ button:focus:not(:focus-visible){outline:none}
    --face 面色、--edge 厚度色、--thick 厚度、--sink 沉下去多少
    ========================================================= */
 .btn,.pick,.hm,.wx,.lv,.need,.moods button,.chip,.speak,.sos,.bigtap,.lemon,.tap,.hold{
-  --thick:6px; --sink:0px; --face:var(--paper); --edge:var(--line-2);
+  --thick:var(--t-thick); --sink:0px; --face:var(--paper); --edge:var(--line-2);
   --clay:inset 0 2px 0 var(--rim),
          0 calc(var(--thick) - var(--sink)) 0 var(--edge),
          0 calc(var(--thick) - var(--sink) + 8px) 14px -6px var(--drop);
@@ -92,9 +87,9 @@ button:focus:not(:focus-visible){outline:none}
 /* ---------- 卡片：一大塊厚厚的底板 ---------- */
 .card{
   background:var(--card);
-  border:0;border-radius:32px;
+  border:0;border-radius:var(--t-r-l);
   padding:28px 22px;
-  box-shadow:inset 0 2px 0 var(--rim),0 6px 0 var(--line-2),0 18px 26px -10px var(--drop);
+  box-shadow:inset 0 2px 0 var(--rim),0 var(--t-thick) 0 var(--line-2),0 18px 26px -10px var(--drop);
 }
 .step{animation:clayPop .45s var(--boing)}
 @keyframes clayPop{
@@ -108,11 +103,11 @@ button:focus:not(:focus-visible){outline:none}
   --face:var(--mint); --edge:var(--mint-d);
   background-image:none;
   color:var(--ink);font-weight:700;
-  border:0;border-radius:999px;
+  border:0;border-radius:var(--t-r-pill);
   min-height:48px;padding:13px 26px;
   white-space:nowrap;
 }
-.btn.small{--thick:4px;min-height:44px;padding:9px 18px;font-size:.95rem}
+.btn.small{--thick:4px;min-height:44px;padding:9px 18px;font-size:var(--t-fs-s)}
 .btn.ghost{--face:var(--paper);--edge:var(--line-2);background-image:none;color:var(--ink);border:0;box-shadow:var(--clay)}
 .btn.starbtn{--face:var(--butter);--edge:var(--butter-d)}
 .btn[disabled]{opacity:.5;filter:saturate(.35)}
@@ -120,11 +115,11 @@ button:focus:not(:focus-visible){outline:none}
 
 /* ---------- 選擇卡（圖鑑、怪獸、主角、遊戲） ---------- */
 .pick{
-  border:3px solid transparent;border-radius:28px;
+  border:3px solid transparent;border-radius:var(--t-r-l);
   padding:16px 10px 14px;
 }
 .pick.sel{--face:var(--mint-l);--edge:var(--mint-d);border-color:var(--mint-d)}
-.pick b{font-size:1.18rem;color:var(--ink)}
+.pick b{font-size:var(--t-fs-l);color:var(--ink)}
 .pick span{color:var(--soft)}
 .pick:disabled{opacity:.55}
 .alb .pick{padding:12px 6px}
@@ -188,12 +183,12 @@ button:focus:not(:focus-visible){outline:none}
 .tap{--thick:5px;border:3px solid var(--line)}
 .tap.done{--face:var(--mint);--edge:var(--mint-d);border-color:var(--mint-d);color:var(--ink)}
 /* 練習表的格子不是按鈕，是可以打勾的小框 */
-.cell{background:var(--paper);border:2px solid var(--line-2);border-radius:12px;box-shadow:0 3px 0 var(--line-2)}
+.cell{background:var(--paper);border:2px solid var(--line-2);border-radius:var(--t-r-s);box-shadow:0 3px 0 var(--line-2)}
 .cell.done{background:var(--mint);border-color:var(--mint-d);color:var(--ink);box-shadow:0 3px 0 var(--mint-d)}
 .cell.today{border-color:var(--butter-d)}
 
 /* ---------- 小標籤按鈕 ---------- */
-.chip{--thick:4px;border:3px solid transparent;border-radius:999px;font-weight:500;min-height:44px;padding:8px 16px;color:var(--ink)}
+.chip{--thick:4px;border:3px solid transparent;border-radius:var(--t-r-pill);font-weight:500;min-height:44px;padding:8px 16px;color:var(--ink)}
 .chip.sel{--face:var(--mint-l);--edge:var(--mint-d);border-color:var(--mint-d)}
 .homelinks .chip{min-height:42px}
 .rvchip,.wishset{min-height:0}
@@ -254,15 +249,15 @@ button:focus:not(:focus-visible){outline:none}
   left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));
   max-width:760px;margin:0 auto;
   background:var(--paper);
-  border:0;border-radius:30px;
+  border:0;border-radius:var(--t-r-l);
   padding:7px;gap:4px;
   box-shadow:inset 0 2px 0 var(--rim),0 6px 0 var(--line-2),0 16px 28px -8px rgba(140,105,70,.28);
 }
 .tabbar button{
-  border-radius:23px;color:var(--soft);min-height:56px;padding:5px 0 4px;
+  border-radius:calc(var(--t-r-l) - 7px);color:var(--soft);min-height:56px;padding:5px 0 4px;
   transition:background-color .2s,box-shadow .2s,transform .2s var(--boing);
 }
-.tabbar button span{font-weight:700;font-size:.78rem;letter-spacing:.04em}
+.tabbar button span{font-weight:700;font-size:var(--t-fs-xs);letter-spacing:.04em}
 .tabbar button:active{transform:scale(.94)}
 .tabbar button.on{color:var(--ink);background:var(--butter-l);box-shadow:inset 0 3px 0 rgba(170,130,60,.16),inset 0 0 0 2px var(--butter)}
 .tabbar button.on .navico{transform:scale(1.1);transition:transform .3s var(--boing)}
