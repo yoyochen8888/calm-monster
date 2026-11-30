@@ -14,8 +14,8 @@
    - 使用者已同意由 Claude 直接合併，合併後把成果給使用者看。
 6. 一版只做一件事（使用者偏好一版一版做）。
 
-## 載入順序（v77）
-程式：data → family → art → icons → core → calm-flow → home → records → games → corners → corners2 → parent → ambient → intro → wish → review → joy → clues → adult2 → emo4 → emo8 → emo12 → emo14 → flow2 → co2 → flow3 → solve → games2 → icons2 → learn2 → review3 → yard → season → print → cansay → words → mediate → backup → main
+## 載入順序（v78）
+程式：data → family → art → icons → core → calm-flow → home → records → games → corners → corners2 → parent → ambient → intro → wish → review → joy → clues → adult2 → emo4 → emo8 → emo12 → emo14 → flow2 → co2 → flow3 → solve → games2 → icons2 → learn2 → review3 → yard → season → print → cansay → words → mediate → weekneed → backup → main
 樣式：tokens → style → clay → corners2 → games2 → adult2 → flow2 → co2 → flow3 → solve → learn2 → review3 → season → print → cansay → words → mediate → phone（phone 永遠最後）
 
 - 後面的檔案用「覆蓋或包住前面的函式」的方式加功能（例如 `const _old=renderX; renderX=function(){...}`）。新功能優先開新檔，不大改舊檔，方便單獨拿掉。
@@ -35,6 +35,7 @@
 - `js/cansay.js`「我可以說」卡（v75）：全螢幕大圖＋一句話，`openCanSay()`；入口在 🆘 冷靜完、結果頁、工具箱，任何 `[data-cansay]` 按鈕都會打開；列印包有一頁
 - `js/words.js` 大人的話（v76）：提示列輪替 `CUE_SWAP`（`store.cueIdx`）、`SAY_SWAP` 補三組、回顧五句話
 - `js/mediate.js` 兩個孩子吵起來：四步（v77）：`mediateHtml()`；給大人抽屜、回顧換位（跟小朋友）、列印情境卡 `grab`
+- `js/weekneed.js` 週摘要加「我原本想要」、用過的辦法、跟小朋友有關的次數（v78），包住 `reviewHtml`、`reviewText`
 - `js/clues.js` 三條線索、詞彙、工具箱、猜猜是誰、三小步
 - `js/co2.js` 陪伴模式；`js/learn2.js` 學習區、求助；`js/print.js` 列印測試包
 - `js/yard.js` 2.5D 院子與主角；`js/season.js` 四季；`js/corners.js`、`js/corners2.js` 小角落；`pond/` 全螢幕軟陶魚池
