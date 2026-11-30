@@ -1,0 +1,5 @@
+
+# 測試截圖不要放進 repo
+/*.png
+/*.jpg
+shots/
