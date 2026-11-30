@@ -1,7 +1,8 @@
 :root{
-  --bg:#FFF8EE; --card:#FFFFFF; --ink:#3B2F2A; --soft:#75655B; --line:#EFE3D3;
-  --accent:#2F8F83; --accent-2:#E9F5F2; --warn:#F26B5B;
-  --r:22px;
+  /* v81：舊名字指向 tokens.css（clay.css 也一樣） */
+  --bg:var(--t-bg); --card:var(--t-card); --ink:var(--t-ink); --soft:var(--t-ink-soft); --line:var(--t-line);
+  --accent:var(--t-accent); --accent-2:var(--t-mint-l); --warn:var(--t-warn);
+  --r:var(--t-r-l);
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);
@@ -11,7 +12,7 @@ body{min-height:100vh;padding:18px 14px 160px}
 header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
 h1{font-size:1.5rem;white-space:nowrap;margin:0;letter-spacing:.05em}
 h1 small{display:block;font-size:.8rem;color:var(--soft);letter-spacing:0;font-family:"Noto Sans TC",sans-serif;font-weight:400;margin-top:2px}
-.btn{border:0;border-radius:999px;padding:12px 20px;font:inherit;font-size:1.05rem;cursor:pointer;
+.btn{border:0;border-radius:var(--t-r-pill);padding:12px 20px;font:inherit;font-size:1.05rem;cursor:pointer;
   background:var(--accent);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.12);transition:transform .1s}
 .btn:active{transform:translateY(2px);box-shadow:none}
 .btn.ghost{background:var(--t-paper);color:var(--ink);border:2px solid var(--line);box-shadow:none}
@@ -27,7 +28,7 @@ h1 small{display:block;font-size:.8rem;color:var(--soft);letter-spacing:0;font-f
 .g3{grid-template-columns:repeat(3,1fr)}
 .g2{grid-template-columns:repeat(2,1fr)}
 @media(max-width:520px){.g3{grid-template-columns:repeat(2,1fr)}}
-.pick{background:#fff;border:3px solid var(--line);border-radius:20px;padding:14px 8px;cursor:pointer;text-align:center;
+.pick{background:var(--t-paper);border:3px solid var(--line);border-radius:var(--t-r-l);padding:14px 8px;cursor:pointer;text-align:center;
   font:inherit;color:inherit;transition:transform .15s,border-color .15s}
 .pick:hover{transform:translateY(-2px)}
 .pick.sel{border-color:var(--accent);background:var(--accent-2)}
@@ -100,7 +101,7 @@ h1 small{display:block;font-size:.8rem;color:var(--soft);letter-spacing:0;font-f
 .wing.on{background:#B892E8;color:var(--t-paper);transform:scale(1.06)}
 /* chips */
 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:9px 15px;font:inherit;font-size:1rem;cursor:pointer;color:inherit}
+.chip{border:2px solid var(--line);background:var(--t-paper);border-radius:var(--t-r-pill);padding:9px 15px;font:inherit;font-size:var(--t-fs-m);cursor:pointer;color:inherit}
 .chip.sel{border-color:var(--accent);background:var(--accent-2)}
 .sentence{background:#FFF3DF;border-radius:var(--t-r-m);padding:14px;text-align:center;font-size:var(--t-fs-l);line-height:1.7;margin:16px 0}
 .sentence u{text-decoration:none;border-bottom:3px solid #F5A524;padding:0 4px}
@@ -214,7 +215,7 @@ h1 small{display:block;font-size:.8rem;color:var(--soft);letter-spacing:0;font-f
 .cpn input.nm{flex:1}.cpn input.pr{width:70px}
 .case{background:#FFF8EE;border-radius:12px;padding:10px 12px;margin:6px 0}
 .agetbl{width:100%;border-collapse:collapse;font-size:.9rem}.agetbl td{border-bottom:1px dashed var(--line);padding:7px 4px;vertical-align:top;line-height:1.6}.agetbl td:first-child{white-space:nowrap;font-weight:700;color:var(--accent)}
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:25;background:#fff;border-top:2px solid var(--line);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--t-paper);border-top:2px solid var(--line);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
 .tabbar button{flex:1;background:none;border:0;font:inherit;font-size:1.4rem;cursor:pointer;color:var(--soft);padding:4px 0;border-radius:14px}
 .tabbar button span{display:block;font-size:.8rem;margin-top:1px}
 .tabbar button.on{color:var(--accent);background:var(--accent-2)}
@@ -362,14 +363,7 @@ body.quietmode header,body.quietmode .tabbar,body.quietmode #navrow,body.quietmo
 .introcard h2{margin:6px 0 8px;font-size:1.3rem}.introtxt{font-family:"Noto Sans TC",sans-serif;line-height:1.75;text-align:left;font-size:.98rem}
 .introtxt p{margin:6px 0}.introtxt ul{margin:6px 0;padding-left:1.2em}.introtxt li{margin:4px 0}
 .introrow{display:flex;justify-content:center;gap:4px}.introico{font-size:3.4rem;line-height:1.3}
-/* 介面統一（v24）：柔和的陰影和立體感，跟黏土畫風搭配 */
-.card{border-color:#F3E7D6;box-shadow:0 6px 18px rgba(150,110,70,.08)}
-.btn{background:linear-gradient(#3DA898,#2F8F83);box-shadow:0 3px 0 #257166,0 6px 12px rgba(47,143,131,.18)}
-.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #257166}
-.btn.ghost{background:var(--t-paper);box-shadow:0 2px 0 var(--line)}.btn.ghost:active{box-shadow:none}
-.pick{box-shadow:0 3px 0 var(--line)}.pick.sel{box-shadow:0 3px 0 #BFE3DC}
-.chip{box-shadow:0 2px 0 var(--line)}.chip.sel{box-shadow:0 2px 0 #BFE3DC}
-.tabbar{border-top:0;border-radius:22px 22px 0 0;box-shadow:0 -4px 18px rgba(150,110,70,.12)}
+/* v24 的按鈕、卡片光影已由 clay.css 的黏土樣式取代（v81 刪掉舊規則） */
 .navico{display:block;margin:0 auto}.tabbar button.on .navico{transform:scale(1.08)}
 
 /* 情緒夥伴（v25） */
