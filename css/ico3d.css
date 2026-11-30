@@ -1,0 +1,18 @@
+/* v79：3D 黏土圖示 */
+.ico3d{display:inline-block;vertical-align:-.28em;object-fit:contain;-webkit-user-drag:none;user-select:none;pointer-events:none}
+/* 圖片本身有立體光影，不要再加程式圖示用的濾鏡 */
+.ico3d.navico{display:block;margin:0 auto;vertical-align:0}
+.cico.ico3d{overflow:visible}
+.tabbar button.on .ico3d.navico{transform:scale(1.1);transition:transform .3s var(--t-boing)}
+.btnico{margin-right:4px;vertical-align:-.3em}
+.sosico{display:block}
+/* 原本指定「svg」大小的地方，3D 圖片也照著縮放（跟程式圖示一樣大） */
+.hm i .ico3d,.wx i .ico3d{display:block;margin:0 auto}
+.moods button.cmood .ico3d,.gico .ico3d{display:block}
+.mfront .ico3d{width:82%;height:82%}
+.mcard .ico3d{width:80%;height:80%}
+.jbitem>.ico3d{flex:0 0 46px;width:46px;height:46px}
+.pr-ic .ico3d{width:17mm;height:17mm}
+.pr-act i .ico3d{width:26mm;height:26mm}
+@media (max-width:420px){.moods button.cmood .ico3d{width:34px;height:34px}}
+@media (max-width:520px){.gico .ico3d{width:34px;height:34px}#gRoutine .gico .ico3d,#gWatch .gico .ico3d{width:32px;height:32px}.trleg .ico3d{width:26px;height:26px}}
