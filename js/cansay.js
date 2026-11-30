@@ -10,7 +10,7 @@ const CAN_SAY={
   mid:[['我想要有人陪我','hug'],['我想自己靜一靜','tent'],['我還沒玩完','blocks'],['我想輪流','turn'],['請停，我不喜歡','stophand'],['我需要幫忙','hand'],['我要喝口水再回來','cup'],['我想要你聽我說','ear']],
   old:[['我想要有人陪','hug'],['我需要一點空間','tent'],['我現在不想說，冷靜了再說','talk'],['我想要公平','cookie'],['請停，我不喜歡','stophand'],['我需要幫忙','hand'],['我要喝口水再回來','cup'],['我想被聽懂','ear']]
 };
-const CAN_SAY_ADULT='孩子拿這張給你看，先回一句「好，我知道了」，不追問原因。做不到的也先回應：「你還想玩，我知道了。」再說清楚可以怎樣：「再玩一次就收。」';
+const CAN_SAY_ADULT='孩子拿這張給你看，先回一句「好，我知道了」，不追問原因。做不到的也先回應：「你還想玩，我知道了。」再說清楚可以怎樣：「再玩一次就收。」用完就把手機收起來。常用的卡可以印出來放在冷靜角，比一直開手機好。';
 function canSayList(){return CAN_SAY[S.age||'mid']||CAN_SAY.mid}
 const canSayBtn=(label='💬 我可以說')=>`<button class="chip cansay-btn" data-cansay>${label}</button>`;
 

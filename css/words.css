@@ -1,0 +1,6 @@
+/* v76 大人提示列：輪替的「先不要說／可以改說」（小字，不搶孩子的畫面） */
+.adultcue .cueswap{flex-basis:100%;order:3;font-size:var(--t-fs-xs);line-height:1.6;color:var(--t-ink-soft);margin-top:var(--t-sp-1)}
+.adultcue .cueswap s{text-decoration:line-through;text-decoration-color:var(--t-coral-d)}
+.adultcue .cueswap b{color:var(--t-accent);font-weight:600}
+.adultcue{flex-wrap:wrap}
+.swapnote{font-size:var(--t-fs-s);color:var(--t-ink);background:var(--t-butter-l);border-radius:var(--t-r-s);padding:var(--t-sp-2) var(--t-sp-3);margin:var(--t-sp-2) 0}
