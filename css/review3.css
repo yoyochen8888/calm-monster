@@ -1,0 +1,11 @@
+/* v74 一起回顧三問 */
+.rvwho{background:var(--t-mint-l);border-radius:var(--t-r-s);padding:var(--t-sp-3);margin-top:var(--t-sp-2);font-size:var(--t-fs-s);line-height:1.6;text-align:left}
+.rvwho b{color:var(--t-ink)}
+.rvwho small{color:var(--t-ink-soft);margin-left:var(--t-sp-1)}
+.rvwho .chips{justify-content:flex-start;margin:var(--t-sp-2) 0 var(--t-sp-1)}
+.rvwho small:last-child{display:block;margin:var(--t-sp-1) 0 0}
+.rvidk{display:flex;justify-content:center;margin:var(--t-sp-1) 0 var(--t-sp-2)}
+.rvback{font-size:var(--t-fs-l)}
+.rvrep{text-align:center;margin:var(--t-sp-4) 0 var(--t-sp-1)}
+#rvArea .scard b{font-size:var(--t-fs-m)}
+.rvstop{display:flex;justify-content:center;margin-top:var(--t-sp-2)}
