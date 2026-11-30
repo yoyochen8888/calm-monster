@@ -14,13 +14,14 @@
    - 使用者已同意由 Claude 直接合併，合併後把成果給使用者看。
 6. 一版只做一件事（使用者偏好一版一版做）。
 
-## 載入順序（v74）
-程式：data → family → art → icons → core → calm-flow → home → records → games → corners → corners2 → parent → ambient → intro → wish → review → joy → clues → adult2 → emo4 → emo8 → emo12 → emo14 → flow2 → co2 → flow3 → solve → games2 → icons2 → learn2 → review3 → yard → season → print → backup → main
-樣式：tokens → style → clay → corners2 → games2 → adult2 → flow2 → co2 → flow3 → solve → learn2 → review3 → season → print → phone（phone 永遠最後）
+## 載入順序（v75）
+程式：data → family → art → icons → core → calm-flow → home → records → games → corners → corners2 → parent → ambient → intro → wish → review → joy → clues → adult2 → emo4 → emo8 → emo12 → emo14 → flow2 → co2 → flow3 → solve → games2 → icons2 → learn2 → review3 → yard → season → print → cansay → backup → main
+樣式：tokens → style → clay → corners2 → games2 → adult2 → flow2 → co2 → flow3 → solve → learn2 → review3 → season → print → cansay → phone（phone 永遠最後）
 
 - 後面的檔案用「覆蓋或包住前面的函式」的方式加功能（例如 `const _old=renderX; renderX=function(){...}`）。新功能優先開新檔，不大改舊檔，方便單獨拿掉。
 - learn2 用到 icons2 的 `GAME_ICO`，要放在 icons2 後面。
 - review3 包住 review.js、learn2.js 的 `renderReview`，也用 solve.js 的卡片，要放在三個後面。
+- cansay 包住 print.js 的 `renderPrintPick`、calm-flow 的 `renderMonsters`、clues 的 `toolboxHtml`，要放在 print 後面。
 - emo4 要在 adult2 後面，emo8 在 emo4 後面，emo12 在 emo8 後面，emo14 在 emo12 後面。
 
 ## 檔案地圖（重點）
@@ -29,6 +30,7 @@
 - `js/adult2.js` 大人話術 `LVSAY`、`renderParent()`；`js/emo4.js` 捨不得／委屈／嫉妒／擔心、`js/emo8.js` 害羞／孤單／做不到／壓力、`js/emo12.js` 內疚／尷尬／不服氣／興奮過頭、`js/emo14.js` 生氣／難過（含 `FAM.hot.plans` 說法）的特有應對（`tell`、`pro`）
 - `js/solve.js` 解決辦法卡（`SOLVE_CARD`、`SOLVE_SET`、`solveCards()`），烏龜法第 ④ 步用它並存進紀錄 `l.solve`（v73）
 - `js/review3.js` 一起回顧三問（v74）：大人選跟誰有關 → 身體 → 我原本想要（`NEED_CARD`、`NEED_BY_FAM`）→ 換位 → 一起想辦法；存在 `l.rv` 的 `who`、`need`、`other`、`solve`、`guess`
+- `js/cansay.js`「我可以說」卡（v75）：全螢幕大圖＋一句話，`openCanSay()`；入口在 🆘 冷靜完、結果頁、工具箱，任何 `[data-cansay]` 按鈕都會打開；列印包有一頁
 - `js/clues.js` 三條線索、詞彙、工具箱、猜猜是誰、三小步
 - `js/co2.js` 陪伴模式；`js/learn2.js` 學習區、求助；`js/print.js` 列印測試包
 - `js/yard.js` 2.5D 院子與主角；`js/season.js` 四季；`js/corners.js`、`js/corners2.js` 小角落；`pond/` 全螢幕軟陶魚池

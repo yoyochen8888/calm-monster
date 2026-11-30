@@ -1,0 +1,26 @@
+/* v75「我可以說」卡：全螢幕、慢慢出現，不彈不閃 */
+.cansay{position:fixed;inset:0;z-index:9000;display:none;align-items:center;justify-content:center;padding:var(--t-sp-4);
+  background:rgba(253,251,247,.94);opacity:0;transition:opacity .35s var(--t-soften)}
+.cansay.on{display:flex;opacity:1}
+body.cs-open{overflow:hidden}
+.cs-card{position:relative;width:min(520px,100%);max-height:100%;overflow:auto;background:var(--t-card);border-radius:var(--t-r-l);
+  box-shadow:var(--t-shadow-card);padding:var(--t-sp-5) var(--t-sp-4) var(--t-sp-4);text-align:center;border:3px solid var(--t-line)}
+.cs-x{position:absolute;top:var(--t-sp-2);right:var(--t-sp-2);width:44px;height:44px;border:none;border-radius:var(--t-r-round);
+  background:var(--t-paper);color:var(--t-ink-soft);font-size:var(--t-fs-l);cursor:pointer}
+.cs-tip{color:var(--t-ink-soft);font-size:var(--t-fs-s);margin:0}
+.cs-ico{line-height:0;margin:var(--t-sp-2) 0}
+.cs-t{font-size:var(--t-fs-2xl);font-weight:700;line-height:1.35;color:var(--t-ink);margin:0 0 var(--t-sp-3)}
+.cs-row{justify-content:center;gap:var(--t-sp-2)}
+.cs-thumbs{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--t-sp-1);margin:var(--t-sp-3) 0 var(--t-sp-2)}
+.cs-th{width:52px;height:52px;border-radius:var(--t-r-s);border:2px solid var(--t-line);background:var(--t-paper);line-height:0;padding:3px;cursor:pointer}
+.cs-th.on{border-color:var(--t-mint-d);background:var(--t-mint-l)}
+.cs-adult{text-align:left}
+.cansay-row{margin-top:var(--t-sp-2)}
+@media(max-height:700px){.cs-ico .cico{width:120px;height:120px}.cs-t{font-size:var(--t-fs-xl)}}
+
+/* 列印：一頁可以剪下來的卡 */
+.pr-cansay .pr-cs-grid{flex:1;display:grid;grid-template-columns:repeat(2,1fr);gap:4mm}
+.pr-cs{border:2px dashed var(--t-line-2);border-radius:6mm;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3mm;padding:3mm;text-align:center}
+.pr-cs b{font-size:18pt;line-height:1.3}
+.pr-cs i{line-height:0}
+.pr-cs-adult{font-size:10.5pt;color:var(--t-ink-soft);line-height:1.5}
