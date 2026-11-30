@@ -16,3 +16,6 @@
 .pr-act i .ico3d{width:26mm;height:26mm}
 @media (max-width:420px){.moods button.cmood .ico3d{width:34px;height:34px}}
 @media (max-width:520px){.gico .ico3d{width:34px;height:34px}#gRoutine .gico .ico3d,#gWatch .gico .ico3d{width:32px;height:32px}.trleg .ico3d{width:26px;height:26px}}
+/* v80：文字裡的 emoji 換成的 3D 圖示，大小跟著字 */
+.emo3d{width:1.3em;height:1.3em;vertical-align:-.3em;margin:0 .06em}
+h1 .emo3d,h2 .emo3d,h3 .emo3d{width:1.15em;height:1.15em;vertical-align:-.22em}
