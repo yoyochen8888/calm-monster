@@ -1,6 +1,6 @@
 /* 離線快取（v21）：第一次開啟時把整個工具存進裝置，之後沒有網路也能開，而且一點就開。
    ★ 每次更新程式或圖片，都要把下面的 VERSION 改掉（例如 v21 → v22），裝置才會抓新版。 */
-const VERSION='v86';
+const VERSION='v87';
 const CACHE='calm-monster-'+VERSION;
 const FILES=[
   './',
@@ -25,6 +25,7 @@ const FILES=[
   'css/words.css',
   'css/mediate.css',
   'css/gamend.css',
+  'css/motion.css',
   'css/phone.css',
   'js/data.js',
   'js/family.js',
@@ -60,6 +61,27 @@ const FILES=[
   'js/games3.js',
   'css/ico3d.css',
   'img/game/cardback.webp',
+  'img/motion/angryg1_open.webp',
+  'img/motion/angryg2_blink.webp',
+  'img/motion/angryg2_smile.webp',
+  'img/motion/angryg3_blink.webp',
+  'img/motion/angryg3_smile.webp',
+  'img/motion/angryg4_blink.webp',
+  'img/motion/angryg4_smile.webp',
+  'img/motion/hero_fox1_blink.webp',
+  'img/motion/hero_fox1_cheer.webp',
+  'img/motion/hero_fox1_look.webp',
+  'img/motion/hero_fox1_smile.webp',
+  'img/motion/hero_fox1_wave.webp',
+  'img/motion/hero_fox2_blink.webp',
+  'img/motion/hero_fox2_look.webp',
+  'img/motion/hero_fox2_smile.webp',
+  'img/motion/hero_fox3_blink.webp',
+  'img/motion/hero_fox3_look.webp',
+  'img/motion/hero_fox3_smile.webp',
+  'img/motion/hero_fox4_blink.webp',
+  'img/motion/hero_fox4_look.webp',
+  'img/motion/hero_fox4_smile.webp',
   'img/scene/track.webp',
   'img/scene/bubblepond.webp',
   'img/scene/forest.webp',
@@ -152,6 +174,7 @@ const FILES=[
   'js/mediate.js',
   'js/weekneed.js',
   'js/gamend.js',
+  'js/motion.js',
   'img/yard_house.webp',
   'img/yard_bg_summer.webp',
   'img/yard_bg_autumn.webp',

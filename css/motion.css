@@ -1,0 +1,8 @@
+/* v87：角色表情圖（js/motion.js）。平常藏起來，換表情時只換圖、不閃。 */
+image.mv{opacity:0;pointer-events:none}
+image.mv.on{opacity:1}
+image.mvhide{opacity:0}
+/* 揮手：身體左右擺三下 */
+image.mv.on.sway{transform-box:fill-box;transform-origin:50% 100%;animation:mvSway .5s ease-in-out 3}
+@keyframes mvSway{0%,100%{transform:rotate(0)}30%{transform:rotate(-5deg)}70%{transform:rotate(4deg)}}
+@media (prefers-reduced-motion:reduce){image.mv.on.sway{animation:none}}
