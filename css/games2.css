@@ -14,6 +14,10 @@
 .mfront{transform:rotateY(180deg);background:var(--t-card);border:3px solid var(--line);box-shadow:inset 0 2px 0 var(--t-paper),0 4px 0 var(--line)}
 .mfront svg{width:82%;height:82%}
 .mcard2:active .mback{transform:translateY(2px);box-shadow:inset 0 2px 0 #FFF8E6,0 2px 0 #E3C282}
+/* v83：牌背換成 3D 黏土磚（圖本身就有厚度，不再畫條紋和葉子） */
+.mface.mback{background:url(../img/game/cardback.webp) center/100% 100% no-repeat;border:0;box-shadow:0 6px 10px -6px var(--t-drop)}
+.mface.mback>*{display:none}
+.mcard2:active .mback{transform:translateY(2px);box-shadow:none}
 .mcard2.ok .mfront{background:#EAF6F0;border-color:var(--t-mint);box-shadow:inset 0 2px 0 var(--t-paper),0 4px 0 var(--t-mint)}
 .mcard2.ok{position:relative}
 .mcard2.pop .mflip{animation:mpop .5s cubic-bezier(.3,1.6,.5,1)}
