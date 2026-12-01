@@ -4,7 +4,7 @@
 import sys,argparse
 import numpy as np
 from PIL import Image
-ap=argparse.ArgumentParser();ap.add_argument('orig');ap.add_argument('gen');ap.add_argument('out');ap.add_argument('--magenta',action='store_true')
+ap=argparse.ArgumentParser();ap.add_argument('orig');ap.add_argument('gen');ap.add_argument('out');ap.add_argument('--magenta',action='store_true');ap.add_argument('--pad',type=int,default=0,help='左右各多留幾 px（原圖單位），舉手時手才不會被切掉')
 a=ap.parse_args()
 o=Image.open(a.orig);w,h=o.size;sc=1024/max(w,h)*0.82;W,H=round(w*sc),round(h*sc);ox,oy=(1024-W)//2,(1024-H)//2+20
 g=np.asarray(Image.open(a.gen).convert('RGB').resize((1024,1024),Image.LANCZOS)).astype(float)
@@ -16,7 +16,10 @@ if a.magenta:
 else:
   gg=np.minimum(gg,np.maximum(r,b)+np.clip(key,0,18))
 rgba=np.dstack([r,gg,b,al*255]).clip(0,255).astype('uint8')
-im=Image.fromarray(rgba,'RGBA').crop((ox,oy,ox+W,oy+H)).resize((w,h),Image.LANCZOS)
+P=a.pad;pp=round(P*sc)
+im=Image.fromarray(rgba,'RGBA').crop((ox-pp,oy,ox+W+pp,oy+H)).resize((w+2*P,h),Image.LANCZOS)
+if P:
+  o2=Image.new('RGBA',(w+2*P,h),(0,0,0,0));o2.paste(o.convert('RGBA'),(P,0));o=o2
 # 只拿「有變的地方」：其他地方用原圖，邊緣不會有綠邊、身體不會閃
 from PIL import ImageFilter
 O=np.asarray(o.convert('RGBA')).astype(float);V=np.asarray(im).astype(float)

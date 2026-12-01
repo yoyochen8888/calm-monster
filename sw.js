@@ -1,6 +1,6 @@
 /* 離線快取（v21）：第一次開啟時把整個工具存進裝置，之後沒有網路也能開，而且一點就開。
    ★ 每次更新程式或圖片，都要把下面的 VERSION 改掉（例如 v21 → v22），裝置才會抓新版。 */
-const VERSION='v87';
+const VERSION='v88';
 const CACHE='calm-monster-'+VERSION;
 const FILES=[
   './',
@@ -61,6 +61,30 @@ const FILES=[
   'js/games3.js',
   'css/ico3d.css',
   'img/game/cardback.webp',
+  'img/motion/hero_rabbit1_blink.webp',
+  'img/motion/hero_rabbit1_cheer.webp',
+  'img/motion/hero_rabbit1_look.webp',
+  'img/motion/hero_rabbit1_smile.webp',
+  'img/motion/hero_rabbit1_wave.webp',
+  'img/motion/hero_rabbit1_wave2.webp',
+  'img/motion/hero_rabbit2_blink.webp',
+  'img/motion/hero_rabbit2_cheer.webp',
+  'img/motion/hero_rabbit2_look.webp',
+  'img/motion/hero_rabbit2_smile.webp',
+  'img/motion/hero_rabbit2_wave.webp',
+  'img/motion/hero_rabbit2_wave2.webp',
+  'img/motion/hero_rabbit3_blink.webp',
+  'img/motion/hero_rabbit3_cheer.webp',
+  'img/motion/hero_rabbit3_look.webp',
+  'img/motion/hero_rabbit3_smile.webp',
+  'img/motion/hero_rabbit3_wave.webp',
+  'img/motion/hero_rabbit3_wave2.webp',
+  'img/motion/hero_rabbit4_blink.webp',
+  'img/motion/hero_rabbit4_cheer.webp',
+  'img/motion/hero_rabbit4_look.webp',
+  'img/motion/hero_rabbit4_smile.webp',
+  'img/motion/hero_rabbit4_wave.webp',
+  'img/motion/hero_rabbit4_wave2.webp',
   'img/motion/angryg1_open.webp',
   'img/motion/angryg2_blink.webp',
   'img/motion/angryg2_smile.webp',
