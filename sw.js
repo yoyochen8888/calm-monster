@@ -1,6 +1,6 @@
 /* 離線快取（v21）：第一次開啟時把整個工具存進裝置，之後沒有網路也能開，而且一點就開。
    ★ 每次更新程式或圖片，都要把下面的 VERSION 改掉（例如 v21 → v22），裝置才會抓新版。 */
-const VERSION='v83';
+const VERSION='v84';
 const CACHE='calm-monster-'+VERSION;
 const FILES=[
   './',
@@ -11,6 +11,7 @@ const FILES=[
   'css/clay.css',
   'css/corners2.css',
   'css/games2.css',
+  'css/games3.css',
   'css/adult2.css',
   'css/flow2.css',
   'css/co2.css',
@@ -56,8 +57,11 @@ const FILES=[
   'js/icons2.js',
   'js/ico3d.js',
   'js/emo3d.js',
+  'js/games3.js',
   'css/ico3d.css',
   'img/game/cardback.webp',
+  'img/scene/track.webp',
+  'img/ico/turtlewalk.webp',
   'img/ico/adult.webp',
   'img/ico/back.webp',
   'img/ico/bandage.webp',

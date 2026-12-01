@@ -1,0 +1,10 @@
+/* v84 起：小遊戲場景圖。遊戲可以 Q 彈；冷靜流程不套用。 */
+
+/* ---------- 烏龜兔子石頭：跑道 ---------- */
+/* 圖裡的路在下方 12%～39% 的位置；跑道高度跟著寬度等比例，手機至少 96px */
+.track.trk2{height:auto;aspect-ratio:1100/248;min-height:96px;width:100%;min-width:0;max-width:100%;
+  background:url(../img/scene/track.webp) center/cover no-repeat}
+.track.trk2::before,.track.trk2::after{content:none}
+.track.trk2 i{bottom:12%;height:27%;background:var(--t-butter);opacity:.55}
+.track.trk2 span{bottom:16%}
+.track.trk2 b{bottom:16%}
