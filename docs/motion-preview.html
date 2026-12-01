@@ -28,13 +28,19 @@ h1{font-size:var(--t-fs-xl);text-align:center;margin:0 0 var(--t-sp-1)}
 .chr img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;-webkit-user-drag:none;user-select:none}
 .chr img.v{opacity:0}
 .chr img.v.on{opacity:1}
+.chr.vary img.base{opacity:0}   /* 換表情時藏起原圖，舉手時不會多出原本垂下的手 */
+.chr .body{position:absolute;inset:0}
+.chr .body.flip{transform:scaleX(-1)}
 .stage.night .chr{animation-duration:6s;filter:brightness(.82) saturate(.85)}
 @keyframes breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.012,1.028)}}
 .chr.hop{animation:hop .62s var(--t-boing)}
 @keyframes hop{0%{transform:scale(1,1)}18%{transform:scale(1.1,.86)}45%{transform:translateY(-34px) scale(.94,1.08)}72%{transform:translateY(0) scale(1.08,.9)}100%{transform:scale(1,1)}}
-.chr.turn{animation:turn .4s var(--t-boing)}
-@keyframes turn{0%{transform:none}40%{transform:translateY(-14px) scaleX(.2)}100%{transform:scaleX(1)}}
+.chr.turn{animation:hop .62s var(--t-boing)}
 .stamp{animation:stamp .5s ease-in-out}
+.chr.waving .body{animation:wave .5s ease-in-out 3;transform-origin:50% 92%}
+.chr.waving .body.flip{animation-name:waveF}
+@keyframes wave{0%,100%{transform:rotate(0)}30%{transform:rotate(-5deg)}70%{transform:rotate(4deg)}}
+@keyframes waveF{0%,100%{transform:scaleX(-1) rotate(0)}30%{transform:scaleX(-1) rotate(-5deg)}70%{transform:scaleX(-1) rotate(4deg)}}
 @keyframes stamp{0%,100%{transform:none}25%{transform:translateY(-6px) rotate(-3deg)}50%{transform:translateY(2px) scale(1.04,.96)}75%{transform:translateY(-3px) rotate(2deg)}}
 .fx{position:absolute;pointer-events:none;font-size:var(--t-fs-l);font-weight:700;color:var(--t-coral-d);animation:float 1.2s ease-out forwards}
 .fx.steam{width:26px;height:26px;border-radius:var(--t-r-round);background:var(--t-paper);opacity:.85;animation:steam 1.4s ease-out forwards}
@@ -92,11 +98,13 @@ button.b.on{background:var(--t-mint-l);box-shadow:inset 0 2px 0 var(--t-rim),0 4
 const IMG='../img/';
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function makeChr(el,base,vars){
-  el.innerHTML=`<img class="base" src="${IMG}${base}.webp" alt="">`+Object.entries(vars).map(([k,f])=>`<img class="v" data-v="${k}" src="${IMG}motion/${f}.webp" alt="">`).join('');
+  const flip=el.querySelector('.body.flip')?' flip':'';
+  el.innerHTML=`<div class="body${flip}"><img class="base" src="${IMG}${base}.webp" alt="">`+Object.entries(vars).map(([k,f])=>`<img class="v" data-v="${k}" src="${IMG}motion/${f}.webp" alt="">`).join('')+`</div>`;
 }
-function show(el,v,ms){el.querySelectorAll('img.v').forEach(i=>i.classList.toggle('on',i.dataset.v===v));
+function show(el,v,ms){el.querySelectorAll('img.v').forEach(i=>i.classList.toggle('on',i.dataset.v===v));el.classList.toggle('vary',!!v&&!!el.querySelector(`img.v[data-v="${v}"]`));
   if(ms)setTimeout(()=>{if(el.dataset.hold!==v)show(el,el.dataset.hold||'')},ms)}
 function hold(el,v){el.dataset.hold=v||'';show(el,v||'')}
+function turnAround(el){anim(el,'hop');setTimeout(()=>{const b=el.querySelector('.body');if(b)b.classList.toggle('flip')},230)}
 function anim(el,c){el.classList.remove('hop','turn','stamp');void el.offsetWidth;if(!RM)el.classList.add(c);setTimeout(()=>el.classList.remove(c),700)}
 function fx(stage,cls,txt,x,y){const s=document.createElement('div');s.className='fx '+cls;s.textContent=txt||'';s.style.left=x+'px';s.style.top=y+'px';stage.appendChild(s);setTimeout(()=>s.remove(),2500)}
 const later=(f,a,b)=>setTimeout(f,a+Math.random()*(b-a));
@@ -127,9 +135,9 @@ document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const [who,a]=b.
   if(who==='fox'){
     if(a==='night'){foxNight=!foxNight;sFox.classList.toggle('night',foxNight);b.classList.toggle('on',foxNight);hold(fox,foxNight?'blink':'');return}
     if(foxNight)return;foxBusy=true;
-    if(a==='wave'){show(fox,'wave');setTimeout(()=>show(fox,''),1600)}
+    if(a==='wave'){show(fox,'wave');fox.classList.add('waving');setTimeout(()=>{fox.classList.remove('waving');show(fox,'')},1600)}
     if(a==='cheer'){show(fox,'cheer');anim(fox,'hop');setTimeout(()=>anim(fox,'hop'),650);setTimeout(()=>show(fox,''),1800)}
-    if(a==='turn'){anim(fox,'turn')}
+    if(a==='turn'){turnAround(fox)}
     setTimeout(()=>foxBusy=false,1900)}
   else{
     if(a==='night'){monNight=!monNight;sMon.classList.toggle('night',monNight);b.classList.toggle('on',monNight);hold(mon,monNight&&g>1?'blink':'');return}
