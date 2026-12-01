@@ -4,7 +4,7 @@
    - 不碰：輸入框、按鈕上的 aria-label、svg、canvas、script/style
    - 對照表只放意思清楚的；🌙、✨、🐾、🔴🟡🟢 這類沒有對應圖示的留著
    載入在 ico3d.js 後面 */
-const EMO3D={'⭐':'star','🌟':'star','★':'star','👀':'adult','🔊':'speak','🔈':'speak','💬':'talk','🖨':'print','🏠':'home','🆘':'sos',
+const EMO3D={/* v86 */'🐿':'squirrel','🦔':'hedgehog','🦌':'deer','🦉':'owl','🐸':'frog','🦆':'duck','🦦':'otter','🦀':'crab','🐚':'hermit','🐙':'octopus','🐬':'dolphin','🐋':'whale','🌙':'moon','✨':'sparkle','🐾':'paw','🍄':'mushroom','⭐':'star','🌟':'star','★':'star','👀':'adult','🔊':'speak','🔈':'speak','💬':'talk','🖨':'print','🏠':'home','🆘':'sos',
   '🤝':'handshake','🫧':'bubbles','🩹':'bandage','🔍':'magnify','🔎':'magnify','🌱':'sprout','📋':'list','✋':'stophand','🐢':'turtle',
   '🚦':'tlight','☁':'cloud','🌧':'rain','🌀':'wind','🌬':'wind','☀':'sun','🌈':'rainbow','🌋':'volcano','🔥':'campfire','🍋':'lemon',
   '🐌':'snail','🌸':'flower','🌷':'flower','🤗':'hug','🥤':'cup','💛':'heart','❤':'heart','💗':'heart','🧡':'heart',

@@ -9,3 +9,10 @@ if(typeof trCmdHtml==='function'){
   const _rt=renderTR;renderTR=function(){_rt.apply(this,arguments);
     const L=$('#trLegend');if(L)L.querySelectorAll('.trleg-turtle').forEach(e=>{const c=e.querySelector('.cico');if(c)c.outerHTML=gIcon('turtlewalk',34)})};
 }
+
+/* ---------- 安靜觀察：森林、池塘、海邊換成生成場景（v86） ----------
+   小動物的 emoji 由 emo3d.js 自動換成 3D 圖；場景的小裝飾（雲、樹、花）已經畫在圖裡，拿掉。 */
+if(typeof WSCENES==='object'){
+  const SC={forest:'forest',pond:'pondside',sea:'sea'};
+  Object.entries(SC).forEach(([k,f])=>{if(WSCENES[k]){WSCENES[k].bg=`url(img/scene/${f}.webp) center/cover no-repeat`;WSCENES[k].deco=[]}});
+}
