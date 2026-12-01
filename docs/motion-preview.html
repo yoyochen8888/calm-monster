@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>角色動態試看｜情緒怪獸家園</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<style>
+/* 試看頁：還沒放進 App。看過喜歡，再推到全部角色、放進家園、圖鑑、結束卡。 */
+*{box-sizing:border-box}
+body{margin:0;padding:var(--t-sp-5) var(--t-sp-4) 60px;background:var(--t-bg);color:var(--t-ink);
+  font-family:"Huninn","Noto Sans TC",system-ui,sans-serif;
+  background-image:radial-gradient(rgba(214,190,150,.20) 2.2px,transparent 2.6px);background-size:26px 26px}
+h1{font-size:var(--t-fs-xl);text-align:center;margin:0 0 var(--t-sp-1)}
+.lead{text-align:center;color:var(--t-ink-soft);font-size:var(--t-fs-s);margin:0 0 var(--t-sp-5);line-height:1.7}
+.wrap{max-width:900px;margin:0 auto;display:grid;gap:var(--t-sp-5);grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{background:var(--t-card);border-radius:var(--t-r-l);padding:var(--t-sp-5) var(--t-sp-4);
+  box-shadow:inset 0 2px 0 var(--t-rim),0 var(--t-thick) 0 var(--t-line-2),0 18px 26px -10px var(--t-drop)}
+.card h2{margin:0 0 var(--t-sp-1);font-size:var(--t-fs-l);text-align:center}
+.card p.s{margin:0 0 var(--t-sp-3);text-align:center;color:var(--t-ink-soft);font-size:var(--t-fs-xs)}
+.stage{position:relative;height:300px;border-radius:var(--t-r-m);overflow:hidden;
+  background:linear-gradient(var(--t-sky-l) 0 58%,var(--t-mint-l) 58%);transition:background .8s}
+.stage.night{background:linear-gradient(#5E6A8E 0 58%,#6F7F86 58%)}
+.stage .shadow{position:absolute;left:50%;bottom:26px;width:120px;height:18px;margin-left:-60px;border-radius:var(--t-r-round);
+  background:color-mix(in srgb,var(--t-ink) 16%,transparent);transition:transform .3s}
+.chr{position:absolute;left:50%;bottom:30px;width:230px;height:230px;margin-left:-115px;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transform-origin:50% 100%;animation:breathe 3.6s ease-in-out infinite}
+.chr img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;-webkit-user-drag:none;user-select:none}
+.chr img.v{opacity:0}
+.chr img.v.on{opacity:1}
+.stage.night .chr{animation-duration:6s;filter:brightness(.82) saturate(.85)}
+@keyframes breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.012,1.028)}}
+.chr.hop{animation:hop .62s var(--t-boing)}
+@keyframes hop{0%{transform:scale(1,1)}18%{transform:scale(1.1,.86)}45%{transform:translateY(-34px) scale(.94,1.08)}72%{transform:translateY(0) scale(1.08,.9)}100%{transform:scale(1,1)}}
+.chr.turn{animation:turn .4s var(--t-boing)}
+@keyframes turn{0%{transform:none}40%{transform:translateY(-14px) scaleX(.2)}100%{transform:scaleX(1)}}
+.stamp{animation:stamp .5s ease-in-out}
+@keyframes stamp{0%,100%{transform:none}25%{transform:translateY(-6px) rotate(-3deg)}50%{transform:translateY(2px) scale(1.04,.96)}75%{transform:translateY(-3px) rotate(2deg)}}
+.fx{position:absolute;pointer-events:none;font-size:var(--t-fs-l);font-weight:700;color:var(--t-coral-d);animation:float 1.2s ease-out forwards}
+.fx.steam{width:26px;height:26px;border-radius:var(--t-r-round);background:var(--t-paper);opacity:.85;animation:steam 1.4s ease-out forwards}
+.fx.z{color:var(--t-paper);font-size:var(--t-fs-m);animation:zz 2.4s ease-out forwards}
+@keyframes float{0%{opacity:0;transform:translateY(8px) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translateY(-46px) scale(1.1)}}
+@keyframes steam{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:translateY(-40px) scale(1.4)}}
+@keyframes zz{0%{opacity:0;transform:translate(0,0)}25%{opacity:1}100%{opacity:0;transform:translate(22px,-50px) scale(1.3)}}
+.row{display:flex;flex-wrap:wrap;gap:var(--t-sp-2);justify-content:center;margin-top:var(--t-sp-4)}
+button.b{font:inherit;font-size:var(--t-fs-s);font-weight:700;color:var(--t-ink);border:0;border-radius:var(--t-r-pill);padding:9px 16px;min-height:42px;cursor:pointer;
+  background:var(--t-paper);box-shadow:inset 0 2px 0 var(--t-rim),0 4px 0 var(--t-line-2);transition:transform .12s}
+button.b:active{transform:translateY(4px);box-shadow:inset 0 2px 0 var(--t-rim)}
+button.b.on{background:var(--t-mint-l);box-shadow:inset 0 2px 0 var(--t-rim),0 4px 0 var(--t-mint-d)}
+.note{max-width:900px;margin:var(--t-sp-5) auto 0;background:var(--t-butter-l);border-radius:var(--t-r-m);padding:var(--t-sp-4);font-size:var(--t-fs-s);line-height:1.8}
+.note b{display:block;margin-bottom:var(--t-sp-1)}
+@media (prefers-reduced-motion:reduce){.chr,.chr.hop,.chr.turn,.fx{animation:none!important}}
+</style>
+</head>
+<body>
+<h1>角色動態試看</h1>
+<p class="lead">點角色會笑、跳一下。什麼都不按，牠們會自己呼吸、眨眼、東張西望。<br>這頁還沒放進 App，看完告訴 Claude 喜不喜歡、哪裡要調。</p>
+
+<div class="wrap">
+  <section class="card">
+    <h2>小狐狸（主角）</h2><p class="s">眨眼・東張西望・點了會笑＋跳・揮手・歡呼・晚上睡覺</p>
+    <div class="stage" id="sFox"><div class="shadow"></div><div class="chr" id="fox"></div></div>
+    <div class="row">
+      <button class="b" data-a="fox:wave">👋 揮手打招呼</button>
+      <button class="b" data-a="fox:cheer">🎉 遊戲結束歡呼</button>
+      <button class="b" data-a="fox:turn">轉身小跳</button>
+      <button class="b" data-a="fox:night">🌙 晚上</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>生氣怪獸</h2><p class="s">成長階段 1 是寶寶（平常閉眼，偶爾醒來看看）；2–4 會眨眼、被點會笑</p>
+    <div class="stage" id="sMon"><div class="shadow"></div><div class="chr" id="mon"></div></div>
+    <div class="row" id="stages">
+      <button class="b" data-g="1">寶寶 1</button><button class="b on" data-g="2">2</button><button class="b" data-g="3">3</button><button class="b" data-g="4">4</button>
+    </div>
+    <div class="row">
+      <button class="b" data-a="mon:stamp">個性小動作：跺腳冒蒸氣</button>
+      <button class="b" data-a="mon:night">🌙 晚上</button>
+    </div>
+  </section>
+</div>
+
+<div class="note">
+  <b>之後放進 App 的地方</b>
+  家園：呼吸、眨眼、東張西望、點了會笑和跳、走到怪獸旁邊揮手、晚上睡覺。<br>
+  遊戲結束卡：主角歡呼。圖鑑、怪獸介紹：眨眼、點了會笑。<br>
+  冷靜流程不放這些動態（不彈、不閃）。iPad／iPhone 開「減少動態」時，只換表情、不跳。
+</div>
+
+<script>
+const IMG='../img/';
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function makeChr(el,base,vars){
+  el.innerHTML=`<img class="base" src="${IMG}${base}.webp" alt="">`+Object.entries(vars).map(([k,f])=>`<img class="v" data-v="${k}" src="${IMG}motion/${f}.webp" alt="">`).join('');
+}
+function show(el,v,ms){el.querySelectorAll('img.v').forEach(i=>i.classList.toggle('on',i.dataset.v===v));
+  if(ms)setTimeout(()=>{if(el.dataset.hold!==v)show(el,el.dataset.hold||'')},ms)}
+function hold(el,v){el.dataset.hold=v||'';show(el,v||'')}
+function anim(el,c){el.classList.remove('hop','turn','stamp');void el.offsetWidth;if(!RM)el.classList.add(c);setTimeout(()=>el.classList.remove(c),700)}
+function fx(stage,cls,txt,x,y){const s=document.createElement('div');s.className='fx '+cls;s.textContent=txt||'';s.style.left=x+'px';s.style.top=y+'px';stage.appendChild(s);setTimeout(()=>s.remove(),2500)}
+const later=(f,a,b)=>setTimeout(f,a+Math.random()*(b-a));
+
+/* ---------- 小狐狸 ---------- */
+const fox=document.getElementById('fox'),sFox=document.getElementById('sFox');
+makeChr(fox,'hero_fox',{blink:'fox_blink',smile:'fox_smile',wave:'fox_wave',look:'fox_look',cheer:'fox_cheer'});
+let foxNight=false,foxBusy=false;
+(function blink(){later(()=>{if(!foxBusy&&!foxNight)show(fox,'blink',150);blink()},2600,5600)})();
+(function look(){later(()=>{if(!foxBusy&&!foxNight){show(fox,'look',1400)}look()},6000,11000)})();
+(function zz(){later(()=>{if(foxNight)fx(sFox,'z','z',sFox.clientWidth/2+40,70);zz()},1600,2600)})();
+fox.onclick=()=>{if(foxNight)return;foxBusy=true;show(fox,'smile');anim(fox,'hop');fx(sFox,'','♪',sFox.clientWidth/2+60,60);setTimeout(()=>{foxBusy=false;show(fox,'')},1100)};
+
+/* ---------- 生氣怪獸 ---------- */
+const mon=document.getElementById('mon'),sMon=document.getElementById('sMon');
+let g=2,monNight=false,monBusy=false;
+function setStage(n){g=n;const v=n===1?{open:'angryg1_open'}:{blink:`angryg${n}_blink`,smile:`angryg${n}_smile`};makeChr(mon,`angryg${n}`,v);
+  document.querySelectorAll('[data-g]').forEach(b=>b.classList.toggle('on',+b.dataset.g===n));hold(mon,monNight&&n>1?'blink':'')}
+setStage(2);
+document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>setStage(+b.dataset.g));
+(function blink(){later(()=>{if(!monBusy&&!monNight&&g>1)show(mon,'blink',160);blink()},3000,6000)})();
+(function wake(){later(()=>{if(!monBusy&&!monNight&&g===1)show(mon,'open',2200);wake()},4000,8000)})();
+(function zz(){later(()=>{if(monNight)fx(sMon,'z','z',sMon.clientWidth/2+40,70);zz()},1600,2600)})();
+mon.onclick=()=>{if(monNight)return;monBusy=true;show(mon,g===1?'open':'smile');anim(mon,'hop');fx(sMon,'','♥',sMon.clientWidth/2+56,60);setTimeout(()=>{monBusy=false;show(mon,'')},1200)};
+
+/* ---------- 按鈕 ---------- */
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const [who,a]=b.dataset.a.split(':');
+  if(who==='fox'){
+    if(a==='night'){foxNight=!foxNight;sFox.classList.toggle('night',foxNight);b.classList.toggle('on',foxNight);hold(fox,foxNight?'blink':'');return}
+    if(foxNight)return;foxBusy=true;
+    if(a==='wave'){show(fox,'wave');setTimeout(()=>show(fox,''),1600)}
+    if(a==='cheer'){show(fox,'cheer');anim(fox,'hop');setTimeout(()=>anim(fox,'hop'),650);setTimeout(()=>show(fox,''),1800)}
+    if(a==='turn'){anim(fox,'turn')}
+    setTimeout(()=>foxBusy=false,1900)}
+  else{
+    if(a==='night'){monNight=!monNight;sMon.classList.toggle('night',monNight);b.classList.toggle('on',monNight);hold(mon,monNight&&g>1?'blink':'');return}
+    if(monNight)return;
+    if(a==='stamp'){anim(mon,'stamp');const x=sMon.clientWidth/2;setTimeout(()=>{fx(sMon,'steam','',x-14,40);fx(sMon,'steam','',x+6,30)},200)}}
+});
+</script>
+</body>
+</html>

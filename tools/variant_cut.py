@@ -1,0 +1,34 @@
+"""把 Gemini 生的表情圖（綠底 1024×1024，照 inbox/動態/參考圖 的位置）切回跟網站原圖一樣大小的透明 webp。
+用法：python3 -I tools/variant_cut.py 原圖.webp 生成圖.png 輸出.webp [--magenta]
+參考圖的做法：原圖等比縮放到長邊 1024×0.82、水平置中、垂直置中再往下 20px（跟這裡的反推一致）。"""
+import sys,argparse
+import numpy as np
+from PIL import Image
+ap=argparse.ArgumentParser();ap.add_argument('orig');ap.add_argument('gen');ap.add_argument('out');ap.add_argument('--magenta',action='store_true')
+a=ap.parse_args()
+o=Image.open(a.orig);w,h=o.size;sc=1024/max(w,h)*0.82;W,H=round(w*sc),round(h*sc);ox,oy=(1024-W)//2,(1024-H)//2+20
+g=np.asarray(Image.open(a.gen).convert('RGB').resize((1024,1024),Image.LANCZOS)).astype(float)
+r,gg,b=g[...,0],g[...,1],g[...,2]
+key=(np.minimum(r,b)-gg) if a.magenta else (gg-np.maximum(r,b))
+al=np.clip((140-key)/70,0,1)
+if a.magenta:
+  m=np.minimum(r,b);lim=gg+np.clip(key,0,18);r=np.minimum(r,lim);b=np.minimum(b,lim)
+else:
+  gg=np.minimum(gg,np.maximum(r,b)+np.clip(key,0,18))
+rgba=np.dstack([r,gg,b,al*255]).clip(0,255).astype('uint8')
+im=Image.fromarray(rgba,'RGBA').crop((ox,oy,ox+W,oy+H)).resize((w,h),Image.LANCZOS)
+# 只拿「有變的地方」：其他地方用原圖，邊緣不會有綠邊、身體不會閃
+from PIL import ImageFilter
+O=np.asarray(o.convert('RGBA')).astype(float);V=np.asarray(im).astype(float)
+def comp(x):return x[...,:3]*(x[...,3:]/255)+np.array([253,251,247])*(1-x[...,3:]/255)
+d=np.abs(comp(O)-comp(V)).max(2)>40
+mk=Image.fromarray((d*255).astype('uint8')).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.MaxFilter(13)).filter(ImageFilter.GaussianBlur(3))
+m=np.asarray(mk).astype(float)[...,None]/255
+# 變的地方的半透明邊再去一次綠
+ed=V[...,3:]<250
+if a.magenta: V[...,0]=np.where(ed[...,0],np.minimum(V[...,0],V[...,1]+10),V[...,0]);V[...,2]=np.where(ed[...,0],np.minimum(V[...,2],V[...,1]+10),V[...,2])
+else: V[...,1]=np.where(ed[...,0],np.minimum(V[...,1],np.maximum(V[...,0],V[...,2])),V[...,1])
+pa=lambda x:np.dstack([x[...,:3]*x[...,3:]/255,x[...,3:]])
+P=pa(O)*(1-m)+pa(V)*m;al=P[...,3:];rgb=np.where(al>0,P[...,:3]*255/np.maximum(al,1e-6),0)
+out=Image.fromarray(np.dstack([rgb,al]).clip(0,255).astype('uint8'),'RGBA')
+out.save(a.out,quality=90);print('ok',a.out,out.size,'changed %.1f%%'%(m.mean()*100))
