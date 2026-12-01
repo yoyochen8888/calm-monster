@@ -28,7 +28,7 @@
   .trleg svg{width:26px;height:26px}
   #trCmd{min-height:72px}
   .bigtap{width:150px;height:150px}
-  .track.trk2{height:92px}
+  .track.trk2{min-height:92px}
   /* 記憶翻牌、泡泡：遊戲區大一點 */
   .memgrid.memtable{padding:10px;gap:8px;border-radius:var(--t-r-m);box-sizing:border-box;max-width:100%}
   .pond{height:340px}
