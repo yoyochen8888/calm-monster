@@ -7,8 +7,12 @@
 const MOTION={
   hero_fox1:['blink','smile','look','wave','cheer'],
   hero_fox2:['blink','smile','look'],hero_fox3:['blink','smile','look'],hero_fox4:['blink','smile','look'],
+  hero_rabbit1:['blink','smile','look','wave','wave2','cheer'],hero_rabbit2:['blink','smile','look','wave','wave2','cheer'],
+  hero_rabbit3:['blink','smile','look','wave','wave2','cheer'],hero_rabbit4:['blink','smile','look','wave','wave2','cheer'],
   angryg1:['open'],angryg2:['blink','smile'],angryg3:['blink','smile'],angryg4:['blink','smile']
 };
+/* v88：舉手的圖左右各多留 0.35 倍寬（手才不會被切掉），疊上去時跟著放寬。tools/hero_variants.py 的 PADF 要一樣 */
+const MV_WIDE=/^hero_rabbit\d$/,MV_PAD={wave:.35,wave2:.35,cheer:.35};
 const MV_AREA='[data-step="10"],[data-step="9"],[data-step="22"],[data-step="27"],.gend';
 function mvKey(href){const m=/^img\/([\w]+)\.webp$/.exec(href||'');return m&&MOTION[m[1]]?m[1]:''}
 /* 在 <image> 旁邊疊上表情圖（主角是紙偶：只疊在身體那一張上，兩腳不動） */
@@ -18,6 +22,7 @@ function mvDecorate(root){
     const cp=im.getAttribute('clip-path')||'';if(cp&&!/b\)$/.test(cp))return;
     im.dataset.mvk=k;
     MOTION[k].forEach(v=>{const n=im.cloneNode(false);n.removeAttribute('data-mvk');n.setAttribute('href',`img/motion/${k}_${v}.webp`);
+      if(MV_WIDE.test(k)&&MV_PAD[v]){const x=+im.getAttribute('x')||0,w=+im.getAttribute('width')||0,p=w*MV_PAD[v];n.setAttribute('x',(x-p).toFixed(1));n.setAttribute('width',(w+2*p).toFixed(1))}
       n.setAttribute('class','mv');n.dataset.v=v;im.after(n)})});
 }
 function mvHosts(){return [...document.querySelectorAll('svg')].filter(s=>s.querySelector(':scope > image[data-mvk]')&&s.closest(MV_AREA)&&!document.body.classList.contains('focus')&&s.getClientRects().length)}
@@ -53,12 +58,16 @@ document.addEventListener('pointerdown',ev=>{
   if(mvNight(s))return;
   s._mvBusy=1;mvShow(s,mvHas(s,'smile')?'smile':'open',1100)},true);
 
+/* 揮手：有兩格的（v88 起）手來回擺，只有一格的身體左右擺 */
+function mvWave(s){if(!mvHas(s,'wave'))return;s._mvBusy=1;
+  if(!mvHas(s,'wave2')){mvShow(s,'wave',1600,'sway');return}
+  let i=0;clearTimeout(s._mvW);const step=()=>{mvShow(s,i%2?'wave2':'wave');s._mvW=setTimeout(++i<7?step:()=>{s._mvBusy=0;mvShow(s,s._mvHold||'')},260)};step()}
 /* 主角走到怪獸旁邊：揮手打招呼 */
 if(typeof yMoveTo==='function'){const _mv=yMoveTo;
   yMoveTo=function(el,id,nx,ny){const d=_mv.apply(this,arguments);
     if(id==='hero'&&el.closest('#scene'))setTimeout(()=>{if(!el.isConnected)return;
       const near=[...document.querySelectorAll('#scene [data-mon]')].some(m=>{const mm=/translate\(([-\d.]+)px,\s*([-\d.]+)px\)/.exec(m.style.transform);return mm&&Math.hypot(nx-mm[1],ny-mm[2])<40});
-      const s=el.querySelector('svg');if(near&&s&&mvHas(s,'wave')){s._mvBusy=1;mvShow(s,'wave',1600,'sway')}},d*1000+60);
+      const s=el.querySelector('svg');if(near&&s)mvWave(s)},d*1000+60);
     return d}}
 
 /* 遊戲結束卡：主角歡呼 */
