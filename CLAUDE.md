@@ -40,9 +40,10 @@
 - `js/co2.js` 陪伴模式；`js/learn2.js` 學習區、求助；`js/print.js` 列印測試包
 - `js/yard.js` 2.5D 院子與主角；`js/season.js` 四季；`js/corners.js`、`js/corners2.js` 小角落；`pond/` 全螢幕軟陶魚池
 - `js/icons.js`、`js/icons2.js` 自己畫的黏土圖示（`CICO`、`clayIcon()`）
-- `js/ico3d.js`（v79）3D 黏土圖示：包住 `clayIcon()`，`img/ico/{名稱}.webp` 有就用圖（`ICO3D`、`ICO3D_ALIAS`）；冷靜流程大圖會動的（推牆、營火、烏龜縮頭）維持程式畫；底部導覽、上方按鈕、🆘 也換。新圖示用 `tools/icon_cut.py` 切。**原本寫 `xxx svg{width…}` 的樣式，要在 `css/ico3d.css` 補一條 `.ico3d` 的**
+- `js/ico3d.js`（v79）3D 黏土圖示：包住 `clayIcon()`，`img/ico/{名稱}.webp` 有就用圖（`ICO3D`、`ICO3D_ALIAS`）；冷靜流程大圖會動的（推牆、營火、烏龜縮頭）維持程式畫；底部導覽、上方按鈕、🆘 也換。新圖示用 `python3 -I tools/icon_cut.py` 切。**原本寫 `xxx svg{width…}` 的樣式，要在 `css/ico3d.css` 補一條 `.ico3d` 的**
 - `js/games3.js`、`css/games3.css`（v84 起）小遊戲場景換成生成圖：跑道 `img/scene/track.webp`、走路的烏龜 `turtlewalk`；泡泡池塘 `bubblepond`（v85）、安靜觀察森林／池塘／海邊 `forest`、`pondside`、`sea`（v86，改 `WSCENES` 的 bg、拿掉 deco）都在 `img/scene/`。記憶翻牌牌背 `img/game/cardback.webp`（v83，在 games2.css）
 - `js/gamend.js`（v82）小遊戲共通結束卡：包住 `gameReward()`，記憶翻牌、烏龜兔子石頭、顏色泡泡、猜猜是誰玩完跳同一張卡（主角＋描述＋星星＋再玩一次／回遊戲區）；新遊戲加進 `GEND`
+- 角色動態（試看中）：`docs/motion-preview.html`、表情圖 `img/motion/`（`{原圖名}_{blink|smile|wave|look|cheer|open}.webp`，跟原圖同大小、只有變的地方不同），用 `python3 -I tools/variant_cut.py 原圖 生成圖 輸出` 切
 - `js/emo3d.js`（v80）畫面上的 emoji 自動換成 3D 圖示（`EMO3D` 對照表、MutationObserver）；只改畫面，資料裡的 emoji 不動。**有程式會讀畫面文字再改的地方要加進 `emo3dSkip()`**（例如遊戲按鈕標題 `GAME_ICO`）；不想被換的元素加 `.no-emo3d`
 
 ## 設計原則（改文字和畫面前先對照）
@@ -63,7 +64,7 @@
 - **新的樣式一律用 `var(--t-…)`／`var(--m-…)`，不要新增寫死的色碼、圓角、字級**；改舊樣式時順手換成變數
 - 預覽：`docs/style-sample.html`（線上 /docs/style-sample.html）
 - 角色圖：照 `docs/角色規格.md`；新圖用 `tools/cutout.py` 去背裁切、`tools/tone.py` 調到同一個色調
-- 四區專屬樣式已換成 tokens（v69 冷靜流程、v70 大人區、v71 小遊戲、v72 家園），用 `python3 tools/tokenize.py 區域`（保守：顏色完全相同才換、圓角差 4px／字級差 0.06rem 內才收斂、孩子看的大字不縮）
+- 四區專屬樣式已換成 tokens（v69 冷靜流程、v70 大人區、v71 小遊戲、v72 家園），用 `python3 tools/apply_tokens.py 區域`（保守：顏色完全相同才換、圓角差 4px／字級差 0.06rem 內才收斂、孩子看的大字不縮）
 - v81 全站共用元件（`.btn`、`.chip`、`.pick`、`.card`、`.cell`、導覽列）換成 tokens；`style.css`、`clay.css` 的舊變數名（`--ink`、`--mint`、`--paper`…）都改成指向 `--t-…`，**數值只在 `tokens.css` 改**。卡片、選擇卡、導覽列圓角統一 `--t-r-l`（iPad 原本 32px，跟手機一樣變 26px）
 - 換完要用 Playwright 前後截圖逐像素比對（記得 `S.forceNight=false`、先設好 `store.hero`）
 - 用 `/style-check` 檢查

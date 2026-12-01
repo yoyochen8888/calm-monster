@@ -1,5 +1,5 @@
 """把某一區專屬規則裡寫死的值，保守地換成 tokens.css 變數。
-用法：python3 tools/tokenize.py 區域名稱   （flow｜adult｜games｜home）
+用法：python3 tools/apply_tokens.py 區域名稱   （flow｜adult｜games｜home）
 規則：顏色只換跟基準完全一樣的；圓角差 4px 內、字級差 0.06rem 內才收斂；其他保留原值。"""
 import re,glob,sys
 sys.path.insert(0,'/home/claude/tools')
