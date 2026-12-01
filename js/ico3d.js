@@ -3,7 +3,7 @@
    例外：冷靜流程大圖裡會動的（推牆的手、營火的火焰、烏龜縮頭）維持原本的動畫版
    也把底部導覽、上方按鈕、回家園、🆘 換成 3D 圖示
    載入在 icons2.js 後面 */
-const ICO3D=new Set(['home','calm','games','shop','dex','star','adult','sos','speak','talk','print','back',
+const ICO3D=new Set([/* v86 安靜觀察小動物與其他 */'squirrel','hedgehog','deer','owl','frog','duck','otter','crab','hermit','octopus','dolphin','whale','moon','sparkle','paw','mushroom','home','calm','games','shop','dex','star','adult','sos','speak','talk','print','back',
   'm_happy','m_calm','m_sad','m_angry','m_worry','m_proud','volcano','rain','wind','sun','cloud','rainbow',
   'campfire','turtle','wallpush','tlight','bubbles','lemon','snail','flower','hug','pillow','cup','stophand',
   'magnify','cards','rabbit','stone','flag','scope','pine','lotus','wave','leaf','butterfly','fish',

@@ -20,3 +20,8 @@
   border-radius:var(--t-r-round);border:3px solid var(--t-paper);opacity:0;animation:bripple .7s ease-out forwards}
 @keyframes bripple{0%{transform:scale(.5);opacity:.9}100%{transform:scale(1.9);opacity:0}}
 @media (prefers-reduced-motion:reduce){.bpop::before{animation:none}}
+
+/* ---------- 安靜觀察（v86） ---------- */
+.wscene{border-radius:var(--t-r-l);box-shadow:inset 0 2px 0 var(--t-rim),0 var(--t-thick) 0 var(--t-line-2)}
+.crit .ico3d{width:58px;height:58px;filter:drop-shadow(0 4px 4px var(--t-drop))}
+.alb .big .ico3d{width:52px;height:52px}
