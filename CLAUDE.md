@@ -14,8 +14,8 @@
    - 使用者已同意由 Claude 直接合併，合併後把成果給使用者看。
 6. 一版只做一件事（使用者偏好一版一版做）。
 
-## 載入順序（v87）
-程式：data → family → art → icons → core → calm-flow → home → records → games → corners → corners2 → parent → ambient → intro → wish → review → joy → clues → adult2 → emo4 → emo8 → emo12 → emo14 → flow2 → co2 → flow3 → solve → games2 → icons2 → ico3d → emo3d → games3 → learn2 → review3 → yard → season → print → cansay → words → mediate → weekneed → gamend → motion → backup → main
+## 載入順序（v90）
+程式：data → family → art → icons → core → calm-flow → home → records → games → corners → corners2 → parent → ambient → intro → wish → review → joy → joy2 → clues → adult2 → emo4 → emo8 → emo12 → emo14 → flow2 → co2 → flow3 → solve → games2 → icons2 → ico3d → emo3d → games3 → learn2 → review3 → yard → season → print → cansay → words → mediate → weekneed → gamend → motion → backup → main
 樣式：tokens → style → clay → corners2 → games2 → games3 → adult2 → flow2 → co2 → flow3 → solve → learn2 → review3 → season → print → cansay → words → mediate → gamend → motion → ico3d → phone（phone 永遠最後）
 
 - 後面的檔案用「覆蓋或包住前面的函式」的方式加功能（例如 `const _old=renderX; renderX=function(){...}`）。新功能優先開新檔，不大改舊檔，方便單獨拿掉。
@@ -43,6 +43,7 @@
 - `js/ico3d.js`（v79）3D 黏土圖示：包住 `clayIcon()`，`img/ico/{名稱}.webp` 有就用圖（`ICO3D`、`ICO3D_ALIAS`）；冷靜流程大圖會動的（推牆、營火、烏龜縮頭）維持程式畫；底部導覽、上方按鈕、🆘 也換。新圖示用 `python3 -I tools/icon_cut.py` 切。**原本寫 `xxx svg{width…}` 的樣式，要在 `css/ico3d.css` 補一條 `.ico3d` 的**
 - `js/games3.js`、`css/games3.css`（v84 起）小遊戲場景換成生成圖：跑道 `img/scene/track.webp`、走路的烏龜 `turtlewalk`；泡泡池塘 `bubblepond`（v85）、安靜觀察森林／池塘／海邊 `forest`、`pondside`、`sea`（v86，改 `WSCENES` 的 bg、拿掉 deco）都在 `img/scene/`。記憶翻牌牌背 `img/game/cardback.webp`（v83，在 games2.css）
 - `js/gamend.js`（v82）小遊戲共通結束卡：包住 `gameReward()`，記憶翻牌、烏龜兔子石頭、顏色泡泡、猜猜是誰玩完跳同一張卡（主角＋描述＋星星＋再玩一次／回遊戲區）；新遊戲加進 `GEND`
+- `js/joy2.js`（v90）正向夥伴「有多開心」：包住 `friend()`（`opt.mood` 1–4 用 `img/joy_{k}1–4.webp`）、`renderJoy()`（選完夥伴先選有多開心，6 歲以上），紀錄存 `sz`；圖用 `variant_cut.py --full --pad` 切
 - `js/motion.js`、`css/motion.css`（v87）角色動態：`MOTION` 表列出哪些圖有表情圖；畫面上出現 `<image href="img/X.webp">` 就自動疊上 `img/motion/X_{表情}.webp`（主角只疊身體那張）；眨眼、東張西望、寶寶醒來、被點會笑、走到怪獸旁揮手、結束卡歡呼、晚上閉眼。只在家園、圖鑑、怪獸介紹、結束卡（`MV_AREA`），冷靜流程不放。新角色的表情圖做好後加進 `MOTION` 和 `sw.js`。主角穿衣服的版本：臉從 `hero_{type}` 的表情圖對齊貼到 `hero_{type}{1-4}`（揮手、歡呼只有衣服 1）
 - 角色動態試看頁：`docs/motion-preview.html`、表情圖 `img/motion/`（`{原圖名}_{blink|smile|wave|look|cheer|open}.webp`，跟原圖同大小、只有變的地方不同），用 `python3 -I tools/variant_cut.py 原圖 生成圖 輸出` 切。主角一次切完用 `python3 -I tools/hero_variants.py 類型 生成圖資料夾 --face 有表情的衣服編號 [--base1 衣服1參考圖的原圖]`（v88 小兔子：`--face 2 --base1 img/hero_rabbit.webp`；v89 小熊／小狗／小貓／小狐狸：`--face 1 --base1 img/hero_{類型}.webp`）：會切舉手兩格（`wave`、`wave2`，輪流換＝揮手）、歡呼，把閉眼／笑／看旁邊的臉對齊貼到其他衣服；舉手的圖左右各多留 0.35 倍寬，`js/motion.js` 的 `MV_WIDE` 要加上這個主角。v89 起五個主角、14 隻怪獸都有表情圖（小熊眼睛是小圓點，沒有 look；內疚寶寶本來睜眼，沒有 open）；Gemini 生的圖順序偶爾會亂（v89 捨不得），切之前先逐張對過
 - `js/emo3d.js`（v80）畫面上的 emoji 自動換成 3D 圖示（`EMO3D` 對照表、MutationObserver）；只改畫面，資料裡的 emoji 不動。**有程式會讀畫面文字再改的地方要加進 `emo3dSkip()`**（例如遊戲按鈕標題 `GAME_ICO`）；不想被換的元素加 `.no-emo3d`
