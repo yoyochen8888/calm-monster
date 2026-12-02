@@ -54,7 +54,7 @@ def retarget(var_path, ref_path, tgt_path, P=0):
         for dx in range(0, R.shape[1] - tw + 1):
             c = R[dy:dy + th, dx:dx + tw]; e = np.abs(c[..., 3] - T[..., 3]).mean()
             if best is None or e < best[0]: best = (e, dx, dy)
-    _, dx, dy = best; Rc = R[dy:dy + th, dx:dx + tw]; Vc = Vv[dy:dy + th, dx - P:dx + tw + P].copy()
+    _, dx, dy = best; Rc = R[dy:dy + th, dx:dx + tw]; Vc = padw(Vv, P)[dy:dy + th, dx:dx + tw + 2 * P].copy()
     on = (Rc[..., 3] > 250) & (T[..., 3] > 250)
     for ch in range(3):  # 每個顏色通道線性對到調過色的原圖
         a, b = np.polyfit(Rc[..., ch][on], T[..., ch][on], 1); Vc[..., ch] = np.clip(Vc[..., ch] * a + b, 0, 255)
@@ -67,6 +67,7 @@ def face_to(src_orig, src_var, tgt_orig):
     O, Vv, T = rgba(src_orig), rgba(src_var), rgba(tgt_orig)
     d = np.abs(flat(O) - flat(Vv)).max(2) > 12
     ys, xs = np.where(d)
+    if not len(xs): raise ValueError('表情圖跟原圖一樣（沒有變的地方）')
     box = (max(xs.min() - 6, 0), max(ys.min() - 6, 0), min(xs.max() + 7, O.shape[1]), min(ys.max() + 7, O.shape[0]))
     dx, dy = best_offset(O, T, box)
     m = soft(d, 9)[..., 0]; M = np.zeros(T.shape[:2]); W = T.copy()

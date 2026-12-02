@@ -5,14 +5,29 @@
    - 表情圖還沒做的角色照舊，不會壞
    - 拿掉這個檔案（和 css/motion.css）就回到 v86 */
 const MOTION={
-  hero_fox1:['blink','smile','look','wave','cheer'],
-  hero_fox2:['blink','smile','look'],hero_fox3:['blink','smile','look'],hero_fox4:['blink','smile','look'],
-  hero_rabbit1:['blink','smile','look','wave','wave2','cheer'],hero_rabbit2:['blink','smile','look','wave','wave2','cheer'],
-  hero_rabbit3:['blink','smile','look','wave','wave2','cheer'],hero_rabbit4:['blink','smile','look','wave','wave2','cheer'],
-  angryg1:['open'],angryg2:['blink','smile'],angryg3:['blink','smile'],angryg4:['blink','smile']
+  hero_fox1:['blink','smile','look','wave','wave2','cheer'],hero_fox2:['blink','smile','look','wave','wave2','cheer'],hero_fox3:['blink','smile','look','wave','wave2','cheer'],hero_fox4:['blink','smile','look','wave','wave2','cheer'],
+  hero_rabbit1:['blink','smile','look','wave','wave2','cheer'],hero_rabbit2:['blink','smile','look','wave','wave2','cheer'],hero_rabbit3:['blink','smile','look','wave','wave2','cheer'],hero_rabbit4:['blink','smile','look','wave','wave2','cheer'],
+  hero_bear1:['blink','smile','wave','wave2','cheer'],hero_bear2:['blink','smile','wave','wave2','cheer'],hero_bear3:['blink','smile','wave','wave2','cheer'],hero_bear4:['blink','smile','wave','wave2','cheer'],
+  hero_dog1:['blink','smile','look','wave','wave2','cheer'],hero_dog2:['blink','smile','look','wave','wave2','cheer'],hero_dog3:['blink','smile','look','wave','wave2','cheer'],hero_dog4:['blink','smile','look','wave','wave2','cheer'],
+  hero_cat1:['blink','smile','look','wave','wave2','cheer'],hero_cat2:['blink','smile','look','wave','wave2','cheer'],hero_cat3:['blink','smile','look','wave','wave2','cheer'],hero_cat4:['blink','smile','look','wave','wave2','cheer'],
+  angryg1:['open'],angryg2:['blink','smile'],angryg3:['blink','smile'],angryg4:['blink','smile'],
+  sadg1:['open'],sadg2:['blink','smile'],sadg3:['blink','smile'],sadg4:['blink','smile'],
+  defiantg1:['open'],defiantg2:['blink','smile'],defiantg3:['blink','smile'],defiantg4:['blink','smile'],
+  stuckg1:['open'],stuckg2:['blink','smile'],stuckg3:['blink','smile'],stuckg4:['blink','smile'],
+  scaredg1:['open'],scaredg2:['blink','smile'],scaredg3:['blink','smile'],scaredg4:['blink','smile'],
+  wrongedg1:['open'],wrongedg2:['blink','smile'],wrongedg3:['blink','smile'],wrongedg4:['blink','smile'],
+  reluctantg1:['open'],reluctantg2:['blink','smile'],reluctantg3:['blink','smile'],reluctantg4:['blink','smile'],
+  jealousg1:['open'],jealousg2:['blink','smile'],jealousg3:['blink','smile'],jealousg4:['blink','smile'],
+  shyg1:['open'],shyg2:['blink','smile'],shyg3:['blink','smile'],shyg4:['blink','smile'],
+  hyperg1:['open'],hyperg2:['blink','smile'],hyperg3:['blink','smile'],hyperg4:['blink','smile'],
+  embarrassedg1:['open'],embarrassedg2:['blink','smile'],embarrassedg3:['blink','smile'],embarrassedg4:['blink','smile'],
+  guiltyg2:['blink','smile'],guiltyg3:['blink','smile'],guiltyg4:['blink','smile'],
+  lonelyg1:['open'],lonelyg2:['blink','smile'],lonelyg3:['blink','smile'],lonelyg4:['blink','smile'],
+  stressg1:['open'],stressg2:['blink','smile'],stressg3:['blink','smile'],stressg4:['blink','smile']
 };
-/* v88：舉手的圖左右各多留 0.35 倍寬（手才不會被切掉），疊上去時跟著放寬。tools/hero_variants.py 的 PADF 要一樣 */
-const MV_WIDE=/^hero_rabbit\d$/,MV_PAD={wave:.35,wave2:.35,cheer:.35};
+/* v89：五個主角、13 隻怪獸都有表情圖了（小熊的眼睛是小圓點，沒有「看旁邊」；內疚寶寶本來就睜眼，沒有「醒來」）
+   v88：舉手的圖左右各多留 0.35 倍寬（手才不會被切掉），疊上去時跟著放寬。tools/hero_variants.py 的 PADF 要一樣 */
+const MV_WIDE=/^hero_(fox|rabbit|bear|dog|cat)\d$/,MV_PAD={wave:.35,wave2:.35,cheer:.35};
 const MV_AREA='[data-step="10"],[data-step="9"],[data-step="22"],[data-step="27"],.gend';
 function mvKey(href){const m=/^img\/([\w]+)\.webp$/.exec(href||'');return m&&MOTION[m[1]]?m[1]:''}
 /* 在 <image> 旁邊疊上表情圖（主角是紙偶：只疊在身體那一張上，兩腳不動） */

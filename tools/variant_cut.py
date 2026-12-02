@@ -12,7 +12,7 @@ r,gg,b=g[...,0],g[...,1],g[...,2]
 key=(np.minimum(r,b)-gg) if a.magenta else (gg-np.maximum(r,b))
 al=np.clip((140-key)/70,0,1)
 if a.magenta:
-  m=np.minimum(r,b);lim=gg+np.clip(key,0,18);r=np.minimum(r,lim);b=np.minimum(b,lim)
+  sp=np.clip(key-18,0,None);r=r-sp;b=b-sp  # 只扣掉紅藍「同時」比綠多的部分（黃色、紅色不會被扣）
 else:
   gg=np.minimum(gg,np.maximum(r,b)+np.clip(key,0,18))
 rgba=np.dstack([r,gg,b,al*255]).clip(0,255).astype('uint8')
@@ -29,7 +29,8 @@ mk=Image.fromarray((d*255).astype('uint8')).filter(ImageFilter.MinFilter(3)).fil
 m=np.asarray(mk).astype(float)[...,None]/255
 # 變的地方的半透明邊再去一次綠
 ed=V[...,3:]<250
-if a.magenta: V[...,0]=np.where(ed[...,0],np.minimum(V[...,0],V[...,1]+10),V[...,0]);V[...,2]=np.where(ed[...,0],np.minimum(V[...,2],V[...,1]+10),V[...,2])
+if a.magenta:
+  sp=np.where(ed[...,0],np.clip(np.minimum(V[...,0],V[...,2])-V[...,1]-10,0,None),0);V[...,0]-=sp;V[...,2]-=sp
 else: V[...,1]=np.where(ed[...,0],np.minimum(V[...,1],np.maximum(V[...,0],V[...,2])),V[...,1])
 pa=lambda x:np.dstack([x[...,:3]*x[...,3:]/255,x[...,3:]])
 P=pa(O)*(1-m)+pa(V)*m;al=P[...,3:];rgb=np.where(al>0,P[...,:3]*255/np.maximum(al,1e-6),0)
