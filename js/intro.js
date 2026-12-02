@@ -8,7 +8,7 @@ function introSlides(){const m=k=>monster(k,78,'',{level:1,grow:1,eq:{head:null,
   [`<div class="introico">🤝</div>`,'大人可以這樣用',
    '<ul><li>右上角「<b>大人看這裡</b>」：每種情緒的引導語、陪伴模式、冷靜計時器</li><li>事情過後：家園會提醒「<b>一起回顧</b>」，帶孩子回頭看</li><li>設定兌換券、看每週回顧，也可以把紀錄複製給老師</li></ul>'],
   [`<div class="introico">🆘</div>`,'情緒很大的時候',
-   '<p>按右下角紅色的「<b>🆘 馬上冷靜</b>」。不用選任何東西，直接帶孩子一起呼吸。</p><p>把情緒怪獸家園加到主畫面，需要時一點就開（步驟在「大人看這裡」）。</p><p class="note">這是日常陪伴的小工具，不能取代專業評估。孩子情緒爆發很頻繁、很強烈，或有傷害自己或他人的情形，請找兒童心智科醫師、心理師或學校輔導老師。</p>']]}
+   '<p>按右下角紅色的「<b>🆘 先穩住</b>」。不用選任何東西，直接帶孩子一起呼吸。</p><p>把情緒怪獸家園加到主畫面，需要時一點就開（步驟在「大人看這裡」）。</p><p class="note">這是日常陪伴的小工具，不能取代專業評估。孩子情緒爆發很頻繁、很強烈，或有傷害自己或他人的情形，請找兒童心智科醫師、心理師或學校輔導老師。</p>']]}
 function showIntro(){const old=document.querySelector('.introov');if(old)old.remove();
   const S_=introSlides();let i=0;const ov=document.createElement('div');ov.className='introov';document.body.appendChild(ov);
   const done=()=>{ov.remove();if(!store.intro){store.intro=1;save()}};

@@ -168,7 +168,7 @@ $('#decorDone').onclick=()=>{S.decor=false;renderHome();toast('布置好了！')
 /* 家園小工作：每天各一次、幾秒鐘就做完；不做也不會枯萎或生病（不製造焦慮） */
 function renderChores(){
   const o=store.owned,t=today(),box=$('#chores');const rows=[];
-  if(isNight()){box.innerHTML=`<p class="choreh">🌙 晚上了</p><p class="hint" style="text-align:left;margin:4px 0">怪獸們和${store.hero?store.hero.name:'你'}都睡了，家園工作明天再做。<br>需要冷靜的時候，冷靜站和「🆘 馬上冷靜」都還可以用。晚安！</p>`;return}
+  if(isNight()){box.innerHTML=`<p class="choreh">🌙 晚上了</p><p class="hint" style="text-align:left;margin:4px 0">怪獸們和${store.hero?store.hero.name:'你'}都睡了，家園工作明天再做。<br>需要冷靜的時候，冷靜站和「🆘 先穩住」都還可以用。晚安！</p>`;return}
   const plants=SHOP.filter(x=>x.plant&&o.includes(x.id));const hasG=o.includes('garden');
   /* 池塘、菜園是療癒小角落（v17）：隨時可以去，照顧過也還能去看看 */
   if(o.includes('pond'))rows.push(['🐟','池塘',store.fishDay===t?'今天餵過了，也可以去看看魚 ✓':'去看看魚、碰碰水面','pond',store.fishDay===t]);
