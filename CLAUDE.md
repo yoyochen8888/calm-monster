@@ -4,9 +4,9 @@
 使用者主要用 iPad，也用 iPhone。使用者說中文（繁體），回覆、註解、介面文字都用繁體中文。
 
 ## 每次改版一定要做
-1. 版本號**三處一起改**：`sw.js` 的 `VERSION`、`js/backup.js` 的 `APP_VER`（兩個要一樣，例如 `v61`）。
-2. 新增的檔案（js、css、圖）加進 `sw.js` 的 `FILES`，不然離線快取拿不到。
-3. 新 js／css 加進 `index.html`，**放在正確的載入順序**（見下）。
+1. 新 js／css 加進 `index.html`，**放在正確的載入順序**（見下）；新圖放進 `img/`（或 `pond/assets/`）。
+2. 跑 `python3 -I tools/sync_sw.py --bump v92`（換成這版版本號）：自動重產 `sw.js` 的 `FILES`（離線快取清單），並把 `sw.js` 的 `VERSION`、`js/backup.js` 的 `APP_VER` 一起改好。**不要手動改 FILES**；不要的圖直接刪檔再跑一次。
+3. 送 PR 前跑 `python3 -I tools/sync_sw.py --check`，要看到 ✅。
 4. 開分支 → 開 PR → 附前後截圖。不要直接推 main。
 5. 開 PR、合併都用 REST（`gh pr create` 的 GraphQL 不能用）：
    - 開：`gh api repos/yoyochen8888/calm-monster/pulls -f title=... -f head=分支 -f base=main -f body=...`
