@@ -5,7 +5,7 @@
 
 ## 每次改版一定要做
 1. 新 js／css 加進 `index.html`，**放在正確的載入順序**（見下）；新圖放進 `img/`（或 `pond/assets/`）。
-2. 跑 `python3 -I tools/sync_sw.py --bump v92`（換成這版版本號）：自動重產 `sw.js` 的 `FILES`（離線快取清單），並把 `sw.js` 的 `VERSION`、`js/backup.js` 的 `APP_VER` 一起改好。**不要手動改 FILES**；不要的圖直接刪檔再跑一次。
+2. 跑 `python3 -I tools/sync_sw.py --bump v94`（換成這版版本號）：自動重產 `sw.js` 的 `CODE`（程式）、`MEDIA`（圖＋內容指紋）兩份離線清單，並把 `sw.js` 的 `VERSION`、`js/backup.js` 的 `APP_VER` 一起改好。**不要手動改清單**；不要的圖直接刪檔、同檔名換圖都要再跑一次。v93 起程式和圖分兩個快取：程式每版整包重抓、圖只抓有變的（`calm-monster-media` 跨版本沿用）。
 3. 送 PR 前跑 `python3 -I tools/sync_sw.py --check`，要看到 ✅。
 4. 開分支 → 開 PR → 附前後截圖。不要直接推 main。
 5. 開 PR、合併都用 REST（`gh pr create` 的 GraphQL 不能用）：
