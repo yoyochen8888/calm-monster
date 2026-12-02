@@ -4,7 +4,7 @@
 import sys,argparse
 import numpy as np
 from PIL import Image
-ap=argparse.ArgumentParser();ap.add_argument('orig');ap.add_argument('gen');ap.add_argument('out');ap.add_argument('--magenta',action='store_true');ap.add_argument('--pad',type=int,default=0,help='左右各多留幾 px（原圖單位），舉手時手才不會被切掉')
+ap=argparse.ArgumentParser();ap.add_argument('orig');ap.add_argument('gen');ap.add_argument('out');ap.add_argument('--magenta',action='store_true');ap.add_argument('--full',action='store_true',help='整張用生成圖（大小、拿的東西都變時用，例如夥伴「有多開心」）');ap.add_argument('--pad',type=int,default=0,help='左右各多留幾 px（原圖單位），舉手時手才不會被切掉')
 a=ap.parse_args()
 o=Image.open(a.orig);w,h=o.size;sc=1024/max(w,h)*0.82;W,H=round(w*sc),round(h*sc);ox,oy=(1024-W)//2,(1024-H)//2+20
 g=np.asarray(Image.open(a.gen).convert('RGB').resize((1024,1024),Image.LANCZOS)).astype(float)
@@ -24,8 +24,9 @@ if P:
 from PIL import ImageFilter
 O=np.asarray(o.convert('RGBA')).astype(float);V=np.asarray(im).astype(float)
 def comp(x):return x[...,:3]*(x[...,3:]/255)+np.array([253,251,247])*(1-x[...,3:]/255)
-d=np.abs(comp(O)-comp(V)).max(2)>40
-mk=Image.fromarray((d*255).astype('uint8')).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.MaxFilter(13)).filter(ImageFilter.GaussianBlur(3))
+d=np.ones(O.shape[:2],bool) if a.full else np.abs(comp(O)-comp(V)).max(2)>40
+mk=Image.fromarray((d*255).astype('uint8'))
+if not a.full: mk=mk.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.MaxFilter(13)).filter(ImageFilter.GaussianBlur(3))
 m=np.asarray(mk).astype(float)[...,None]/255
 # 變的地方的半透明邊再去一次綠
 ed=V[...,3:]<250
