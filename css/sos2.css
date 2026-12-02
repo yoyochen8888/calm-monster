@@ -1,0 +1,23 @@
+/* v91「先穩住」大人版（js/sos2.js）。冷靜流程：不彈、不閃，沒有動畫 */
+.sos2link{margin-left:auto;border:0;background:var(--t-sky-d);color:var(--t-paper);font:inherit;font-size:var(--t-fs-s);font-weight:700;border-radius:var(--t-r-pill);padding:4px 12px;min-height:32px}
+.sos2{position:fixed;inset:0;z-index:60;background:var(--t-bg);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(var(--t-sp-4) + env(safe-area-inset-top)) var(--t-sp-3) calc(var(--t-sp-6) + env(safe-area-inset-bottom))}
+.sos2[hidden]{display:none}
+.sos2in{position:relative;max-width:560px;margin:0 auto;background:var(--t-card);border-radius:var(--t-r-l);box-shadow:var(--t-shadow-card);padding:var(--t-sp-5) var(--t-sp-4);color:var(--t-ink);text-align:left}
+.sos2x{position:absolute;top:var(--t-sp-3);right:var(--t-sp-3);width:40px;height:40px;border-radius:var(--t-r-round);border:2px solid var(--t-line);background:var(--t-paper);color:var(--t-ink-soft);font-size:var(--t-fs-m)}
+.sos2h{font-size:var(--t-fs-xl);font-weight:700;margin:0 44px var(--t-sp-1) 0}
+.sos2sub{color:var(--t-ink-soft);font-size:var(--t-fs-s);margin:0 0 var(--t-sp-4)}
+.sos2step{display:flex;gap:var(--t-sp-3);align-items:flex-start;padding:var(--t-sp-3) 0;border-top:1.5px dashed var(--t-line)}
+.sos2step>i{flex:none;font-style:normal;width:28px;height:28px;border-radius:var(--t-r-round);background:var(--t-sky-d);color:var(--t-paper);display:flex;align-items:center;justify-content:center;font-weight:700}
+.sos2step b{display:block;font-size:var(--t-fs-l);margin-bottom:2px}
+.sos2step span{display:block;line-height:1.65;font-size:var(--t-fs-m)}
+.sos2say{display:block;width:100%;text-align:left;margin-top:var(--t-sp-1);background:var(--t-sky-l);border:2px solid var(--t-sky-d);border-radius:var(--t-r-m);padding:var(--t-sp-3);font:inherit;font-size:var(--t-fs-l);font-weight:700;color:var(--t-ink)}
+.sos2say small{display:block;font-weight:400;font-size:var(--t-fs-xs);color:var(--t-ink-soft);margin-top:2px}
+.sos2not,.sos2pro{margin-top:var(--t-sp-3);border-radius:var(--t-r-s);background:var(--t-paper);padding:var(--t-sp-2) var(--t-sp-3);font-size:var(--t-fs-s)}
+.sos2not summary,.sos2pro summary{font-weight:700;cursor:pointer;color:var(--t-ink-soft)}
+.sos2not ul{margin:var(--t-sp-2) 0 0;padding-left:1.2em;line-height:1.7}
+.sos2pro p{margin:var(--t-sp-2) 0 0;line-height:1.6}
+.sos2again{margin-top:var(--t-sp-3);background:var(--t-mint-l);border-radius:var(--t-r-m);padding:var(--t-sp-3)}
+.sos2again b{display:block;margin-bottom:2px}
+.sos2again span{line-height:1.65}
+.sos2btns{margin-top:var(--t-sp-4);justify-content:center;flex-wrap:wrap}
+body.sos2open #sos,body.sos2open .tabbar{visibility:hidden}
