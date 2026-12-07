@@ -33,9 +33,9 @@
    - 使用者已同意由 Claude 直接合併，合併後把成果給使用者看。
 6. 一版只做一件事（使用者偏好一版一版做）。
 
-## 載入順序（v100）
-程式：data → family → art → icons → core → calm-flow → home → records → games → corners → corners2 → parent → ambient → intro → wish → review → joy → joy2 → clues → adult2 → emo4 → emo8 → emo12 → emo14 → flow2 → co2 → flow3 → solve → games2 → icons2 → ico3d → emo3d → games3 → learn2 → review3 → yard → season → yard2 → garden3 → crit3d → garden4 → print → cansay → words → mediate → weekneed → gamend → motion → sos2 → backup → main
-樣式：tokens → style → clay → corners2 → games2 → games3 → adult2 → flow2 → co2 → flow3 → solve → learn2 → review3 → season → print → cansay → words → mediate → gamend → motion → sos2 → ico3d → yard2 → garden3 → crit3d → garden4 → phone（phone 永遠最後）
+## 載入順序（v101）
+程式：data → family → art → icons → core → calm-flow → home → records → games → corners → corners2 → parent → ambient → intro → wish → review → joy → joy2 → clues → adult2 → emo4 → emo8 → emo12 → emo14 → flow2 → co2 → flow3 → solve → games2 → icons2 → ico3d → emo3d → games3 → learn2 → review3 → yard → season → yard2 → yard3 → garden3 → crit3d → garden4 → print → cansay → words → mediate → weekneed → gamend → motion → sos2 → backup → main
+樣式：tokens → style → clay → corners2 → games2 → games3 → adult2 → flow2 → co2 → flow3 → solve → learn2 → review3 → season → print → cansay → words → mediate → gamend → motion → sos2 → ico3d → yard2 → yard3 → garden3 → crit3d → garden4 → phone（phone 永遠最後）
 
 - 後面的檔案用「覆蓋或包住前面的函式」的方式加功能（例如 `const _old=renderX; renderX=function(){...}`）。新功能優先開新檔，不大改舊檔，方便單獨拿掉。
 - learn2 用到 icons2 的 `GAME_ICO`，要放在 icons2 後面。
@@ -65,6 +65,7 @@
 - `js/sos2.js`、`css/sos2.css`（v91）「先穩住」（原 🆘 馬上冷靜）大人版：包住 `renderAct()`，S.sos 時在孩子畫面下方加「孩子還不要？」→ 全螢幕大人頁 `openSos2()`（安全、你先慢下來、只說一句 `SOS2_SAY`、依年齡陪 `SOS2_AGE`、先不要、再邀請、找專業）；第一次用說明 `store.sosSeen`；規格見 Project〈SOS大人版規格卡〉。**v94 起按 🆘 先開大人頁**（包住 `#sos` 的 onclick，`S.sos` 時 `openSos2()`），最下面固定「孩子可以了，一起呼吸」（`.sos2bar`），按了才到孩子畫面並唸；第一次用的說明拿掉
 - `sos.html`、`sos.webmanifest`、`icons/sos-192.png`（v95）外出用的第二個主畫面圖示「先穩住」：設定檔起始網址 `./?sos`；`js/sos2.js` 最下面看到 `?sos` 就不跳新手說明、自動按 🆘 開大人頁；網址保留 `?sos`（背景被收掉重新載入還是大人頁），只有自動換版那次（`cmUpdated`）不跳；還沒選年齡就離開會先到選年齡。iOS 每個主畫面圖示的資料分開，這個圖示裡沒有年齡、主角、紀錄。`tools/sync_sw.py` 的 CODE 固定加這兩個檔
 - `js/yard2.js`、`css/yard2.css`（v97）院子微生態：包住 `scene()`，花叢／灌木／蕨類依自己的位置固定地翻轉、0.86–1.14 倍、微調色調（`#y2f1–3` 濾鏡）、搖擺錯開；包住 `bindScene()`，白天才有季節葉子飄過（冬天有雪就不飄，最多 4 片）、有池塘時水面偶爾一圈波紋（點池塘旁草地也會）、鳥屋／長椅偶爾停一隻小鳥，主角走近就飛走。`RM`、晚上、布置模式、換到別的畫面都停；同時最多 6 個；不計分、不收集
+- `js/yard3.js`、`css/yard3.css`（v101）院子家具與碰頭：包住 `bindScene()`，晃來晃去要決定下一步前約 15% 改去長椅右邊（`Y3_BENCH`）休息 6–9 秒（`rest`＋閉眼一下）或池塘邊（用 `yFix`）看水 5–7 秒＋一圈波紋；那裡有人就不去。長椅有人時把 `Y2_PERCH[1]` 換成鳥屋（小鳥只停鳥屋），小鳥停長椅時角色不去。兩個角色走到 36 以內各跳一下、一個冒小泡泡（`Y3_BUB` 💛🎵✨💧 輪替，1.8 秒淡掉）＋笑，全院 12 秒一次、同一對要先分開。泡泡掛 `#y2fx` 算 `Y2_MAX`；`RM`、晚上、布置、離開家園都停
 - `js/garden3.js`、`css/garden3.css`（v98）菜園 2.5D 紙娃娃分層：覆寫 `gardenSvg()` 與院子 `yGardenCrops()`，底圖 `img/garden/bg.jpg`、沿用 `img/y_garden.webp`＋季節蘋果樹＋花叢、6 格木框依 `store.crop` 與成長階段貼 `img/garden/c_*.png`（種子／小芽／葉叢／紅蘿蔔／番茄／玉米），保留 `#soil` 濕土漸深、`data-leaf` 摸葉彈跳、`.pour` 下雨雲與 `#drops`
 - `js/crit3d.js`、`css/crit3d.css`（v99）院子、菜園小生物換 3D 軟陶圖 `img/crit/`：覆寫 `yAmbient()`（白天蝴蝶，晚上螢火蟲照舊）、`y2Bird()`、`g2Bfly()`、`g3Bee()`、`g3Sign()`（v99 從 garden3.js 抽出）；蝴蝶、蜜蜂兩格圖輪流換（`.cr-a`／`.cr-b`），小鳥飛來、飛走用 `bird_fly`。原圖 Gemini 3×3 九宮格綠幕，切圖用 Mac 內建 Swift（系統 Python 沒有 Pillow），輸出 PNG
 - `js/garden4.js`、`css/garden4.css`（v100）菜園怪獸訪客：包住 `renderGarden()`（每次重畫決定訪客：已搬進家園的怪獸隨機 1 隻、沒有就主角，約 75% 會來；菜長好要分享時不放）、`gardenSvg()`（訪客插在 `#drops` 前）、`go()`（離開清計時器）。三種樣子：`watch` 看澆花（菜園 `.pour` 時笑＋跳一下，澆完或點牠冒 `G4_SAY` 一句，2.5 秒淡掉）、`stroll` 慢慢經過（15 秒，點了停 0.8 秒）、`nap` 打盹（鎖閉眼、呼吸、Zz，點了不醒）。`RM` 時 stroll 改 watch、不動；晚上一律 nap。只有身體一小塊（`.g4-hit`）能點，不擋作物、小牌子。`motion.js` 的 `MV_AREA` 加了 `[data-step="25"]`
