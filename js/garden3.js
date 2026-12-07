@@ -25,6 +25,10 @@ function g3TreeSrc(){
   return 'img/yard_tree_apple.webp';
 }
 
+/* v99：蜜蜂、小牌子抽成函式，js/crit3d.js 換成 3D 軟陶圖時覆蓋這兩個 */
+function g3Bee(){return `<g transform="scale(.9)"><ellipse cx="-1" cy="-5" rx="3" ry="2" fill="#fff" opacity=".8" class="g2-flap"/><ellipse cx="2" cy="-5" rx="3" ry="2" fill="#fff" opacity=".8" class="g2-flap"/><ellipse cx="0" cy="0" rx="5.4" ry="4" fill="#FFD25E"/><path d="M-1.5 -3.8 v7.6 M1.6 -3.8 v7.6" stroke="#6B5A52" stroke-width="1.3"/><circle cx="4.4" cy="-.6" r="1" fill="#4A3B3B"/></g>`}
+function g3Sign(C,c){return `<g transform="translate(298 206)"><ellipse cx="0" cy="26" rx="7" ry="2.4" fill="url(#g3Sh)" opacity=".9"/><rect x="-1.8" y="4" width="3.6" height="22" rx="1.6" fill="#B98A5E"/><rect x="-13" y="-10" width="26" height="17" rx="5" fill="${C.v('#F3D9AE',.3,-.08)}"/>${c?`<text x="0" y="3" text-anchor="middle" font-size="10.5">${CROPS[c.k][0]}</text>`:`<text x="0" y="2.5" text-anchor="middle" font-size="9" fill="#9C7A55">?</text>`}</g>`}
+
 /* 覆寫小角落菜園畫面（保留 #soil、#drops、data-leaf、.pour 全部既有互動） */
 const _gardenSvgG3=gardenSvg;
 gardenSvg=function(m,sway){
@@ -88,7 +92,7 @@ gardenSvg=function(m,sway){
       bed+=`<g pointer-events="none"><rect x="130" y="176" width="100" height="22" rx="11" fill="#FFFDF8" opacity=".92"/><text x="180" y="191" text-anchor="middle" font-size="11.5" fill="#5C4A3D">還沒種東西</text></g>`;
     }
     /* 小牌子（顯示目前種的作物） */
-    bed+=`<g transform="translate(298 206)">${sh(0,26,7,2.4,.9)}<rect x="-1.8" y="4" width="3.6" height="22" rx="1.6" fill="#B98A5E"/><rect x="-13" y="-10" width="26" height="17" rx="5" fill="${C.v('#F3D9AE',.3,-.08)}"/>${c?`<text x="0" y="3" text-anchor="middle" font-size="10.5">${CROPS[c.k][0]}</text>`:`<text x="0" y="2.5" text-anchor="middle" font-size="9" fill="#9C7A55">?</text>`}</g>`;
+    bed+=g3Sign(C,c);
   }
 
   /* 5. 微生態與澆水互動層（沿用 corners2.css 動畫） */
@@ -96,7 +100,7 @@ gardenSvg=function(m,sway){
   const life=typeof g2Bfly==='function'?`<g pointer-events="none">
     <g class="g2-bx1"><g class="g2-by1">${g2Bfly('#FFB3D1')}</g></g>
     <g class="g2-bx2"><g class="g2-by2">${g2Bfly('#B9A0F0')}</g></g>
-    <g class="g2-bee"><g transform="scale(.9)"><ellipse cx="-1" cy="-5" rx="3" ry="2" fill="#fff" opacity=".8" class="g2-flap"/><ellipse cx="2" cy="-5" rx="3" ry="2" fill="#fff" opacity=".8" class="g2-flap"/><ellipse cx="0" cy="0" rx="5.4" ry="4" fill="#FFD25E"/><path d="M-1.5 -3.8 v7.6 M1.6 -3.8 v7.6" stroke="#6B5A52" stroke-width="1.3"/><circle cx="4.4" cy="-.6" r="1" fill="#4A3B3B"/></g></g>
+    <g class="g2-bee">${g3Bee()}</g>
   </g>`:'';
   const dew=m>=1&&o.includes('garden')?`<g pointer-events="none">${G3_CELLS.map(([fx,fy],i)=>`<circle class="g2-tw" style="animation-delay:${i*.45}s" cx="${(G3_BED.x+G3_BED.w*fx+6).toFixed(1)}" cy="${(G3_BED.y+G3_BED.h*fy-14).toFixed(1)}" r="1.8" fill="#FFFDF8"/>`).join('')}</g>`:'';
 

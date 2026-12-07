@@ -1,0 +1,17 @@
+/* v99：3D 軟陶小生物（js/crit3d.js）。兩格圖輪流換，翅膀不再壓扁 */
+.cr3 .cr-b{opacity:0}
+.cr3 .cr-a{animation:cr-a var(--cr-flap,.32s) steps(1,end) infinite}
+.cr3 .cr-b{animation:cr-b var(--cr-flap,.32s) steps(1,end) infinite}
+.cr3.bee{--cr-flap:.18s}
+@keyframes cr-a{0%{opacity:1}50%{opacity:0}}
+@keyframes cr-b{0%{opacity:0}50%{opacity:1}}
+/* 小鳥：飛來的 1.2 秒是飛的那張，停好換成坐著；飛走時換回飛的那張 */
+#y2fx .y2bird .cr-sit{animation:cr-in 1.2s steps(1,end) both}
+#y2fx .y2bird .cr-fly{animation:cr-out 1.2s steps(1,end) both}
+#y2fx .y2bird.away .cr-sit{animation:none;opacity:0}
+#y2fx .y2bird.away .cr-fly{animation:none;opacity:1}
+@keyframes cr-in{0%{opacity:0}100%{opacity:1}}
+@keyframes cr-out{0%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .cr3 .cr-a,.cr3 .cr-b{animation:none}
+}
