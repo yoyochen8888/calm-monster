@@ -33,9 +33,9 @@
    - 使用者已同意由 Claude 直接合併，合併後把成果給使用者看。
 6. 一版只做一件事（使用者偏好一版一版做）。
 
-## 載入順序（v91）
-程式：data → family → art → icons → core → calm-flow → home → records → games → corners → corners2 → parent → ambient → intro → wish → review → joy → joy2 → clues → adult2 → emo4 → emo8 → emo12 → emo14 → flow2 → co2 → flow3 → solve → games2 → icons2 → ico3d → emo3d → games3 → learn2 → review3 → yard → season → yard2 → print → cansay → words → mediate → weekneed → gamend → motion → sos2 → backup → main
-樣式：tokens → style → clay → corners2 → games2 → games3 → adult2 → flow2 → co2 → flow3 → solve → learn2 → review3 → season → print → cansay → words → mediate → gamend → motion → sos2 → ico3d → yard2 → phone（phone 永遠最後）
+## 載入順序（v98）
+程式：data → family → art → icons → core → calm-flow → home → records → games → corners → corners2 → parent → ambient → intro → wish → review → joy → joy2 → clues → adult2 → emo4 → emo8 → emo12 → emo14 → flow2 → co2 → flow3 → solve → games2 → icons2 → ico3d → emo3d → games3 → learn2 → review3 → yard → season → yard2 → garden3 → print → cansay → words → mediate → weekneed → gamend → motion → sos2 → backup → main
+樣式：tokens → style → clay → corners2 → games2 → games3 → adult2 → flow2 → co2 → flow3 → solve → learn2 → review3 → season → print → cansay → words → mediate → gamend → motion → sos2 → ico3d → yard2 → garden3 → phone（phone 永遠最後）
 
 - 後面的檔案用「覆蓋或包住前面的函式」的方式加功能（例如 `const _old=renderX; renderX=function(){...}`）。新功能優先開新檔，不大改舊檔，方便單獨拿掉。
 - learn2 用到 icons2 的 `GAME_ICO`，要放在 icons2 後面。
@@ -65,6 +65,7 @@
 - `js/sos2.js`、`css/sos2.css`（v91）「先穩住」（原 🆘 馬上冷靜）大人版：包住 `renderAct()`，S.sos 時在孩子畫面下方加「孩子還不要？」→ 全螢幕大人頁 `openSos2()`（安全、你先慢下來、只說一句 `SOS2_SAY`、依年齡陪 `SOS2_AGE`、先不要、再邀請、找專業）；第一次用說明 `store.sosSeen`；規格見 Project〈SOS大人版規格卡〉。**v94 起按 🆘 先開大人頁**（包住 `#sos` 的 onclick，`S.sos` 時 `openSos2()`），最下面固定「孩子可以了，一起呼吸」（`.sos2bar`），按了才到孩子畫面並唸；第一次用的說明拿掉
 - `sos.html`、`sos.webmanifest`、`icons/sos-192.png`（v95）外出用的第二個主畫面圖示「先穩住」：設定檔起始網址 `./?sos`；`js/sos2.js` 最下面看到 `?sos` 就不跳新手說明、自動按 🆘 開大人頁；網址保留 `?sos`（背景被收掉重新載入還是大人頁），只有自動換版那次（`cmUpdated`）不跳；還沒選年齡就離開會先到選年齡。iOS 每個主畫面圖示的資料分開，這個圖示裡沒有年齡、主角、紀錄。`tools/sync_sw.py` 的 CODE 固定加這兩個檔
 - `js/yard2.js`、`css/yard2.css`（v97）院子微生態：包住 `scene()`，花叢／灌木／蕨類依自己的位置固定地翻轉、0.86–1.14 倍、微調色調（`#y2f1–3` 濾鏡）、搖擺錯開；包住 `bindScene()`，白天才有季節葉子飄過（冬天有雪就不飄，最多 4 片）、有池塘時水面偶爾一圈波紋（點池塘旁草地也會）、鳥屋／長椅偶爾停一隻小鳥，主角走近就飛走。`RM`、晚上、布置模式、換到別的畫面都停；同時最多 6 個；不計分、不收集
+- `js/garden3.js`、`css/garden3.css`（v98）菜園 2.5D 紙娃娃分層：覆寫 `gardenSvg()` 與院子 `yGardenCrops()`，底圖 `img/garden/bg.jpg`、沿用 `img/y_garden.webp`＋季節蘋果樹＋花叢、6 格木框依 `store.crop` 與成長階段貼 `img/garden/c_*.png`（種子／小芽／葉叢／紅蘿蔔／番茄／玉米），保留 `#soil` 濕土漸深、`data-leaf` 摸葉彈跳、`.pour` 下雨雲與 `#drops`
 - `js/joy2.js`（v90）正向夥伴「有多開心」：包住 `friend()`（`opt.mood` 1–4 用 `img/joy_{k}1–4.webp`）、`renderJoy()`（選完夥伴先選有多開心，6 歲以上），紀錄存 `sz`；圖用 `variant_cut.py --full --pad` 切
 - `js/motion.js`、`css/motion.css`（v87）角色動態：`MOTION` 表列出哪些圖有表情圖；畫面上出現 `<image href="img/X.webp">` 就自動疊上 `img/motion/X_{表情}.webp`（主角只疊身體那張）；眨眼、東張西望、寶寶醒來、被點會笑、走到怪獸旁揮手、結束卡歡呼、晚上閉眼。只在家園、圖鑑、怪獸介紹、結束卡（`MV_AREA`），冷靜流程不放。新角色的表情圖做好後加進 `MOTION` 和 `sw.js`。主角穿衣服的版本：臉從 `hero_{type}` 的表情圖對齊貼到 `hero_{type}{1-4}`（揮手、歡呼只有衣服 1）
 - 角色動態試看頁：`docs/motion-preview.html`、表情圖 `img/motion/`（`{原圖名}_{blink|smile|wave|look|cheer|open}.webp`，跟原圖同大小、只有變的地方不同），用 `python3 -I tools/variant_cut.py 原圖 生成圖 輸出` 切。主角一次切完用 `python3 -I tools/hero_variants.py 類型 生成圖資料夾 --face 有表情的衣服編號 [--base1 衣服1參考圖的原圖]`（v88 小兔子：`--face 2 --base1 img/hero_rabbit.webp`；v89 小熊／小狗／小貓／小狐狸：`--face 1 --base1 img/hero_{類型}.webp`）：會切舉手兩格（`wave`、`wave2`，輪流換＝揮手）、歡呼，把閉眼／笑／看旁邊的臉對齊貼到其他衣服；舉手的圖左右各多留 0.35 倍寬，`js/motion.js` 的 `MV_WIDE` 要加上這個主角。v89 起五個主角、14 隻怪獸都有表情圖（小熊眼睛是小圓點，沒有 look；內疚寶寶本來睜眼，沒有 open）；Gemini 生的圖順序偶爾會亂（v89 捨不得），切之前先逐張對過
