@@ -14,7 +14,7 @@
 **六步驟**（照痛點排，一版只做一步）：
 1. ✅ 按 🆘 先開大人頁，最下面固定「孩子可以了，一起呼吸」（v94，2026-12-07 上線）
 2. 量基準：手機鎖著開始計時，到看到大人頁要幾秒、按幾下；iPhone、iPad 各記一次（不用寫程式）
-3. 外出用：做一個打開就直達「先穩住」的入口，加到 iPhone 主畫面當第二個圖示（iOS 會不會照這個網址開：未查證，要實機試）
+3. ✅ 外出用：`sos.html` 加到 iPhone 主畫面當第二個圖示「先穩住」，一點就是大人頁（v95，待實機測：加主畫面、飛航模式）
 4. 在家用：印「冷靜角海報」（右上「👀 給大人」→ 往下捲到「列印」）貼在常發生的地方，危機時看牆上就好（不用寫程式）
 5. 驗收：接下來 3 次危機，各在手機備忘錄記一行「拿起手機到看到大人頁幾秒？有沒有照著做？」
 6. 2026-12-21 看紀錄：秒數有沒有變短、有沒有用上，再決定下一步（繼續改危機入口，或回到家園、技術待辦）
@@ -63,6 +63,7 @@
 - `js/games3.js`、`css/games3.css`（v84 起）小遊戲場景換成生成圖：跑道 `img/scene/track.webp`、走路的烏龜 `turtlewalk`；泡泡池塘 `bubblepond`（v85）、安靜觀察森林／池塘／海邊 `forest`、`pondside`、`sea`（v86，改 `WSCENES` 的 bg、拿掉 deco）都在 `img/scene/`。記憶翻牌牌背 `img/game/cardback.webp`（v83，在 games2.css）
 - `js/gamend.js`（v82）小遊戲共通結束卡：包住 `gameReward()`，記憶翻牌、烏龜兔子石頭、顏色泡泡、猜猜是誰玩完跳同一張卡（主角＋描述＋星星＋再玩一次／回遊戲區）；新遊戲加進 `GEND`
 - `js/sos2.js`、`css/sos2.css`（v91）「先穩住」（原 🆘 馬上冷靜）大人版：包住 `renderAct()`，S.sos 時在孩子畫面下方加「孩子還不要？」→ 全螢幕大人頁 `openSos2()`（安全、你先慢下來、只說一句 `SOS2_SAY`、依年齡陪 `SOS2_AGE`、先不要、再邀請、找專業）；第一次用說明 `store.sosSeen`；規格見 Project〈SOS大人版規格卡〉。**v94 起按 🆘 先開大人頁**（包住 `#sos` 的 onclick，`S.sos` 時 `openSos2()`），最下面固定「孩子可以了，一起呼吸」（`.sos2bar`），按了才到孩子畫面並唸；第一次用的說明拿掉
+- `sos.html`、`sos.webmanifest`、`icons/sos-192.png`（v95）外出用的第二個主畫面圖示「先穩住」：設定檔起始網址 `./?sos`；`js/sos2.js` 最下面看到 `?sos` 就不跳新手說明、自動按 🆘 開大人頁；網址保留 `?sos`（背景被收掉重新載入還是大人頁），只有自動換版那次（`cmUpdated`）不跳；還沒選年齡就離開會先到選年齡。iOS 每個主畫面圖示的資料分開，這個圖示裡沒有年齡、主角、紀錄。`tools/sync_sw.py` 的 CODE 固定加這兩個檔
 - `js/joy2.js`（v90）正向夥伴「有多開心」：包住 `friend()`（`opt.mood` 1–4 用 `img/joy_{k}1–4.webp`）、`renderJoy()`（選完夥伴先選有多開心，6 歲以上），紀錄存 `sz`；圖用 `variant_cut.py --full --pad` 切
 - `js/motion.js`、`css/motion.css`（v87）角色動態：`MOTION` 表列出哪些圖有表情圖；畫面上出現 `<image href="img/X.webp">` 就自動疊上 `img/motion/X_{表情}.webp`（主角只疊身體那張）；眨眼、東張西望、寶寶醒來、被點會笑、走到怪獸旁揮手、結束卡歡呼、晚上閉眼。只在家園、圖鑑、怪獸介紹、結束卡（`MV_AREA`），冷靜流程不放。新角色的表情圖做好後加進 `MOTION` 和 `sw.js`。主角穿衣服的版本：臉從 `hero_{type}` 的表情圖對齊貼到 `hero_{type}{1-4}`（揮手、歡呼只有衣服 1）
 - 角色動態試看頁：`docs/motion-preview.html`、表情圖 `img/motion/`（`{原圖名}_{blink|smile|wave|look|cheer|open}.webp`，跟原圖同大小、只有變的地方不同），用 `python3 -I tools/variant_cut.py 原圖 生成圖 輸出` 切。主角一次切完用 `python3 -I tools/hero_variants.py 類型 生成圖資料夾 --face 有表情的衣服編號 [--base1 衣服1參考圖的原圖]`（v88 小兔子：`--face 2 --base1 img/hero_rabbit.webp`；v89 小熊／小狗／小貓／小狐狸：`--face 1 --base1 img/hero_{類型}.webp`）：會切舉手兩格（`wave`、`wave2`，輪流換＝揮手）、歡呼，把閉眼／笑／看旁邊的臉對齊貼到其他衣服；舉手的圖左右各多留 0.35 倍寬，`js/motion.js` 的 `MV_WIDE` 要加上這個主角。v89 起五個主角、14 隻怪獸都有表情圖（小熊眼睛是小圓點，沒有 look；內疚寶寶本來睜眼，沒有 open）；Gemini 生的圖順序偶爾會亂（v89 捨不得），切之前先逐張對過
@@ -96,6 +97,7 @@
 - 晚上測試先設 `S.forceNight=false`。
 - 整頁截圖（full_page）會把固定導覽列疊在中間，用一般截圖＋捲動。
 - 測試環境載不到網路字型（粉圓體），字型看起來不同是正常的。
+- `./?sos`（資料全空、有資料都要測）：不跳新手說明、直接是大人頁；資料全空時「✕ 先離開」要到選年齡；設了 `sessionStorage.cmUpdated` 不跳大人頁；`sos.html` 模擬從主畫面打開（`navigator.standalone=true`）要自動轉到大人頁；離線也要打得開。
 - 🆘「先穩住」：按下去先出大人頁，「孩子可以了，一起呼吸」在每種尺寸的第一個畫面都要看得到（固定在底部）；按了之後孩子畫面的「開始」在 390×844 第一個畫面要看得到。
 
 ## 生圖素材

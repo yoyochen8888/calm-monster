@@ -6,7 +6,7 @@
   python3 -I tools/sync_sw.py --check      只檢查不改；有問題就列出來並回傳 1（之後給 CI 用）
 
 CODE（程式，每版整包重抓）：
-  - './'、index.html、manifest.webmanifest、pond/index.html
+  - './'、index.html、manifest.webmanifest、pond/index.html、sos.html、sos.webmanifest（v95「先穩住」圖示）
   - index.html 裡 <link href> 的 css、<script src> 的 js（照載入順序）
 MEDIA（圖，跨版本沿用；值是內容 SHA-256 前 8 碼，內容變了裝置才會重抓）：
   - index.html 裡 <link href> 的 icons、img/ 底下所有圖（含子資料夾）、pond/assets/ 的圖
@@ -56,7 +56,7 @@ def build():
     css = re.findall(r'<link[^>]+href="(css/[^"]+)"', html)
     icons = re.findall(r'<link[^>]+href="(icons/[^"]+)"', html)
     js = re.findall(r'<script[^>]+src="(js/[^"]+)"', html)
-    code = uniq(['./', 'index.html', 'manifest.webmanifest'] + css + js + ['pond/index.html'])
+    code = uniq(['./', 'index.html', 'manifest.webmanifest'] + css + js + ['pond/index.html', 'sos.html', 'sos.webmanifest'])
     imgs = uniq(icons + walk_imgs('img') + walk_imgs('pond/assets'))
     missing = [f for f in code + imgs if f != './' and not os.path.exists(os.path.join(ROOT, f))]
     bad = [f for f in code + imgs if "'" in f or '\\' in f]

@@ -1,0 +1,15 @@
+{
+  "name": "先穩住",
+  "short_name": "先穩住",
+  "description": "危機時大人先看：先顧安全、你先慢下來、只說一句",
+  "lang": "zh-Hant-TW",
+  "start_url": "./?sos",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FDFBF7",
+  "theme_color": "#FDFBF7",
+  "icons": [
+    {"src": "icons/sos-192.png", "sizes": "192x192", "type": "image/png"}
+  ]
+}
