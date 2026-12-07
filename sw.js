@@ -4,7 +4,7 @@
    - 程式（CODE：html、js、css）放 calm-monster-code-版本，每版整包重抓；抓不齊就不換版，舊版照常用。
      平常先用存好的（整版一致）；新版在背景裝好後，頁面回到家園時自動重新整理換版（js/backup.js）
    - 圖（MEDIA：檔名＋內容指紋）放 calm-monster-media，跨版本沿用，只抓新的或內容變了的圖 */
-const VERSION='v98';
+const VERSION='v99';
 const CODE=[
   './',
   'index.html',
@@ -33,6 +33,7 @@ const CODE=[
   'css/ico3d.css',
   'css/yard2.css',
   'css/garden3.css',
+  'css/crit3d.css',
   'css/phone.css',
   'js/data.js',
   'js/family.js',
@@ -73,6 +74,7 @@ const CODE=[
   'js/season.js',
   'js/yard2.js',
   'js/garden3.js',
+  'js/crit3d.js',
   'js/print.js',
   'js/cansay.js',
   'js/words.js',
@@ -99,6 +101,17 @@ const MEDIA={
   'img/angryg2.webp':'7945da16',
   'img/angryg3.webp':'ea603022',
   'img/angryg4.webp':'33111b12',
+  'img/crit/bee_a.png':'0973ca3f',
+  'img/crit/bee_b.png':'3423868a',
+  'img/crit/bf_pink_a.png':'6195119e',
+  'img/crit/bf_pink_b.png':'bfc66a3d',
+  'img/crit/bf_purple_a.png':'f3d2291b',
+  'img/crit/bf_purple_b.png':'3f4f5965',
+  'img/crit/bf_yellow_a.png':'3681c46c',
+  'img/crit/bf_yellow_b.png':'32ae7f59',
+  'img/crit/bird_fly.png':'7cb949d5',
+  'img/crit/bird_sit.png':'9ef4690c',
+  'img/crit/sign.png':'71b9b44b',
   'img/defiant0.webp':'44c17a7e',
   'img/defiant1.webp':'fecd3182',
   'img/defiant2.webp':'a23f20fd',
