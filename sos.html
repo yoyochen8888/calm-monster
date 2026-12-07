@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>先穩住</title>
+<!-- v95：外出用的第二個主畫面圖示「先穩住」。設定檔 sos.webmanifest 的起始網址是 ./?sos（js/sos2.js 會直接打開大人頁） -->
+<link rel="manifest" href="sos.webmanifest">
+<meta name="theme-color" content="#FDFBF7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="先穩住">
+<link rel="apple-touch-icon" href="icons/sos-192.png">
+<link rel="icon" href="icons/sos-192.png">
+<script>
+/* 從主畫面的「先穩住」圖示打開時（萬一 iOS 用的是這一頁的網址），直接到大人頁 */
+try{if(navigator.standalone===true||matchMedia('(display-mode: standalone)').matches)location.replace('./?sos')}catch(e){}
+</script>
+<link rel="stylesheet" href="css/tokens.css">
+<style>
+/* 只用 css/tokens.css 的變數；沒有動畫 */
+body{margin:0;background:var(--t-bg);color:var(--t-ink);font-family:"Huninn","Noto Sans TC",system-ui,sans-serif;line-height:1.65}
+main{max-width:560px;margin:0 auto;padding:calc(var(--t-sp-5) + env(safe-area-inset-top)) var(--t-sp-4) calc(var(--t-sp-6) + env(safe-area-inset-bottom))}
+.card{background:var(--t-card);border-radius:var(--t-r-l);box-shadow:var(--t-shadow-card);padding:var(--t-sp-5) var(--t-sp-4)}
+.head{display:flex;align-items:center;gap:var(--t-sp-3);margin-bottom:var(--t-sp-2)}
+.head img{width:72px;height:72px;flex:none;background:var(--t-sky-l);border-radius:var(--t-r-m)}
+h1{font-size:var(--t-fs-2xl);margin:0}
+.lead{font-size:var(--t-fs-m);margin:0 0 var(--t-sp-4)}
+h2{font-size:var(--t-fs-l);margin:var(--t-sp-4) 0 var(--t-sp-2)}
+ol{margin:0;padding:0;list-style:none;counter-reset:s}
+ol li{counter-increment:s;display:flex;gap:var(--t-sp-3);padding:var(--t-sp-3) 0;border-top:1.5px dashed var(--t-line);font-size:var(--t-fs-m)}
+ol li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:var(--t-r-round);background:var(--t-sky-d);color:var(--t-paper);display:flex;align-items:center;justify-content:center;font-weight:700}
+ol small{display:block;color:var(--t-ink-soft);font-size:var(--t-fs-s)}
+.note{background:var(--t-sky-l);border-radius:var(--t-r-m);padding:var(--t-sp-3);margin-top:var(--t-sp-4);font-size:var(--t-fs-s)}
+.note p{margin:0}.note p+p{margin-top:var(--t-sp-2)}
+.go{display:block;text-align:center;text-decoration:none;margin-top:var(--t-sp-5);background:var(--t-mint);color:var(--t-ink);font-weight:700;font-size:var(--t-fs-l);border-radius:var(--t-r-pill);padding:var(--t-sp-3) var(--t-sp-4);min-height:56px;box-sizing:border-box;line-height:32px;box-shadow:0 4px 0 var(--t-mint-d)}
+.back{display:block;text-align:center;margin-top:var(--t-sp-4);color:var(--t-ink-soft);font-size:var(--t-fs-s)}
+</style>
+</head>
+<body>
+<main>
+  <div class="card">
+    <div class="head"><img src="img/ico/sos.webp" alt=""><h1>先穩住</h1></div>
+    <p class="lead">外出也能一點就打開。大人先看該怎麼做，孩子可以了，再一起呼吸。</p>
+
+    <h2>加到主畫面</h2>
+    <ol>
+      <li><div>用 <b>Safari</b> 打開這一頁，按「分享」⬆️<small>找不到的話，點網址旁的「⋯」</small></div></li>
+      <li><div>選「<b>加入主畫面</b>」，名稱是「先穩住」，按「加入」</div></li>
+      <li><div>在有網路的地方先點開一次<small>會在背景存約 9 MB，建議用 Wi-Fi；之後沒有網路也能開</small></div></li>
+    </ol>
+
+    <div class="note">
+      <p>這個圖示只放「先穩住」。平常練習、事後回顧，還是用原本的「怪獸家園」。</p>
+      <p>兩個圖示的紀錄是分開存的（iPhone 的設計），不會互相看到。</p>
+    </div>
+
+    <a class="go" href="./?sos">現在打開先穩住</a>
+    <a class="back" href="./">回到情緒怪獸家園</a>
+  </div>
+</main>
+</body>
+</html>

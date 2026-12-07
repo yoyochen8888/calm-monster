@@ -58,3 +58,19 @@ const _sosClickV94=$('#sos').onclick;
 $('#sos').onclick=function(){const sp=speak;speak=function(){};
   try{_sosClickV94.apply(this,arguments)}finally{speak=sp}
   if(S.sos)openSos2()};
+
+/* v95：?sos 直達。從主畫面的「先穩住」圖示打開（sos.webmanifest 的起始網址是 ./?sos），或任何帶 ?sos 的網址：
+   - 這次開頁不跳新手說明（只是這次不叫，不寫進存檔）；iOS 每個主畫面圖示的資料分開，這個圖示裡可能沒有年齡、主角
+   - 開頁做完（main.js 之後）自動按 🆘 → 直接是大人頁；年齡沒設定時 🆘 本來就用 6–8 歲
+   - 網址保留 ?sos：iPhone 把背景的 App 收掉再重新載入時，還是回到大人頁；只有自動換版那次重新整理（backup.js 留的 cmUpdated）不跳
+   - 還沒選年齡就離開（✕ 先離開、回家園）→ 先到選年齡，照新使用者的順序走，不會卡在選主角
+   拿掉這一段（和 sos.html、sos.webmanifest、icons/sos-192.png）就回到 v94 */
+if(/[?&]sos(=|&|$)/.test(location.search)){
+  const _introV95=typeof showIntro==='function'?showIntro:null;
+  if(_introV95)showIntro=function(){};
+  const _goV95=go;go=function(n){const a=[].slice.call(arguments);if(n===10&&!store.age)a[0]=0;return _goV95.apply(this,a)};
+  document.addEventListener('DOMContentLoaded',()=>{
+    if(_introV95)showIntro=_introV95;
+    let upd=false;try{upd=!!sessionStorage.getItem('cmUpdated')}catch(e){}
+    if(!upd)$('#sos').click()});
+}
