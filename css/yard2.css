@@ -1,0 +1,24 @@
+/* v97：院子微生態（js/yard2.js）。顏色只用 tokens；減少動態時全部不顯示 */
+#y2fx .y2ring{fill:none;stroke:var(--t-paper);stroke-width:1;transform-box:fill-box;transform-origin:center;animation:y2ring 2.6s var(--t-soften) forwards}
+@keyframes y2ring{0%{opacity:.75;transform:scale(.35)}100%{opacity:0;transform:scale(2.2)}}
+/* 葉子、花瓣：從左邊慢慢飄到右邊，上下輕輕晃 */
+#y2fx .y2drift{animation:y2drift 12s linear forwards}
+@keyframes y2drift{0%{transform:translate(0,0);opacity:0}8%{opacity:.9}25%{transform:translate(96px,10px)}50%{transform:translate(190px,-4px)}75%{transform:translate(285px,12px)}92%{opacity:.9}100%{transform:translate(384px,4px);opacity:0}}
+#y2fx .y2spin{transform-box:fill-box;transform-origin:center;animation:y2spin 3s ease-in-out infinite}
+@keyframes y2spin{0%,100%{transform:rotate(-25deg)}50%{transform:rotate(35deg)}}
+#y2fx .y2p.spring{fill:var(--t-coral)}
+#y2fx .y2p.summer{fill:var(--t-mint-d)}
+#y2fx .y2p.autumn{fill:var(--t-butter-d)}
+/* 小鳥：飛下來停住、偶爾點點頭，主角走近就往右上飛走 */
+#y2fx .y2b-body{fill:var(--t-sky-d)}
+#y2fx .y2b-wing{fill:var(--t-sky)}
+#y2fx .y2b-tail{fill:var(--t-sky-d)}
+#y2fx .y2b-eye{fill:var(--t-ink)}
+#y2fx .y2b-beak{fill:var(--t-butter-d)}
+#y2fx .y2land{animation:y2land 1.2s var(--t-soften) both}
+@keyframes y2land{0%{transform:translate(40px,-60px);opacity:0}30%{opacity:1}100%{transform:translate(0,0)}}
+#y2fx .y2peck{transform-box:fill-box;transform-origin:50% 100%;animation:y2peck 4.2s ease-in-out 1.4s infinite}
+@keyframes y2peck{0%,80%,100%{transform:rotate(0)}86%{transform:rotate(14deg)}92%{transform:rotate(0)}}
+#y2fx .y2bird.away .y2land{animation:y2away 1.4s ease-in forwards}
+@keyframes y2away{0%{transform:translate(0,0);opacity:1}100%{transform:translate(90px,-120px);opacity:0}}
+@media (prefers-reduced-motion:reduce){#y2fx{display:none}}
