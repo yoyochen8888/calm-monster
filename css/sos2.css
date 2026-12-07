@@ -25,3 +25,17 @@ body.sos2open #sos,body.sos2open .tabbar{visibility:hidden}
 /* 外框 .sos2 底部有留白，bottom 用負的同樣距離，按鈕才會貼齊螢幕底、下面不露出內容 */
 .sos2bar{position:sticky;bottom:calc(-1 * (var(--t-sp-6) + env(safe-area-inset-bottom)));z-index:1;margin-top:var(--t-sp-3);padding:var(--t-sp-3) 0 calc(var(--t-sp-3) + env(safe-area-inset-bottom));background:var(--t-card);border-top:1.5px dashed var(--t-line)}
 .sos2go{display:block;width:100%;min-height:56px;font-size:var(--t-fs-l)}
+/* v96：介面調整（危機當下單手看、單手按）。只用 tokens，沒有動畫 */
+.sos2sub{line-height:1.6;margin-right:calc(44px + var(--t-sp-2))}
+.sos2x{width:44px;height:44px}
+.sos2step:first-of-type>i{background:var(--t-warn)}
+.sos2step>div{flex:1;min-width:0}
+.sos2say{line-height:1.45;min-height:56px;padding:var(--t-sp-3) var(--t-sp-4);box-shadow:0 var(--t-sp-1) 0 var(--t-sky-d)}
+.sos2say small{font-size:var(--t-fs-s);margin-top:var(--t-sp-1)}
+.sos2again b{font-size:var(--t-fs-l)}
+.sos2again span{font-size:var(--t-fs-m)}
+.sos2not,.sos2pro{border:2px solid var(--t-line);border-radius:var(--t-r-m);padding:0 var(--t-sp-3);font-size:var(--t-fs-m)}
+.sos2not{background:var(--t-butter-l)}
+.sos2not summary,.sos2pro summary{padding:var(--t-sp-3) 0;line-height:1.4}
+.sos2not ul,.sos2pro p{padding-bottom:var(--t-sp-3)}
+.sos2not li+li{margin-top:var(--t-sp-1)}
