@@ -1,5 +1,24 @@
 # 情緒怪獸家園（calm-monster）— 給 Claude Code 的工作說明
 
+## 專案卡（草稿，請確認後刪掉括號標記）
+**目標**：大人能在當下拿來陪孩子處理情緒、事後回顧；日常也能學習情緒，並有溫暖療癒的氛圍。（依檔案＋你說過的）
+
+**痛點**（只寫一個）：
+- 危機時打開 App 了，卻不知道該按哪裡、找不到給大人看的做法。（2026-12-07 你說的；危機在家裡和外出都有，拿 App 的是大人）
+
+**不做**：
+1. 不做收集全部、比拼、花很多時間的玩法。（你說過）
+2. 一版只做一件事，不一次改多處。（依 CLAUDE.md）
+3. 不大改舊檔，新功能開新檔，方便單獨拿掉。（依 CLAUDE.md）
+
+**六步驟**：
+1. 盤點家園現有場景和素材
+2. 挑出最不生動的 3 處
+3. 選一處，先用程式畫出改版
+4. 跑 sync_sw 檢查，在 iPad 實測
+5. 開 PR 附前後截圖，你確認後合併
+6. 隔週評估用起來是否放鬆，再決定下一處
+
 給 3–12 歲孩子和陪伴大人用的情緒學習小工具。純前端（HTML／CSS／JS，沒有建置工具），GitHub Pages 發布：https://yoyochen8888.github.io/calm-monster/
 使用者主要用 iPad，也用 iPhone。使用者說中文（繁體），回覆、註解、介面文字都用繁體中文。
 
@@ -43,7 +62,7 @@
 - `js/ico3d.js`（v79）3D 黏土圖示：包住 `clayIcon()`，`img/ico/{名稱}.webp` 有就用圖（`ICO3D`、`ICO3D_ALIAS`）；冷靜流程大圖會動的（推牆、營火、烏龜縮頭）維持程式畫；底部導覽、上方按鈕、🆘 也換。新圖示用 `python3 -I tools/icon_cut.py` 切。**原本寫 `xxx svg{width…}` 的樣式，要在 `css/ico3d.css` 補一條 `.ico3d` 的**
 - `js/games3.js`、`css/games3.css`（v84 起）小遊戲場景換成生成圖：跑道 `img/scene/track.webp`、走路的烏龜 `turtlewalk`；泡泡池塘 `bubblepond`（v85）、安靜觀察森林／池塘／海邊 `forest`、`pondside`、`sea`（v86，改 `WSCENES` 的 bg、拿掉 deco）都在 `img/scene/`。記憶翻牌牌背 `img/game/cardback.webp`（v83，在 games2.css）
 - `js/gamend.js`（v82）小遊戲共通結束卡：包住 `gameReward()`，記憶翻牌、烏龜兔子石頭、顏色泡泡、猜猜是誰玩完跳同一張卡（主角＋描述＋星星＋再玩一次／回遊戲區）；新遊戲加進 `GEND`
-- `js/sos2.js`、`css/sos2.css`（v91）「先穩住」（原 🆘 馬上冷靜）大人版：包住 `renderAct()`，S.sos 時在孩子畫面下方加「孩子還不要？」→ 全螢幕大人頁 `openSos2()`（安全、你先慢下來、只說一句 `SOS2_SAY`、依年齡陪 `SOS2_AGE`、先不要、再邀請、找專業）；第一次用說明 `store.sosSeen`；規格見 Project〈SOS大人版規格卡〉
+- `js/sos2.js`、`css/sos2.css`（v91）「先穩住」（原 🆘 馬上冷靜）大人版：包住 `renderAct()`，S.sos 時在孩子畫面下方加「孩子還不要？」→ 全螢幕大人頁 `openSos2()`（安全、你先慢下來、只說一句 `SOS2_SAY`、依年齡陪 `SOS2_AGE`、先不要、再邀請、找專業）；第一次用說明 `store.sosSeen`；規格見 Project〈SOS大人版規格卡〉。**v94 起按 🆘 先開大人頁**（包住 `#sos` 的 onclick，`S.sos` 時 `openSos2()`），最下面固定「孩子可以了，一起呼吸」（`.sos2bar`），按了才到孩子畫面並唸；第一次用的說明拿掉
 - `js/joy2.js`（v90）正向夥伴「有多開心」：包住 `friend()`（`opt.mood` 1–4 用 `img/joy_{k}1–4.webp`）、`renderJoy()`（選完夥伴先選有多開心，6 歲以上），紀錄存 `sz`；圖用 `variant_cut.py --full --pad` 切
 - `js/motion.js`、`css/motion.css`（v87）角色動態：`MOTION` 表列出哪些圖有表情圖；畫面上出現 `<image href="img/X.webp">` 就自動疊上 `img/motion/X_{表情}.webp`（主角只疊身體那張）；眨眼、東張西望、寶寶醒來、被點會笑、走到怪獸旁揮手、結束卡歡呼、晚上閉眼。只在家園、圖鑑、怪獸介紹、結束卡（`MV_AREA`），冷靜流程不放。新角色的表情圖做好後加進 `MOTION` 和 `sw.js`。主角穿衣服的版本：臉從 `hero_{type}` 的表情圖對齊貼到 `hero_{type}{1-4}`（揮手、歡呼只有衣服 1）
 - 角色動態試看頁：`docs/motion-preview.html`、表情圖 `img/motion/`（`{原圖名}_{blink|smile|wave|look|cheer|open}.webp`，跟原圖同大小、只有變的地方不同），用 `python3 -I tools/variant_cut.py 原圖 生成圖 輸出` 切。主角一次切完用 `python3 -I tools/hero_variants.py 類型 生成圖資料夾 --face 有表情的衣服編號 [--base1 衣服1參考圖的原圖]`（v88 小兔子：`--face 2 --base1 img/hero_rabbit.webp`；v89 小熊／小狗／小貓／小狐狸：`--face 1 --base1 img/hero_{類型}.webp`）：會切舉手兩格（`wave`、`wave2`，輪流換＝揮手）、歡呼，把閉眼／笑／看旁邊的臉對齊貼到其他衣服；舉手的圖左右各多留 0.35 倍寬，`js/motion.js` 的 `MV_WIDE` 要加上這個主角。v89 起五個主角、14 隻怪獸都有表情圖（小熊眼睛是小圓點，沒有 look；內疚寶寶本來睜眼，沒有 open）；Gemini 生的圖順序偶爾會亂（v89 捨不得），切之前先逐張對過
@@ -77,10 +96,16 @@
 - 晚上測試先設 `S.forceNight=false`。
 - 整頁截圖（full_page）會把固定導覽列疊在中間，用一般截圖＋捲動。
 - 測試環境載不到網路字型（粉圓體），字型看起來不同是正常的。
-- 🆘「先穩住」的「開始」在 390×844 第一個畫面要看得到。
+- 🆘「先穩住」：按下去先出大人頁，「孩子可以了，一起呼吸」在每種尺寸的第一個畫面都要看得到（固定在底部）；按了之後孩子畫面的「開始」在 390×844 第一個畫面要看得到。
 
 ## 生圖素材
 使用者用 Gemini／Gemini Spark 生圖，Claude 負責去背、裁切、轉 webp、放進 `img/`。背景一律綠 #00FF00（綠色物件用洋紅 #FF00FF）、沒有影子；角色圖上方偶爾有模糊殘影頭，去背時丟掉。
 
 ## 詳細紀錄
 版本紀錄與每版改了什麼在 claude.ai Project「03-1 情緒怪獸」的〈情緒怪獸冷靜站-專案說明〉與〈情緒怪獸-Notion資料優化規劃〉。
+
+## 外部子代理協作規範（Antigravity CLI）
+本機已就緒 Google Antigravity CLI（`agy`）。在以下情境中，請使用 Bash 工具執行 `agy -p "<具體提示詞>"` 呼叫 Gemini 協助：
+- **第二意見（Code Review）：** 完成重要功能或重構後，執行 `agy -p "@檔案路徑 請檢查此檔案的邏輯漏洞與邊界條件"` 取得審核建議。
+- **長文本與跨檔案摘要：** 需要快速整理大量資料或文件時，交給 `agy -p` 摘要後再整合。
+- **圖片素材生成：** 需要生成配圖或素材時，透過 `agy -p` 協助產出。
