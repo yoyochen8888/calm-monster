@@ -85,6 +85,16 @@ button.b.on{background:var(--t-mint-l);box-shadow:inset 0 2px 0 var(--t-rim),0 4
       <button class="b" data-a="mon:night">🌙 晚上</button>
     </div>
   </section>
+  <section class="card">
+    <h2>正向夥伴（v102）</h2><p class="s">開心、好奇、驕傲：眨眼・點了會笑；感恩、安心和寶寶階段：平常閉眼，偶爾張開眼睛看看</p>
+    <div class="stage" id="sJoy"><div class="shadow"></div><div class="chr" id="joy"></div></div>
+    <div class="row" id="joyKinds">
+      <button class="b on" data-jk="happy">開心</button><button class="b" data-jk="curious">好奇</button><button class="b" data-jk="proud">驕傲</button><button class="b" data-jk="grateful">感恩</button><button class="b" data-jk="safe">安心</button>
+    </div>
+    <div class="row" id="joyStages">
+      <button class="b on" data-jg="1">1</button><button class="b" data-jg="2">2</button><button class="b" data-jg="3">3</button><button class="b" data-jg="4">4</button>
+    </div>
+  </section>
 </div>
 
 <div class="note">
@@ -129,6 +139,21 @@ document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>setStage(+b.datas
 (function wake(){later(()=>{if(!monBusy&&!monNight&&g===1)show(mon,'open',2200);wake()},4000,8000)})();
 (function zz(){later(()=>{if(monNight)fx(sMon,'z','z',sMon.clientWidth/2+40,70);zz()},1600,2600)})();
 mon.onclick=()=>{if(monNight)return;monBusy=true;show(mon,g===1?'open':'smile');anim(mon,'hop');fx(sMon,'','♥',sMon.clientWidth/2+56,60);setTimeout(()=>{monBusy=false;show(mon,'')},1200)};
+
+/* ---------- 正向夥伴（v102，跟 js/motion.js 的 MOTION 表一樣） ---------- */
+const joy=document.getElementById('joy'),sJoy=document.getElementById('sJoy');
+const JOYV={happy:['open','bs','bs','bs'],curious:['bs','bs','bs','bs'],proud:['bs','bs','bs','bs'],grateful:['open','open','open','open'],safe:['open','open','open','open']};
+let jk='happy',jg=1,joyBusy=false;
+const joyOpen=()=>JOYV[jk][jg-1]==='open';
+function setJoy(){const f=`joy_${jk}g${jg}`;makeChr(joy,f,joyOpen()?{open:`${f}_open`}:{blink:`${f}_blink`,smile:`${f}_smile`});
+  document.querySelectorAll('[data-jk]').forEach(b=>b.classList.toggle('on',b.dataset.jk===jk));
+  document.querySelectorAll('[data-jg]').forEach(b=>b.classList.toggle('on',+b.dataset.jg===jg));hold(joy,'')}
+setJoy();
+document.querySelectorAll('[data-jk]').forEach(b=>b.onclick=()=>{jk=b.dataset.jk;setJoy()});
+document.querySelectorAll('[data-jg]').forEach(b=>b.onclick=()=>{jg=+b.dataset.jg;setJoy()});
+(function blink(){later(()=>{if(!joyBusy&&!joyOpen())show(joy,'blink',150);blink()},2600,6000)})();
+(function wake(){later(()=>{if(!joyBusy&&joyOpen())show(joy,'open',2200);wake()},5000,10000)})();
+joy.onclick=()=>{joyBusy=true;show(joy,joyOpen()?'open':'smile');anim(joy,'hop');fx(sJoy,'','♥',sJoy.clientWidth/2+56,60);setTimeout(()=>{joyBusy=false;show(joy,'')},1100)};
 
 /* ---------- 按鈕 ---------- */
 document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const [who,a]=b.dataset.a.split(':');
