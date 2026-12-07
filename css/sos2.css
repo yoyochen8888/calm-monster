@@ -21,3 +21,7 @@
 .sos2again span{line-height:1.65}
 .sos2btns{margin-top:var(--t-sp-4);justify-content:center;flex-wrap:wrap}
 body.sos2open #sos,body.sos2open .tabbar{visibility:hidden}
+/* v94：按 🆘 先開大人頁；最下面固定「孩子可以了，一起呼吸」，捲到哪裡都看得到（不彈、不閃、沒有動畫） */
+/* 外框 .sos2 底部有留白，bottom 用負的同樣距離，按鈕才會貼齊螢幕底、下面不露出內容 */
+.sos2bar{position:sticky;bottom:calc(-1 * (var(--t-sp-6) + env(safe-area-inset-bottom)));z-index:1;margin-top:var(--t-sp-3);padding:var(--t-sp-3) 0 calc(var(--t-sp-3) + env(safe-area-inset-bottom));background:var(--t-card);border-top:1.5px dashed var(--t-line)}
+.sos2go{display:block;width:100%;min-height:56px;font-size:var(--t-fs-l)}

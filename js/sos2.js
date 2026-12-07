@@ -2,6 +2,9 @@
    規格：Project〈情緒怪獸-SOS大人版規格卡〉。依據：第 3 級先共同調節、句子越短越好、少說否定的話、不用螢幕安撫。
    - 孩子畫面（一起呼吸）照舊；上方藍色大人框加「孩子還不要？大人看這裡」→ 打開一頁給大人看（不自動唸、沒有動畫）
    - 第一次用時出現一句說明（store.sosSeen）
+   v94：危機時拿 App 的是大人，所以按 🆘 先開這一頁（大人先看）；最下面固定一顆「孩子可以了，一起呼吸」，按了才到孩子的呼吸畫面並唸給孩子聽
+   - 藍色框的「孩子還不要？大人看這裡」照舊，可以再打開；第一次用的說明拿掉（這頁自己就是說明）
+   - 只想回到 v91 的順序：拿掉最下面「v94：按 🆘 先開大人頁」那一段
    - 拿掉這個檔案和 css/sos2.css 就回到 v90（按鈕名稱在 index.html） */
 const SOS2_SAY=['我在這裡。','你很生氣，我陪你。','想哭就哭，我在旁邊。','我不會讓你打人，也會保護你。','你想要抱抱，還是我坐在這裡？'];
 const SOS2_AGE={
@@ -11,23 +14,26 @@ const SOS2_AGE={
 const SOS2_NOT=['問「為什麼」、講道理','說「不要哭了」「有什麼好生氣的」','數到三、威脅（「再這樣就不帶你出去」）','說「不理你了」然後走開','拿平板或影片讓他安靜下來'];
 
 function sos2Html(){const age=S.age||'mid',i=(S.sos2i||0)%SOS2_SAY.length;
-  return `<div class="sos2in" role="dialog" aria-label="孩子還不要也沒關係">
-    <button class="sos2x" id="sos2X" aria-label="關閉">✕</button>
-    <p class="sos2h">孩子還不要也沒關係</p>
-    <p class="sos2sub">給大人看的。先顧好安全，陪著就好。</p>
+  return `<div class="sos2in" role="dialog" aria-label="先穩住：大人先看這頁">
+    <button class="sos2x" id="sos2X" aria-label="關閉，回到孩子的呼吸畫面">✕</button>
+    <p class="sos2h">先穩住：大人先看這頁</p>
+    <p class="sos2sub">孩子還不想跟著做也沒關係，先顧好安全、陪著就好。孩子可以了，再按最下面的「一起呼吸」。</p>
     <div class="sos2step"><i>1</i><div><b>先顧安全</b><span>有人可能受傷時，先把人或東西移開；需要時擋住他的手。</span></div></div>
     <div class="sos2step"><i>2</i><div><b>你先慢下來</b><span>吸一口氣、蹲低、聲音放小放慢。孩子比較容易跟著你的速度慢下來。</span></div></div>
     <div class="sos2step"><i>3</i><div><b>只說一句</b><button class="sos2say" id="sos2Say">「${SOS2_SAY[i]}」<small>點一下換一句</small></button></div></div>
     <div class="sos2step"><i>4</i><div><b>這樣陪</b><span>${SOS2_AGE[age]||SOS2_AGE.mid}<br>關掉電視、把聲音調小，或一起移到安靜一點的地方（大人一起去）。</span></div></div>
     <details class="sos2not"><summary>先不要做的事</summary><ul>${SOS2_NOT.map(x=>`<li>${x}</li>`).join('')}</ul></details>
     <div class="sos2again"><b>再邀請一次</b><span>他的身體看起來鬆一點了（哭聲變小、會看你），再說：「我在這裡呼吸，你想加入就來。」</span></div>
-    <div class="row sos2btns"><button class="btn ghost" id="sos2Stay">先陪著就好</button><button class="btn" id="sos2Go">他願意了，一起呼吸</button></div>
+    <div class="row sos2btns"><button class="btn ghost" id="sos2Stay">先陪著就好</button></div>
+    <div class="sos2bar"><button class="btn sos2go" id="sos2Go">孩子可以了，一起呼吸</button></div>
     <details class="sos2pro"><summary>什麼時候找專業</summary><p>幾乎每天好幾次、一次很久，或常常傷到自己或別人 → 兒童心智科、臨床心理師。</p></details>
   </div>`}
 function openSos2(){let o=$('#sos2');if(!o){o=document.createElement('div');o.id='sos2';o.className='sos2';document.body.appendChild(o)}
   const draw=()=>{o.innerHTML=sos2Html();
     $('#sos2Say').onclick=()=>{S.sos2i=((S.sos2i||0)+1)%SOS2_SAY.length;const k=o.scrollTop;draw();o.scrollTop=k};
-    $('#sos2X').onclick=$('#sos2Go').onclick=closeSos2;
+    $('#sos2X').onclick=closeSos2;
+    /* v94：孩子可以了才唸給孩子聽（打開大人頁時已經把聲音停掉） */
+    $('#sos2Go').onclick=()=>{closeSos2();speak('沒關係，我在這裡。我們先一起呼吸。')};
     $('#sos2Stay').onclick=()=>{o.scrollTop=0}};
   draw();o.hidden=false;o.scrollTop=0;document.body.classList.add('sos2open');
   if(typeof speechSynthesis!=='undefined')try{speechSynthesis.cancel()}catch(e){}}
@@ -38,7 +44,11 @@ renderAct=function(){_renderActSos2.apply(this,arguments);
   if(!S.sos){closeSos2();return}
   const bar=document.querySelector('#sosAdult .sosadult');if(!bar)return;
   bar.insertAdjacentHTML('beforeend','<button class="sos2link" id="sos2Open">孩子還不要？大人看這裡 ›</button>');
-  $('#sos2Open').onclick=openSos2;
-  if(!store.sosSeen){store.sosSeen=1;save();if(typeof toast==='function')toast('「先穩住」是情緒很大的時候用的。孩子還不要的話，看藍色框裡給大人的做法。')}};
+  $('#sos2Open').onclick=openSos2};
 /* 離開冷靜流程就收起來 */
 const _goSos2=go;go=function(){closeSos2();return _goSos2.apply(this,arguments)};
+
+/* v94：按 🆘 先開大人頁。危機時拿 App 的是大人；孩子可以了，再按最下面的「一起呼吸」。
+   只包 🆘 的按鈕（parent.js）：已經在冷靜流程中、選好怪獸的不算「先穩住」（S.sos 是 false），不開 */
+const _sosClickV94=$('#sos').onclick;
+$('#sos').onclick=function(){_sosClickV94.apply(this,arguments);if(S.sos)openSos2()};
