@@ -28,7 +28,7 @@ const MOTION={
 /* v89：五個主角、13 隻怪獸都有表情圖了（小熊的眼睛是小圓點，沒有「看旁邊」；內疚寶寶本來就睜眼，沒有「醒來」）
    v88：舉手的圖左右各多留 0.35 倍寬（手才不會被切掉），疊上去時跟著放寬。tools/hero_variants.py 的 PADF 要一樣 */
 const MV_WIDE=/^hero_(fox|rabbit|bear|dog|cat)\d$/,MV_PAD={wave:.35,wave2:.35,cheer:.35};
-const MV_AREA='[data-step="10"],[data-step="9"],[data-step="22"],[data-step="27"],.gend';
+const MV_AREA='[data-step="25"],[data-step="10"],[data-step="9"],[data-step="22"],[data-step="27"],.gend';
 function mvKey(href){const m=/^img\/([\w]+)\.webp$/.exec(href||'');return m&&MOTION[m[1]]?m[1]:''}
 /* 在 <image> 旁邊疊上表情圖（主角是紙偶：只疊在身體那一張上，兩腳不動） */
 function mvDecorate(root){
