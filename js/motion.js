@@ -23,7 +23,13 @@ const MOTION={
   embarrassedg1:['open'],embarrassedg2:['blink','smile'],embarrassedg3:['blink','smile'],embarrassedg4:['blink','smile'],
   guiltyg2:['blink','smile'],guiltyg3:['blink','smile'],guiltyg4:['blink','smile'],
   lonelyg1:['open'],lonelyg2:['blink','smile'],lonelyg3:['blink','smile'],lonelyg4:['blink','smile'],
-  stressg1:['open'],stressg2:['blink','smile'],stressg3:['blink','smile'],stressg4:['blink','smile']
+  stressg1:['open'],stressg2:['blink','smile'],stressg3:['blink','smile'],stressg4:['blink','smile'],
+  /* v102 正向夥伴（家園、圖鑑用的 g1–g4；選夥伴畫面的 0、1–4 不用） */
+  joy_happyg1:['open'],joy_happyg2:['blink','smile'],joy_happyg3:['blink','smile'],joy_happyg4:['blink','smile'],
+  joy_curiousg1:['blink','smile'],joy_curiousg2:['blink','smile'],joy_curiousg3:['blink','smile'],joy_curiousg4:['blink','smile'],
+  joy_proudg1:['blink','smile'],joy_proudg2:['blink','smile'],joy_proudg3:['blink','smile'],joy_proudg4:['blink','smile'],
+  joy_gratefulg1:['open'],joy_gratefulg2:['open'],joy_gratefulg3:['open'],joy_gratefulg4:['open'],
+  joy_safeg1:['open'],joy_safeg2:['open'],joy_safeg3:['open'],joy_safeg4:['open']
 };
 /* v89：五個主角、13 隻怪獸都有表情圖了（小熊的眼睛是小圓點，沒有「看旁邊」；內疚寶寶本來就睜眼，沒有「醒來」）
    v88：舉手的圖左右各多留 0.35 倍寬（手才不會被切掉），疊上去時跟著放寬。tools/hero_variants.py 的 PADF 要一樣 */
