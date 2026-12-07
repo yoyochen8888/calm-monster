@@ -30,12 +30,15 @@ function sos2Html(){const age=S.age||'mid',i=(S.sos2i||0)%SOS2_SAY.length;
   </div>`}
 function openSos2(){let o=$('#sos2');if(!o){o=document.createElement('div');o.id='sos2';o.className='sos2';document.body.appendChild(o)}
   const draw=()=>{o.innerHTML=sos2Html();
-    $('#sos2Say').onclick=()=>{S.sos2i=((S.sos2i||0)+1)%SOS2_SAY.length;const k=o.scrollTop;draw();o.scrollTop=k};
-    $('#sos2X').onclick=closeSos2;
-    /* v94：孩子可以了才唸給孩子聽（打開大人頁時已經把聲音停掉） */
-    $('#sos2Go').onclick=()=>{closeSos2();speak('沒關係，我在這裡。我們先一起呼吸。')};
+    /* v94：只換這一句，不整頁重畫（大人展開的「先不要做的事」不會被收起來） */
+    $('#sos2Say').onclick=function(){S.sos2i=((S.sos2i||0)+1)%SOS2_SAY.length;this.innerHTML=`「${SOS2_SAY[S.sos2i]}」<small>點一下換一句</small>`};
+    /* v94：打開大人頁時孩子畫面的活動已經停下，關掉時重新排好；按「一起呼吸」換回呼吸，才唸給孩子聽 */
+    $('#sos2X').onclick=()=>{closeSos2();renderAct()};
+    $('#sos2Go').onclick=()=>{closeSos2();S.act='breathe';renderAct();speak('沒關係，我在這裡。我們先一起呼吸。')};
     $('#sos2Stay').onclick=()=>{o.scrollTop=0}};
   draw();o.hidden=false;o.scrollTop=0;document.body.classList.add('sos2open');
+  /* v94：大人在看的時候，孩子畫面的活動、提示音、語音都先停下 */
+  if(typeof stopAct==='function')stopAct();
   if(typeof speechSynthesis!=='undefined')try{speechSynthesis.cancel()}catch(e){}}
 function closeSos2(){const o=$('#sos2');if(o)o.hidden=true;document.body.classList.remove('sos2open')}
 
@@ -51,4 +54,7 @@ const _goSos2=go;go=function(){closeSos2();return _goSos2.apply(this,arguments)}
 /* v94：按 🆘 先開大人頁。危機時拿 App 的是大人；孩子可以了，再按最下面的「一起呼吸」。
    只包 🆘 的按鈕（parent.js）：已經在冷靜流程中、選好怪獸的不算「先穩住」（S.sos 是 false），不開 */
 const _sosClickV94=$('#sos').onclick;
-$('#sos').onclick=function(){_sosClickV94.apply(this,arguments);if(S.sos)openSos2()};
+/* 原本按 🆘 會先唸一句、又馬上被換頁停掉（iOS 可能漏出半個字），所以按的當下先不唸；孩子可以了再唸 */
+$('#sos').onclick=function(){const sp=speak;speak=function(){};
+  try{_sosClickV94.apply(this,arguments)}finally{speak=sp}
+  if(S.sos)openSos2()};
