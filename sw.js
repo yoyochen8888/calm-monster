@@ -4,7 +4,7 @@
    - 程式（CODE：html、js、css）放 calm-monster-code-版本，每版整包重抓；抓不齊就不換版，舊版照常用。
      平常先用存好的（整版一致）；新版在背景裝好後，頁面回到家園時自動重新整理換版（js/backup.js）
    - 圖（MEDIA：檔名＋內容指紋）放 calm-monster-media，跨版本沿用，只抓新的或內容變了的圖 */
-const VERSION='v97';
+const VERSION='v98';
 const CODE=[
   './',
   'index.html',
@@ -32,6 +32,7 @@ const CODE=[
   'css/sos2.css',
   'css/ico3d.css',
   'css/yard2.css',
+  'css/garden3.css',
   'css/phone.css',
   'js/data.js',
   'js/family.js',
@@ -71,6 +72,7 @@ const CODE=[
   'js/yard.js',
   'js/season.js',
   'js/yard2.js',
+  'js/garden3.js',
   'js/print.js',
   'js/cansay.js',
   'js/words.js',
@@ -116,6 +118,13 @@ const MEDIA={
   'img/embarrassedg3.webp':'a47735a7',
   'img/embarrassedg4.webp':'e8987cf6',
   'img/game/cardback.webp':'186497f5',
+  'img/garden/bg.jpg':'0e18db40',
+  'img/garden/c_carrot.png':'bb022bac',
+  'img/garden/c_corn.png':'0ac72375',
+  'img/garden/c_seed.png':'0a858bbf',
+  'img/garden/c_sprout1.png':'b3b9a0be',
+  'img/garden/c_sprout2.png':'dd2abe87',
+  'img/garden/c_tomato.png':'dd9908d3',
   'img/guilty0.webp':'99800c94',
   'img/guilty1.webp':'b0258155',
   'img/guilty2.webp':'66a8d06d',

@@ -1,0 +1,8 @@
+/* v98：菜園 2.5D 紙娃娃分層（js/garden3.js）。顏色、圓角皆用 tokens */
+.gardensvg.g3{border-radius:var(--t-r-m);overflow:hidden}
+.gardensvg.g3 .g3-soil{mix-blend-mode:multiply;opacity:.48;transition:opacity .25s var(--t-soften)}
+.gardensvg.g3.pour .g3-soil{opacity:.58}
+.gardensvg.g3 .leaf{cursor:pointer}
+@media (prefers-reduced-motion:reduce){
+  .gardensvg.g3 .g2-cloud,.gardensvg.g3 .g2-bx1,.gardensvg.g3 .g2-bx2,.gardensvg.g3 .g2-bee,.gardensvg.g3 .g2-tw{animation:none}
+}
