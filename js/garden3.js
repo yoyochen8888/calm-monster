@@ -29,6 +29,22 @@ function g3TreeSrc(){
 function g3Bee(){return `<g transform="scale(.9)"><ellipse cx="-1" cy="-5" rx="3" ry="2" fill="#fff" opacity=".8" class="g2-flap"/><ellipse cx="2" cy="-5" rx="3" ry="2" fill="#fff" opacity=".8" class="g2-flap"/><ellipse cx="0" cy="0" rx="5.4" ry="4" fill="#FFD25E"/><path d="M-1.5 -3.8 v7.6 M1.6 -3.8 v7.6" stroke="#6B5A52" stroke-width="1.3"/><circle cx="4.4" cy="-.6" r="1" fill="#4A3B3B"/></g>`}
 function g3Sign(C,c){return `<g transform="translate(298 206)"><ellipse cx="0" cy="26" rx="7" ry="2.4" fill="url(#g3Sh)" opacity=".9"/><rect x="-1.8" y="4" width="3.6" height="22" rx="1.6" fill="#B98A5E"/><rect x="-13" y="-10" width="26" height="17" rx="5" fill="${C.v('#F3D9AE',.3,-.08)}"/>${c?`<text x="0" y="3" text-anchor="middle" font-size="10.5">${CROPS[c.k][0]}</text>`:`<text x="0" y="2.5" text-anchor="middle" font-size="9" fill="#9C7A55">?</text>`}</g>`}
 
+/* v103：6 格作物抽成函式，js/garden5.js 改成每格各自種時覆蓋這個 */
+function g3Crops(B,c,lf,sh){let out='';
+  if(c){
+    const src=g3CropSrc(c),st=c.st||0;
+    const baseSz=st===0?34:st===1?38:st===2?44:48;
+    G3_CELLS.forEach(([fx,fy],idx)=>{
+      const cx=B.x+B.w*fx,cy=B.y+B.h*fy;
+      const sz=baseSz*(idx>=3?1.06:.96);
+      const flip=idx%2?'-1':'1';
+      out+=lf(cx.toFixed(1),cy.toFixed(1),`${sh(cx,cy+1,sz*.28,3.6,.95)}<g transform="translate(${cx.toFixed(1)} ${cy.toFixed(1)}) scale(${flip} 1) translate(${(-cx).toFixed(1)} ${(-cy).toFixed(1)})"><image href="${src}" x="${(cx-sz/2).toFixed(1)}" y="${(cy-sz*.92).toFixed(1)}" width="${sz.toFixed(1)}" height="${sz.toFixed(1)}"/></g>`);
+    });
+  }else{
+    out+=`<g pointer-events="none"><rect x="130" y="176" width="100" height="22" rx="11" fill="#FFFDF8" opacity=".92"/><text x="180" y="191" text-anchor="middle" font-size="11.5" fill="#5C4A3D">還沒種東西</text></g>`;
+  }
+  return out}
+
 /* 覆寫小角落菜園畫面（保留 #soil、#drops、data-leaf、.pour 全部既有互動） */
 const _gardenSvgG3=gardenSvg;
 gardenSvg=function(m,sway){
@@ -79,18 +95,7 @@ gardenSvg=function(m,sway){
     bed+=`<image href="img/y_garden.webp" x="${B.x}" y="${B.y}" width="${B.w}" height="${B.h}"/>`;
     /* 濕土漸深遮罩：id="soil" 由 corners.js 即時更新 fill，用 multiply 讓軟陶泥土自然變濕變深 */
     bed+=`<g class="g3-soil" clip-path="url(#g3SoilClip)" pointer-events="none"><rect id="soil" x="${B.x}" y="${B.y}" width="${B.w}" height="${B.h}" fill="${soil}"/></g>`;
-    if(c){
-      const src=g3CropSrc(c),st=c.st||0;
-      const baseSz=st===0?34:st===1?38:st===2?44:48;
-      G3_CELLS.forEach(([fx,fy],idx)=>{
-        const cx=B.x+B.w*fx,cy=B.y+B.h*fy;
-        const sz=baseSz*(idx>=3?1.06:.96);
-        const flip=idx%2?'-1':'1';
-        bed+=lf(cx.toFixed(1),cy.toFixed(1),`${sh(cx,cy+1,sz*.28,3.6,.95)}<g transform="translate(${cx.toFixed(1)} ${cy.toFixed(1)}) scale(${flip} 1) translate(${(-cx).toFixed(1)} ${(-cy).toFixed(1)})"><image href="${src}" x="${(cx-sz/2).toFixed(1)}" y="${(cy-sz*.92).toFixed(1)}" width="${sz.toFixed(1)}" height="${sz.toFixed(1)}"/></g>`);
-      });
-    }else{
-      bed+=`<g pointer-events="none"><rect x="130" y="176" width="100" height="22" rx="11" fill="#FFFDF8" opacity=".92"/><text x="180" y="191" text-anchor="middle" font-size="11.5" fill="#5C4A3D">還沒種東西</text></g>`;
-    }
+    bed+=g3Crops(B,c,lf,sh);
     /* 小牌子（顯示目前種的作物） */
     bed+=g3Sign(C,c);
   }
