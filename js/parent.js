@@ -40,7 +40,7 @@ function renderTest(){const box=$('#testBox');if(!box)return;box.innerHTML='';
   $$('[data-tl]').forEach(b=>b.onclick=()=>{const t=LEVELS[+b.dataset.tl-1];Object.keys(EMO).forEach(k=>store.xp[k]=Math.max(t,1));store.jxp=store.jxp||{};Object.keys(JOY).forEach(k=>store.jxp[k]=Math.max(t,1));save();toast(`全部怪獸變成 Lv.${b.dataset.tl}「${STAGES[stageOf(+b.dataset.tl)-1].n}」`);renderTest()});
   $('#tStars').onclick=()=>{store.stars+=1000;save();renderTest()};
   $('#tHero').onclick=()=>{store.pxp=(store.pxp||0)+300;save();toast('主角經驗 +300')};
-  $('#tGrow').onclick=()=>{Object.keys(store.grow).forEach(k=>store.grow[k]=3);if(store.crop)store.crop.st=3;save();toast('都長好了，回家園看看')};
+  $('#tGrow').onclick=()=>{Object.keys(store.grow).forEach(k=>store.grow[k]=3);if(store.crop)store.crop.st=3;if(Array.isArray(store.plots))store.plots.forEach(x=>{if(x)x.st=3});save();toast('都長好了，回家園看看')};
   $('#tNight').onclick=()=>{S.forceNight=!isNight();toast(S.forceNight?'預覽晚上 🌙（重新整理頁面就恢復）':'預覽白天 ☀️');closeP&&closeP();go(10)};
   $('#tDay').onclick=()=>{['waterDay','fishDay','realDay','moodDay','pracDay','watchDay'].forEach(k=>store[k]=null);store.gameDay={};store.day=null;save();toast('今天的工作可以再做一次')};
   $('#tEnd').onclick=()=>{try{const b=JSON.parse(localStorage.getItem(BK));localStorage.removeItem(BK);Object.keys(store).forEach(k=>delete store[k]);Object.assign(store,b);
