@@ -28,7 +28,7 @@ function g5Sync(){
 }
 function g5Empty(){const p=g5Plots();const out=[];p.forEach((x,i)=>{if(!x)out.push(i)});return out}
 function g5Ready(){return g5Plots().filter(x=>x&&(x.st||0)>=3)}
-function g5Names(list){const ks=[...new Set(list.map(x=>x.k))];return {name:ks.map(k=>CROPS[k][1]).join('和'),emo:ks.map(k=>CROPS[k][0]).join('')}}
+function g5Names(list){const ks=[...new Set(list.map(x=>x.k))];const n=ks.map(k=>CROPS[k][1]);return {name:n.length>1?n.slice(0,-1).join('、')+'和'+n[n.length-1]:n.join(''),emo:ks.map(k=>CROPS[k][0]).join('')}}
 
 /* 菜園畫面的 6 格：每格看自己種了什麼（覆寫 garden3.js 的 g3Crops） */
 g3Crops=function(B,c,lf,sh){

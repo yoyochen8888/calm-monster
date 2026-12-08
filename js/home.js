@@ -173,8 +173,10 @@ function renderChores(){
   /* 池塘、菜園是療癒小角落（v17）：隨時可以去，照顧過也還能去看看 */
   if(o.includes('pond'))rows.push(['🐟','池塘',store.fishDay===t?'今天餵過了，也可以去看看魚 ✓':'去看看魚、碰碰水面','pond',store.fishDay===t]);
   if(plants.length||hasG){const c=store.crop;
-    const sub=store.waterDay===t?(c&&(c.st||0)>=3?`${CROPS[c.k][1]}長好了，可以分給怪獸吃 ✓`:'今天澆過水了，可以去摸摸葉子 ✓')
-      :hasG&&!c?'選一種種子種下去':c&&(c.st||0)>=3?`${CROPS[c.k][1]}長好了！`:'慢慢澆水，看泥土變深';
+    /* v104：菜園 6 格各種各的（garden5.js），長好的菜全部列出來 */
+    const rn=c&&typeof g5Ready==='function'&&g5Ready().length?g5Names(g5Ready()).name:c?CROPS[c.k][1]:'';
+    const sub=store.waterDay===t?(c&&(c.st||0)>=3?`${rn}長好了，可以分給怪獸吃 ✓`:'今天澆過水了，可以去摸摸葉子 ✓')
+      :hasG&&!c?'選一種種子種下去':c&&(c.st||0)>=3?`${rn}長好了！`:'慢慢澆水，看泥土變深';
     rows.push([c?CROPS[c.k][0]:'🌱',hasG?'菜園':'花草',sub,'garden',store.waterDay===t&&!(c&&(c.st||0)>=3)])}
   const rt=REAL_TASKS[(new Date().getDate()+(store.rtOff||0))%REAL_TASKS.length];
   rows.push(store.realDay===t?['🏡','真實家事','今天做到了 ✓',null]:['🏡','真實家事',`今天試試：${rt}`,'real']);
