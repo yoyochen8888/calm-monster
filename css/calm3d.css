@@ -216,3 +216,26 @@
 #actArea .b3out .b3bubs{opacity:1}
 #actArea .b3out .b3bubs img{transform:translateY(-26px) scale(1.08)}
 @media (prefers-reduced-motion:reduce){#actArea .b3flower,#actArea .b3bubs,#actArea .b3bubs img{transition-duration:.01s}}
+
+/* ---------- v128 蝴蝶抱：軟陶身體＋翅膀下的「左／右」徽章＋亮起那邊微傾 ----------
+   ① 中間的扁平長條換成軟陶身體 img/calm/butterfly_body.webp，兩邊翅膀接在身體後面（身體疊在上面）
+   ② 「左／右」移到翅膀下面，變成小圓角徽章（js/calm3d.js 包一層 .b3tag）；亮起那邊的徽章跟著變淡紫
+   ③ 亮起那邊翅膀：原本的柔光＋慢慢往上微傾 5 度（0.6 秒，不彈）
+   舞台維持 v118 的奶油色圓角方框（三個工具一樣大，切換時不跳）；拿掉這一段就回到 v127 */
+#actArea .wings::after{
+  width:64px;height:120px;margin:0 calc(-1 * var(--t-sp-4) - var(--t-sp-1));border-radius:0;
+  background:url(../img/calm/butterfly_body.webp) center/contain no-repeat;
+  box-shadow:none;filter:drop-shadow(0 4px 6px var(--t-drop))}
+#actArea .wing::before{transition:opacity .6s var(--t-soften),filter .6s var(--t-soften),rotate .6s var(--t-soften)}
+#actArea #wl.on::before{rotate:5deg}
+#actArea #wr.on::before{rotate:-5deg}
+#actArea .b3tag{
+  position:absolute;left:50%;bottom:calc(-1 * var(--t-sp-6));transform:translateX(-50%);
+  padding:var(--t-sp-1) var(--t-sp-3);border-radius:var(--t-r-pill);
+  background:var(--t-paper);box-shadow:0 0 0 1px var(--t-line-2),0 2px 0 var(--t-line-2);
+  font-size:var(--t-fs-s);font-weight:700;color:var(--t-ink-soft);line-height:1.4;white-space:nowrap;
+  transition:background-color .6s var(--t-soften),color .6s var(--t-soften)}
+#actArea .wing.on .b3tag{background:var(--t-lilac-l);color:var(--t-ink);box-shadow:0 0 0 1px var(--t-lilac-d),0 2px 0 var(--t-lilac-d)}
+#actArea #wl .b3tag{margin-left:calc(var(--t-sp-3) / 2)}
+#actArea #wr .b3tag{margin-left:calc(-1 * var(--t-sp-3) / 2)}
+@media (prefers-reduced-motion:reduce){#actArea .wing.on::before{rotate:none}}

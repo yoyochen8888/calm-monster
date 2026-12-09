@@ -37,3 +37,14 @@ if(typeof actBreathe==='function'){
       set(v){const out=v==='🫧';box.classList.toggle('b3out',out);box.classList.toggle('b3in',!out)}});
   };
 }
+
+/* v128 蝴蝶抱：「左／右」從翅膀上移到翅膀下面，變成小圓角徽章（.b3tag）
+   中間的軟陶身體、亮起那邊發光＋微傾都在 css/calm3d.css；beat() 只切換 .on，不改字，所以包一次就好
+   拿掉這一段就回到字壓在翅膀上 */
+if(typeof actButterfly==='function'){
+  const _bf=actButterfly;
+  actButterfly=function(){
+    _bf.apply(this,arguments);
+    ['wl','wr'].forEach(id=>{const w=document.getElementById(id);if(w&&!w.querySelector('.b3tag'))w.innerHTML=`<b class="b3tag">${w.textContent}</b>`});
+  };
+}
