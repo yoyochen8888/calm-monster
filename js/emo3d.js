@@ -15,7 +15,9 @@ const EMO3D={/* v86 */'🐿':'squirrel','🦔':'hedgehog','🦌':'deer','🦉':'
   /* v125 首頁 🪄 布置、📒 紀錄、📅 練習表（給大人抽屜的 📒📅 一起換）、靜靜看 🔇 聲音關、猜猜是誰 🫀 身體 */
   '🪄':'wand','📒':'notebook','📅':'calendar','🔇':'mute','🫀':'heartbeat',
   /* v132：親子遊戲庫「顏色球接球」、商店兌換／家園的帳篷 */
-  '⚽':'ball','⛺':'tent'};
+  '⚽':'ball','⛺':'tent',
+  /* v135：猜猜是誰三類線索（🙂 臉、🫀 身體、🏃 想做的事）全部 3D；🎭 臉譜配對／角色扮演／沒關係小舞台；🛡 ☂ 🏮 徽章與家園小角落（後面的 FE0F 由 EMO3D_RX 吃掉） */
+  '🙂':'face_clue','🏃':'run_clue','🎭':'drama','🛡':'shield','☂':'umbrella','🏮':'lantern'};
 const EMO3D_RX=new RegExp('('+Object.keys(EMO3D).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')\\uFE0F?','gu');
 /* 遊戲按鈕的標題由 icons2.js 的 paintGames() 自己處理（它會刪掉開頭的 emoji），這裡不要先動 */
 const EMO3D_SKIP0='input,textarea,select,option,script,style,svg,canvas,[contenteditable],.no-emo3d';

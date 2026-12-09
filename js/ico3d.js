@@ -13,7 +13,9 @@ const ICO3D=new Set([/* v86 安靜觀察小動物與其他 */'squirrel','hedgeho
   'fist','hotface','tears','tummy','grownup','tent','raise','cookie','spot','hand','ear','turn',
   'hands','swap','ball','meet','ask','pinky',
   /* v125 回顧「不想被笑」cover；其他五個給 emo3d.js 的 Emoji 用（🪄📒📅🔇🫀） */
-  'cover','wand','notebook','calendar','mute','heartbeat']);
+  'cover','wand','notebook','calendar','mute','heartbeat',
+  /* v135 給 emo3d.js 的 Emoji 用：猜猜是誰「臉」🙂、「想做的事」🏃；🎭 臉譜／小舞台、🛡️ 盾牌、☂️ 雨傘、🏮 燈籠（徽章、家園小角落、大人頁「先確保安全」） */
+  'face_clue','run_clue','drama','shield','umbrella','lantern']);
 /* 原本程式圖示的名稱 → 3D 圖示檔名 */
 /* v121：首頁「開心的事」→ sparkle、「今天」→ list，三張大卡都是 3D（解決辦法卡「約好下次什麼時候」也用 today，一起變 list） */
 const ICO3D_ALIAS={house:'home',blocks:'games',breeze:'wind',mend:'bandage',joy:'sparkle',today:'list'};

@@ -4,7 +4,7 @@
    - 程式（CODE：html、js、css）放 calm-monster-code-版本，每版整包重抓；抓不齊就不換版，舊版照常用。
      平常先用存好的（整版一致）；新版在背景裝好後，頁面回到家園時自動重新整理換版（js/backup.js）
    - 圖（MEDIA：檔名＋內容指紋）放 calm-monster-media，跨版本沿用，只抓新的或內容變了的圖 */
-const VERSION='v134';
+const VERSION='v135';
 const CODE=[
   './',
   'index.html',
@@ -227,8 +227,10 @@ const MEDIA={
   'img/ico/deer.webp':'5b209fa5',
   'img/ico/dex.webp':'a88edb4b',
   'img/ico/dolphin.webp':'80402f0d',
+  'img/ico/drama.webp':'44afb426',
   'img/ico/duck.webp':'be8a7c3e',
   'img/ico/ear.webp':'26f29df5',
+  'img/ico/face_clue.webp':'edc8c8ab',
   'img/ico/fish.webp':'7d1bca7b',
   'img/ico/fist.webp':'5ce353c6',
   'img/ico/flag.webp':'d53ed7e1',
@@ -248,6 +250,7 @@ const MEDIA={
   'img/ico/hotface.webp':'c22fd054',
   'img/ico/hug.webp':'44552bd1',
   'img/ico/jar.webp':'0688fd10',
+  'img/ico/lantern.webp':'3908c355',
   'img/ico/leaf.webp':'9f168717',
   'img/ico/lemon.webp':'dc248073',
   'img/ico/list.webp':'29c550e8',
@@ -276,7 +279,9 @@ const MEDIA={
   'img/ico/rain.webp':'6973a935',
   'img/ico/rainbow.webp':'55ef5f1f',
   'img/ico/raise.webp':'1283a43c',
+  'img/ico/run_clue.webp':'0ba2abd8',
   'img/ico/scope.webp':'e41ec527',
+  'img/ico/shield.webp':'910c562c',
   'img/ico/shop.webp':'7acc1c2a',
   'img/ico/snail.webp':'9ac24b30',
   'img/ico/sos.webp':'d1668f03',
@@ -300,6 +305,7 @@ const MEDIA={
   'img/ico/turn.webp':'b47dac34',
   'img/ico/turtle.webp':'356b7311',
   'img/ico/turtlewalk.webp':'41d885f0',
+  'img/ico/umbrella.webp':'d8018a34',
   'img/ico/volcano.webp':'af0ca585',
   'img/ico/wallpush.webp':'10f42269',
   'img/ico/wand.webp':'0ef31a62',
