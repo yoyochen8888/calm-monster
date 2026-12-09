@@ -9,3 +9,9 @@
 .rvrep{text-align:center;margin:var(--t-sp-4) 0 var(--t-sp-1)}
 #rvArea .scard b{font-size:var(--t-fs-m)}
 .rvstop{display:flex;justify-content:center;margin-top:var(--t-sp-2)}
+/* v122：「先到這裡」移到按鈕列上面，間距改在下方；回顧時收起右下角「先穩住」，
+   「下一題」不會被它蓋住（回顧是冷靜之後才做，底部導覽列的「冷靜站」還在） */
+.rvstop{margin:var(--t-sp-2) 0 var(--t-sp-3)}
+body:has(.step.on[data-step="26"]) #sos{display:none}
+/* v122：「👀 給大人」和提示字在按鈕列下面 */
+#rvAfter{margin-top:var(--t-sp-3)}
