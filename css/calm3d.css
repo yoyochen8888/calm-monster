@@ -269,3 +269,31 @@
 #actArea .lmdone .lmstars img:nth-child(3){animation-delay:2.2s}
 @keyframes lmstar{0%{opacity:0}35%{opacity:.9}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){#actArea .lmdrop{display:none}#actArea .lmdone .lmstars img{animation:none}#actArea .lmade{transition-duration:.01s;transition-delay:0s}}
+
+/* ---------- v130 陪雨下一會兒：雙層雲景＋3D 放晴（只改樣式，js/family.js 的 actRain 不動） ----------
+   ① 天空：淡淡的難過怪獸色上深下淺漸層；放晴時一層暖金色慢慢淡入（漸層本身不能漸變，所以用 ::before 疊一層）
+   ② 後排兩朵淺色遠雲（::after，同一張 raincloud_back 放兩個位置），左右很慢地飄（24 秒來回）
+   ③ 前排主雨雲 raincloud_main；雨停時程式把雲換成系統 Emoji 🌤️：這裡把字藏起來，主雨雲慢慢淡出、太陽雲 suncloud 慢慢淡入
+   ④ 不彈、不閃；減少動態時遠雲不飄。拿掉這一段就回到 v129 */
+#actArea .rainbox,#actArea .rainbox.sunny{
+  background:linear-gradient(color-mix(in srgb,var(--m-sad) 24%,var(--t-card)),color-mix(in srgb,var(--m-sad) 7%,var(--t-card)))}
+#actArea .rainbox::before{
+  content:'';position:absolute;inset:0;z-index:0;opacity:0;pointer-events:none;
+  background:linear-gradient(color-mix(in srgb,var(--t-butter) 55%,var(--t-card)),color-mix(in srgb,var(--t-coral-l) 60%,var(--t-butter-l)));
+  transition:opacity 3s var(--t-soften)}
+#actArea .rainbox.sunny::before{opacity:1}
+#actArea .rainbox::after{
+  content:'';position:absolute;left:0;right:0;top:0;height:120px;z-index:0;opacity:.6;pointer-events:none;
+  background:url(../img/calm/raincloud_back.webp) 6% 30px/104px auto no-repeat,url(../img/calm/raincloud_back.webp) 94% 52px/88px auto no-repeat;
+  animation:c3drift 24s ease-in-out infinite alternate;transition:opacity 3s var(--t-soften)}
+#actArea .rainbox.sunny::after{opacity:.35}
+@keyframes c3drift{from{background-position:4% 30px,96% 52px}to{background-position:14% 30px,86% 52px}}
+#actArea .rainbox .raincloud{top:var(--t-sp-2);width:150px;height:86px;font-size:0;line-height:0}
+#actArea .rainbox .raincloud>*{display:none}
+#actArea .rainbox .raincloud::before,#actArea .rainbox .raincloud::after{
+  content:'';position:absolute;inset:0;background:center/contain no-repeat;transition:opacity 2.4s var(--t-soften)}
+#actArea .rainbox .raincloud::before{background-image:url(../img/calm/raincloud_main.webp);filter:drop-shadow(0 6px 8px color-mix(in srgb,var(--m-sad) 18%,transparent))}
+#actArea .rainbox .raincloud::after{background-image:url(../img/calm/suncloud.webp);inset:-12px -8px -4px;opacity:0}
+#actArea .rainbox.sunny .raincloud::before{opacity:0}
+#actArea .rainbox.sunny .raincloud::after{opacity:1}
+@media (prefers-reduced-motion:reduce){#actArea .rainbox::after{animation:none}}
