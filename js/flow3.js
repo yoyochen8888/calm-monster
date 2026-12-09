@@ -57,13 +57,15 @@ function actTurtle(){
     $$('[data-ti]').forEach(b=>b.onclick=()=>{$$('[data-ti]').forEach(x=>x.classList.toggle('sel',x===b));tone(620,.12);speak(b.dataset.ti)})};
 }
 
-/* ---------- 🆘 馬上冷靜：上方先給大人三句話 ---------- */
+/* ---------- 🆘 馬上冷靜：給大人三句話 ---------- */
+/* v117：收成一行，放在「我好一點了」下面（跟一般情緒的「👀 給大人」同一個位置），打開才看三句話；
+   大人按 🆘 時已經先看過大人頁（v94），孩子畫面的圖和按鈕就不會被往下擠 */
 const SOS_ADULT=['吸一口氣，蹲低','「你好＿＿，我在這裡。」','一起慢慢呼吸'];
 const _renderActV58=renderAct;
 renderAct=function(){_renderActV58.apply(this,arguments);
   let box=$('#sosAdult');
-  if(!box){box=document.createElement('div');box.id='sosAdult';const t=$('#actTabs');if(t)t.before(box)}
-  box.innerHTML=S.sos?`<div class="sosadult"><b>👀 大人：</b>${SOS_ADULT.map((x,i)=>`<span><i>${i+1}</i>${x}</span>`).join('')}<small>有人可能受傷時，先把大家分開。</small></div>`:''};
+  if(!box){box=document.createElement('div');box.id='sosAdult';const t=$('#actAdult');if(t)t.before(box)}
+  box.innerHTML=S.sos?`<details class="adultbox sosadult"><summary>👀 給大人：先做這三件事</summary><div class="sosadult-in">${SOS_ADULT.map((x,i)=>`<span><i>${i+1}</i>${x}</span>`).join('')}<small>有人可能受傷時，先把大家分開。</small></div></details>`:''};
 
 /* ---------- 做不到怪獸：冷靜完，回去試一小步 ---------- */
 const _finishV58=$('#finish').onclick;
