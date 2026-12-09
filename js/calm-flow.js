@@ -136,16 +136,16 @@ function actBreathe(){
     actSpeech='方塊呼吸。吸氣四秒，停四秒，吐氣四秒，再停四秒。跟著小圓點繞方塊走。';
     $('#actHint').textContent='方塊呼吸：跟著小圓點，吸 4、停 4、吐 4、停 4';
     A.innerHTML=`<div class="breath-box"><div class="square" style="--mc:${c}"><div class="dot" id="dot"></div></div></div>
-      <div class="breath-word" id="bw">準備好了嗎？</div><div class="count" id="bc"></div>
-      <div class="row"><button class="btn" id="bStart">開始</button></div>`;
+      <div class="breath-word" id="bw">準備好了嗎？</div>
+      <div class="actslot"><div class="count" id="bc"></div><div class="row"><button class="btn" id="bStart">開始</button></div></div>`;
     $('#bStart').onclick=()=>{$('#bStart').style.display='none';boxRun(0)};
   } else {
     const young=S.age==='young';
     actSpeech=young?'我們來聞花、吹泡泡。用鼻子聞聞花香，吸——。再用嘴巴慢慢吹泡泡，呼——。':'我們來吹氣球。用鼻子慢慢吸氣，肚子像氣球一樣變大。再用嘴巴慢慢吐氣，氣球變小。';
     $('#actHint').textContent=young?'聞聞花香（吸 3 秒）、慢慢吹泡泡（吐 5 秒），做 5 次':'吹氣球呼吸：吸氣時氣球變大，吐氣時變小，做 5 次';
     A.innerHTML=`<div class="breath-box"><div class="ball" id="ball" style="--mc:${c}">${young?'🌸':''}</div></div>
-      <div class="breath-word" id="bw">準備好了嗎？</div><div class="count" id="bc"></div>
-      <div class="row"><button class="btn" id="bStart">開始</button></div>`;
+      <div class="breath-word" id="bw">準備好了嗎？</div>
+      <div class="actslot"><div class="count" id="bc"></div><div class="row"><button class="btn" id="bStart">開始</button></div></div>`;
     $('#bStart').onclick=()=>{$('#bStart').style.display='none';ballRun(0,young)};
   }
 }
@@ -246,12 +246,12 @@ function actButterfly(){
   actSpeech='蝴蝶抱。兩手交叉放在胸前，像蝴蝶的翅膀。左邊拍一下，右邊拍一下，慢慢地，跟著亮起來的翅膀拍。';
   $('#actHint').textContent='雙手交叉放胸前，跟著亮起來的翅膀，左右輪流輕輕拍';
   $('#actArea').innerHTML=`<div class="wings"><div class="wing" id="wl">左</div><div class="wing" id="wr">右</div></div>
-    <div class="breath-word" id="bw" style="font-size:1.2rem">一邊拍，一邊慢慢呼吸</div><div class="count" id="bc"></div>
-    <div class="row"><button class="btn" id="bStart">開始拍拍</button></div>`;
+    <div class="breath-word" id="bw">一邊拍，一邊慢慢呼吸</div>
+    <div class="actslot"><div class="count" id="bc"></div><div class="row"><button class="btn" id="bStart">開始拍拍</button></div></div>`;
   $('#bStart').onclick=()=>{$('#bStart').style.display='none';let k=0;const total=24;
     const beat=()=>{if(!$('#wl'))return;if(k>=total){$('#wl').classList.remove('on');$('#wr').classList.remove('on');$('#bw').textContent='拍完了。你陪自己慢慢拍了 24 下';chime();return}
       const L=k%2===0;$('#wl').classList.toggle('on',L);$('#wr').classList.toggle('on',!L);tone(L?440:494,.12,'sine',.07);
-      $('#bc').textContent=`${k+1} / ${total}`;k++;later(beat,1100)};beat()};
+      $('#bc').textContent=`第 ${k+1} / ${total} 次`;k++;later(beat,1100)};beat()};
 }
 
 /* step 4 */

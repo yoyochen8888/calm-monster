@@ -164,3 +164,22 @@
   #actArea .lemon.hold::before{transform:none}
   #actArea .pop{animation:none;opacity:0}
 }
+
+/* ---------- v118 骨架：呼吸、蝴蝶抱、陪雨下一會兒的版型統一（不改圖） ----------
+   ① 舞台一樣高（280；螢幕高度 760 以下 236，沿用 v59 的高度、範圍放寬到 360×740）、一樣的圓角底框：呼吸和蝴蝶抱是淡奶油色，陪雨保留天空色
+   ② 「開始」和計數共用同一格（.actslot）：按開始前是按鈕，按下後同一格換成「第 X / Y 次」，下面不會往上跳
+   ③ 「開始」改成淺色外框，薄荷綠只留給「我好一點了」（推牆、火龍、跟青蛙呼吸的「開始」也一樣）；
+      clay.css 原本「開始還在時『我好一點了』變淺色」那條，這裡用同樣的強度蓋回薄荷綠，所有頁面配色一樣
+   ④ 手機寬度時說明文字固定留兩行，說明折行時舞台不會往下掉
+   拿掉這一段＋把 js/calm-flow.js、js/family.js 的 .actslot 拆掉，就回到 v117 */
+#actArea .breath-box,#actArea .wings,#actArea .rainbox{height:280px;margin:0 0 var(--t-sp-3);border-radius:var(--t-r-l)}
+@media (max-height:760px){#actArea .breath-box,#actArea .wings,#actArea .rainbox{height:236px}}
+#actArea .breath-box,#actArea .wings{
+  background:linear-gradient(var(--t-card),color-mix(in srgb,var(--t-line) 40%,var(--t-card)));
+  box-shadow:inset 0 2px 0 var(--t-rim),inset 0 0 0 1px var(--t-line)}
+#actArea .wings{align-items:center}
+#actArea .actslot{display:grid;place-items:center;min-height:50px;margin:0 0 var(--t-sp-2)}
+#actArea .actslot>*{grid-area:1/1;margin:0}
+#actArea #bStart{--face:var(--t-paper);--edge:var(--t-line-2);background-color:var(--face)}
+[data-step="3"]:has(#bStart:not([style*="none"])) #actDone{--face:var(--t-mint);--edge:var(--t-mint-d)}
+@media (max-width:600px){#actHint{min-height:2.85em}}
