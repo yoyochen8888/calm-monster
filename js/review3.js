@@ -242,12 +242,16 @@ function renderRv3(R,l,q0){const e=EMO[l.emo],A=$('#rvArea'),nav=$('#rvNav'),you
     $$('[data-rvg]').forEach(b=>b.onclick=()=>{R.guess=R.guess===b.dataset.rvg?'':b.dataset.rvg;if(R.guess!=='他可能還是不開心'&&R.guess!=='大人可能還是不同意')R.solve=R.solve.slice(0,1);tone(600,.1);renderReview()});
     $$('[data-rv9]').forEach(b=>b.onclick=()=>{const k=b.dataset.rv9;R.solve=[R.solve[0],R.solve[1]===k?'':k].filter(Boolean);tone(620,.12);speak(rvSolveTxt(k));renderReview()})}
   $('#rvTitle').textContent=title;$('#rvHint').textContent=hint;
-  if(adult)A.insertAdjacentHTML('beforeend',`<details class="adultbox"><summary>👀 給大人</summary><p>${adult}</p></details>`);
-  A.insertAdjacentHTML('beforeend','<p class="note" style="text-align:center;margin-top:10px">不想選也沒關係，可以直接按下一題。</p>');
+  /* v122：「👀 給大人」和提示字放到按鈕列下面（#rvAfter，跟 v117 先穩住的給大人卡同一個位置），
+     iPhone 一打開就看得到「下一題」，展開給大人也不會把按鈕擠下去；每次重畫由下面的包裝先拿掉 */
+  const afterHtml=(adult?`<details class="adultbox"><summary>👀 給大人</summary><p>${adult}</p></details>`:'')+
+    '<p class="note" style="text-align:center;margin-top:10px">不想選也沒關係，可以直接按下一題。</p>';
   const last=R.i===R.seq.length;
   nav.innerHTML=(R.i>1?`<button class="btn ghost" id="rvBack">上一題</button>`:'')+`<button class="speak" id="rvSpeak">🔊 唸給我聽</button>`+
     `<button class="btn" id="rvNext">${last?'完成':next}</button>`;
-  if(young&&!last)nav.insertAdjacentHTML('afterend',`<div class="rvstop" id="rvStopRow"><button class="chip" id="rvStop">先到這裡</button></div>`);
+  /* v122：「先到這裡」放在按鈕列上面（以前在下面，iPhone 一打開會被底部導覽列切到） */
+  if(young&&!last)nav.insertAdjacentHTML('beforebegin',`<div class="rvstop" id="rvStopRow"><button class="chip" id="rvStop">先到這裡</button></div>`);
+  nav.insertAdjacentHTML('afterend',`<div id="rvAfter">${afterHtml}</div>`);
   $('#rvSpeak').onclick=()=>speak(say||title);
   $('#rvNext').onclick=()=>{R.i++;renderReview();window.scrollTo({top:0,behavior:'smooth'})};
   const bk=$('#rvBack');if(bk)bk.onclick=()=>{R.i--;renderReview()};
@@ -259,7 +263,7 @@ function rvSolveTxt(k){return !k?'':k.startsWith('rp:')?k.slice(3):solveText(k)}
 
 /* ---------- 包住 renderReview ---------- */
 (()=>{const old=renderReview;
-renderReview=function(){const sr=$('#rvStopRow');if(sr)sr.remove();const R=S.rv;if(!R)return old.apply(this,arguments);
+renderReview=function(){const sr=$('#rvStopRow');if(sr)sr.remove();const ra=$('#rvAfter');if(ra)ra.remove();const R=S.rv;if(!R)return old.apply(this,arguments);
   const l=store.log.find(x=>x.t===R.t);if(!l)return old.apply(this,arguments);
   R.who=R.who||'self';R.body=R.body||[];R.solve=R.solve||[];
   R.seq=seq3(R);

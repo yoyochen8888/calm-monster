@@ -21,8 +21,9 @@ function mediateHtml(open){return `<details class="adultbox medbox" ${open?'open
 
 /* 一起回顧：跟小朋友有關時，換位那題多一個 👀 */
 (()=>{const old=renderReview;renderReview=function(){old.apply(this,arguments);const R=S.rv;
-  if(!R||R.who!=='kid'||!R.seq||R.seq[R.i-1]!==7||$('#rvArea .medbox'))return;
-  const note=$('#rvArea .note');const html=mediateHtml();
+  if(!R||R.who!=='kid'||!R.seq||R.seq[R.i-1]!==7||$('#rvArea .medbox,#rvAfter .medbox'))return;
+  /* v122：提示字搬到按鈕列下面的 #rvAfter，四步卡跟著放在它前面 */
+  const note=$('#rvAfter .note')||$('#rvArea .note');const html=mediateHtml();
   if(note)note.insertAdjacentHTML('beforebegin',html);else $('#rvArea').insertAdjacentHTML('beforeend',html)}})();
 
 /* 列印情境卡：兩個孩子搶東西 */

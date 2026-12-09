@@ -441,6 +441,8 @@ svg.yard .act.yland{animation:yland .3s ease-out}
 body.focus .wrap{padding-bottom:30px}
 /* 測試模式：改成右上角的小標籤，不再蓋住星星和經驗條 */
 .testtag{top:calc(4px + env(safe-area-inset-top));bottom:auto;left:4px;transform:none;font-size:0;padding:2px 8px;opacity:.85}
+/* v122：左上角會壓到「情緒怪獸家園」標題，改到左下角、底部導覽列上面（右下角是先穩住，不會撞到） */
+.testtag{top:auto;bottom:calc(88px + env(safe-area-inset-bottom));left:var(--t-sp-2)}
 .testtag::before{content:'🧪 測試中';font-size:.68rem}
 @media (max-width:520px){
   /* 馬上冷靜：手機上縮成圓圓的一顆，靠右下，不再壓住卡片的字 */
