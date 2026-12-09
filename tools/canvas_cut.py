@@ -1,9 +1,9 @@
 """綠幕／洋紅幕去背切圖，轉 webp（2026-12-09 放進 tools/；v109–v113 冷靜流程的圖都是用它切的）
 不用 Pillow：用 Playwright 開 Chromium，在瀏覽器畫布裡去背、縮小、存 webp（這台 Mac 的系統 Python 沒有 Pillow）
-需要：Python 版的 Playwright（例如 pip 的 playwright 1.60.0；它的 Chromium 在 ~/Library/Caches/ms-playwright）
-      系統 python3 沒有裝，要用有裝 playwright 的 python 來跑
+執行：系統 python3 沒有 Playwright，用固定環境 ~/.venvs/playwright 的 python 跑
+      （2026-12-09 使用者同意裝的：playwright 1.60.0，瀏覽器用 ~/Library/Caches/ms-playwright/chromium-1223）
 
-用法：python canvas_cut.py 原圖 輸出.webp --key g|m [選項]
+用法：~/.venvs/playwright/bin/python -I tools/canvas_cut.py 原圖 輸出.webp --key g|m [選項]
   --key g     綠幕（#00FF00）；m 洋紅幕（#FF00FF，綠色物件用）
   --box       只看原圖的這一塊（0–1 比例 x0,y0,x1,y1），一張圖裡有兩個物件時分開切
   --h / --w   輸出的高或寬（像素，畫面上顯示大小的 2 倍）
