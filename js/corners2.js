@@ -14,7 +14,9 @@
 const KOI={'#FFB25B':['#FF9A4D','#FFF7EE',null],'#FF8A80':['#FFF6EC','#FF6F5E',null],'#FFD86B':['#FFD25E','#FFF3C7',null],
   '#FFA8CF':['#FFF6EC','#FF9A4D','#7A6A86'],'#B9A0F0':['#CDB8F5','#FFF6EC',null]};
 /* v44：池塘換成生成圖（底圖、錦鯉、睡蓮、青蛙、蜻蜓、花瓣）。圖還沒載入時，先用原本程式畫的。 */
-const PSP={};['bg','koi_orange','koi_white','koi_gold','pad_big','pad_small','pad_flower','dfly','frog','petal'].forEach(n=>{const i=new Image();i.src=`img/p_${n}.webp`;PSP[n]=i});
+/* v114：這些 img/p_*.webp 在 v105 已移出，pondCanvas() 也沒有地方呼叫，不再預先載入（原本每次開 App 會出現 10 個 404）；
+   萬一又用到 pondCanvas()，pOk() 會是 false，自動改用程式畫的 */
+const PSP={};
 const pOk=n=>PSP[n]&&PSP[n].complete&&PSP[n].naturalWidth>0;
 const KOI_SP={'#FFB25B':'koi_orange','#FF8A80':'koi_white','#FFD86B':'koi_gold','#FFA8CF':'koi_white','#B9A0F0':'koi_orange'};
 function pondCanvas(A,nFish){
