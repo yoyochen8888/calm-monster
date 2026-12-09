@@ -80,7 +80,8 @@ Object.assign(CICO,{
 });
 
 const MOOD_ICO={開心:'m_happy',平靜:'m_calm',難過:'m_sad',生氣:'m_angry',擔心:'m_worry'};
-const GAME_ICO={gRoutine:'clock',gWatch:'scope',gGuess:'magnify',gMem:'cards',gTR:'rabbit',gColor:'bubbles',gCalm:'breeze'};
+/* v121：冷靜練習用 calm（跟底部「冷靜站」同一張 3D 圖），原本是 breeze */
+const GAME_ICO={gRoutine:'clock',gWatch:'scope',gGuess:'magnify',gMem:'cards',gTR:'rabbit',gColor:'bubbles',gCalm:'calm'};
 const WS_ICO={forest:'pine',pond:'lotus',sea:'wave'};
 const SHOP_IMG={tree:'img/yard_tree_apple.webp',flowers:'img/y_flowers.webp',tent:'img/y_tent.webp',lamp:'img/y_lamp.webp',swing:'img/y_swing.webp',
   garden:'img/y_garden.webp',pond:'img/y_pond.webp',house:'img/yard_house.webp'};
