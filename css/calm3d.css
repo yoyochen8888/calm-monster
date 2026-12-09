@@ -5,8 +5,8 @@
    - 戳泡泡：拿掉小遊戲的天空、草地和一直飄的雲，改成淡霧底；「啵！」只淡掉不放大
    - 紅綠燈：暖木色軟黏土盒，燈號用柔和的紅／黃／綠，每顆燈加字「停／吸／想」（色弱也分得出）
    - 蝴蝶抱：亮起時只變亮、發柔光，不再放大
-   v109 擠檸檬換成軟陶檸檬圖（img/calm/）
-   之後 v110–v113 的冷靜流程換圖樣式也放這裡；整個拿掉就回到舊版
+   v109 擠檸檬換成軟陶檸檬圖、v110 蝴蝶抱換成軟陶翅膀圖（img/calm/）
+   之後 v111–v113 的冷靜流程換圖樣式也放這裡；整個拿掉就回到舊版
    ========================================================= */
 
 /* ---- 呼吸球（3–5 歲花／泡泡、6–8 歲氣球） ---- */
@@ -77,15 +77,32 @@
 #actArea .tlight i.on{box-shadow:inset 0 4px 0 color-mix(in srgb,var(--t-rim) 70%,transparent),0 0 0 6px color-mix(in srgb,currentColor 25%,transparent),0 0 26px color-mix(in srgb,currentColor 55%,transparent)}
 #actArea .tlight i.on::after{color:var(--t-ink);opacity:1}
 
-/* ---- 蝴蝶抱 ---- */
-#actArea .wing{
-  background:var(--t-lilac-l);border-color:var(--t-lilac);color:var(--t-ink-soft);
-  box-shadow:inset 0 4px 0 var(--t-rim),0 4px 0 var(--t-lilac);
-  transition:background-color .6s var(--t-soften),border-color .6s var(--t-soften),box-shadow .6s var(--t-soften),color .6s var(--t-soften);
+/* ---- 蝴蝶抱（v110 換軟陶翅膀圖 img/calm/wing.webp：左翅膀原圖、右翅膀鏡像；中間一個小身體）
+   亮起的那邊只變亮、發柔光，另一邊淡一點；不放大、格子大小不變 ---- */
+#actArea .wings{gap:0}
+#actArea .wings::after{
+  content:'';order:1;align-self:center;width:16px;height:78px;margin:0 calc(-1 * var(--t-sp-2));z-index:1;
+  border-radius:var(--t-r-pill);
+  background:linear-gradient(90deg,color-mix(in srgb,var(--t-ink-soft) 45%,var(--t-butter-l)),color-mix(in srgb,var(--t-ink-soft) 70%,var(--t-butter-l)));
+  box-shadow:inset 3px 4px 0 color-mix(in srgb,var(--t-rim) 55%,transparent),0 4px 8px -4px var(--t-drop);
 }
-#actArea .wing.on{
-  transform:none;background:var(--t-lilac);border-color:var(--t-lilac-d);color:var(--t-ink);
-  box-shadow:inset 0 4px 0 var(--t-rim),0 4px 0 var(--t-lilac-d),0 0 0 8px color-mix(in srgb,var(--t-lilac) 45%,transparent),0 0 28px color-mix(in srgb,var(--t-lilac-d) 55%,transparent);
+#actArea #wl{order:0;padding:0 0 var(--t-sp-3) var(--t-sp-3)}
+#actArea #wr{order:2;padding:0 var(--t-sp-3) var(--t-sp-3) 0}
+#actArea .wing{
+  position:relative;isolation:isolate;background:none;border-color:transparent;box-shadow:none;
+  font-weight:700;color:var(--t-ink-soft);transition:color .6s var(--t-soften);
+}
+#actArea .wing::before{
+  content:'';position:absolute;inset:0;z-index:-1;
+  background:url(../img/calm/wing.webp) right center/contain no-repeat;
+  opacity:.55;filter:saturate(.8);
+  transition:opacity .6s var(--t-soften),filter .6s var(--t-soften);
+}
+#actArea #wr::before{transform:scaleX(-1)}
+#actArea .wing.on{transform:none;background:none;border-color:transparent;box-shadow:none;color:var(--t-ink)}
+#actArea .wing.on::before{
+  opacity:1;
+  filter:drop-shadow(0 0 6px color-mix(in srgb,var(--t-lilac-d) 70%,transparent)) drop-shadow(0 0 16px color-mix(in srgb,var(--t-lilac) 80%,transparent));
 }
 
 /* ---- 擠檸檬（v109）：軟陶檸檬圖（img/calm/lemon.webp）放在按鈕後面，進度改成外圈淡黃環
@@ -110,7 +127,7 @@
 }
 
 @media (prefers-reduced-motion:reduce){
-  #actArea .tlight i,#actArea .tlight i::after,#actArea .wing,#actArea .lemon::before{transition:none}
+  #actArea .tlight i,#actArea .tlight i::after,#actArea .wing,#actArea .wing::before,#actArea .lemon::before{transition:none}
   #actArea .lemon.hold::before{transform:none}
   #actArea .pop{animation:none;opacity:0}
 }
