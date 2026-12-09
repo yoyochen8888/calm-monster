@@ -85,7 +85,8 @@ function showHand(){const old=$('.handov');if(old)old.remove();const steps=HAND_
   $('#hSay').onclick=()=>speak(steps[i][1]);
   $('#hClose').onclick=()=>{try{speechSynthesis.cancel()}catch(e){}d.remove()};
   draw()}
-GAME_ICO.gHand='hand';
+/* v121：遊戲卡用 stophand 3D 圖（跟標題的 ✋ 同一張）；不改全站的 hand，「我可以說」的「我需要幫忙」還在用 */
+GAME_ICO.gHand='stophand';
 {const g=$('#gHand');if(g)g.onclick=showHand}
 
 /* ---------- 3. 什麼時候找專業協助（週回顧給大人、大人抽屜） ---------- */

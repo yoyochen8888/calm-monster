@@ -10,7 +10,8 @@ const ICO3D=new Set([/* v86 安靜觀察小動物與其他 */'squirrel','hedgeho
   'magnify','cards','rabbit','stone','flag','scope','pine','lotus','wave','leaf','butterfly','fish',
   'ticket','jar','gift','chest','bandage','toolbox','clock','list','heart','handshake','check','sprout']);
 /* 原本程式圖示的名稱 → 3D 圖示檔名 */
-const ICO3D_ALIAS={house:'home',blocks:'games',breeze:'wind',mend:'bandage'};
+/* v121：首頁「開心的事」→ sparkle、「今天」→ list，三張大卡都是 3D（解決辦法卡「約好下次什麼時候」也用 today，一起變 list） */
+const ICO3D_ALIAS={house:'home',blocks:'games',breeze:'wind',mend:'bandage',joy:'sparkle',today:'list'};
 /* 大圖會動的，不換 */
 const ICO3D_ANIM={wallpush:150,campfire:150};
 function ico3dName(n){const f=ICO3D_ALIAS[n]||n;return ICO3D.has(f)?f:''}
