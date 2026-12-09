@@ -57,6 +57,7 @@
 - `js/mediate.js` 兩個孩子吵起來：四步（v77）：`mediateHtml()`；給大人抽屜、回顧換位（跟小朋友）、列印情境卡 `grab`
 - `js/weekneed.js` 週摘要加「我原本想要」、用過的辦法、跟小朋友有關的次數（v78），包住 `reviewHtml`、`reviewText`
 - `js/clues.js` 三條線索、詞彙、工具箱、猜猜是誰、三小步
+- `js/wish.js` 願望罐（v23，在首頁「今天」裡）：v134 罐子換成 3D 圖 `img/ico/wish_0–3.webp`（0 顆空罐、未滿一半、一半以上、裝滿綁蝴蝶結＋`.jar.full` 微光）；`jarSvg()` 名稱沿用、改回傳 `<img>`，高度照舊 size×1.15。原圖 `_生圖參考/圖示/wish_jars.png`，`canvas_cut.py --key g --box 四等分 --scale 0.3956 --fit 216,300 --anchor bottom --erode 6`
 - `js/co2.js` 陪伴模式；`js/learn2.js` 學習區、求助；`js/print.js` 列印測試包
 - `js/yard.js` 2.5D 院子與主角；`js/season.js` 四季；`js/corners.js`、`js/corners2.js` 小角落；`pond/` 全螢幕軟陶魚池
 - `js/icons.js`、`js/icons2.js` 自己畫的黏土圖示（`CICO`、`clayIcon()`）

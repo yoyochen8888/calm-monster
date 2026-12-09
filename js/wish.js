@@ -5,18 +5,11 @@ function wishNow(){const w=store.wish;if(!w)return null;
   const c=coupons().find(x=>x.name===w.name);if(!c){store.wish=null;save();return null}
   w.cost=c.cost;return w}
 function wishDays(w){return Math.max(0,Math.floor((Date.now()-(w.t||Date.now()))/864e5))}
-function jarSvg(pct,size=92){const C=Clay('wj'),p=Math.max(0,Math.min(1,pct)),top=34,bot=104,y=bot-(bot-top)*p;
-  const star=(x,yy,r,rot)=>{let d='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5+rot,rr=i%2?r*.48:r;d+=(i?'L':'M')+(x+Math.cos(a)*rr).toFixed(1)+' '+(yy+Math.sin(a)*rr).toFixed(1)}return `<path d="${d}Z" fill="#FFCB45" stroke="#EBA91F" stroke-width=".9" stroke-linejoin="round"/>`};
-  const spots=[[36,97,.2],[52,98,-.3],[66,96,.5],[44,86,-.1],[60,85,.3],[30,84,.6],[72,83,-.4],[50,74,.1],[38,71,-.5],[64,72,.4],[32,60,.2],[56,61,-.2],[70,59,.5],[44,49,-.3],[60,47,.1],[34,44,.4]];
-  const n=Math.round(spots.length*p);
-  return `<svg class="jar ${p>=1?'full':''}" width="${size}" height="${size*1.15}" viewBox="0 0 100 115">${C.defs()}
-    <ellipse cx="50" cy="109" rx="30" ry="4" fill="#6B4A35" opacity=".12"/>
-    <clipPath id="wjclip"><rect x="22" y="28" width="56" height="78" rx="18"/></clipPath>
-    <rect x="22" y="28" width="56" height="78" rx="18" fill="#EAF6FB"/>
-    <g clip-path="url(#wjclip)"><rect x="22" y="${y.toFixed(1)}" width="56" height="${(bot-y+4).toFixed(1)}" fill="#FFE9A0" opacity=".55"/>${spots.slice(0,n).map(s=>star(s[0],s[1],7.5,s[2])).join('')}</g>
-    <rect x="22" y="28" width="56" height="78" rx="18" fill="none" stroke="#BFDDEA" stroke-width="3"/>
-    <rect x="28" y="36" width="6" height="40" rx="3" fill="#fff" opacity=".7"/>
-    <rect x="28" y="16" width="44" height="14" rx="6" fill="${C.v('#E6A57E',.25)}" ${C.sh}/><rect x="33" y="19" width="16" height="3" rx="1.5" fill="#fff" opacity=".4"/></svg>`}
+/* v134：罐子換成 3D 軟陶圖 img/ico/wish_0–3.webp（空、少、多、裝滿綁蝴蝶結）。
+   函式名稱沿用，三個地方（首頁沒願望 56、有願望 72、想一想再決定 84）都不用改；高度跟舊版一樣是 size×1.15，裝滿時 .jar.full 照舊微光 */
+function jarSvg(pct,size=92){const p=Number.isFinite(pct)?Math.max(0,Math.min(1,pct)):0;
+  const k=p>=1?3:p>=.5?2:p>0?1:0,h=Math.round(size*1.15),w=Math.round(h*216/300);
+  return `<img class="jar ${k===3?'full':''}" src="img/ico/wish_${k}.webp" width="${w}" height="${h}" alt="" aria-hidden="true" draggable="false" decoding="async">`}
 function renderWishCard(){const box=$('#wishBox');if(!box)return;if(S.decor||isNight()){box.innerHTML='';return}
   const w=wishNow(),st=store.stars||0;
   if(!w){box.innerHTML=`<div class="wishcard"><div class="wj">${jarSvg(0,56)}</div><div class="wt"><b>🫙 願望罐</b><span>選一個最想換的願望，把星星慢慢存起來。</span></div><div class="wb"><button class="btn small" id="wPick">選願望</button></div></div>`;
