@@ -19,3 +19,5 @@
 /* v80：文字裡的 emoji 換成的 3D 圖示，大小跟著字 */
 .emo3d{width:1.3em;height:1.3em;vertical-align:-.3em;margin:0 .06em}
 h1 .emo3d,h2 .emo3d,h3 .emo3d{width:1.15em;height:1.15em;vertical-align:-.22em}
+/* v135：猜猜是誰／三條線索卡的 3D 小圖（🙂🫀🏃）會被 .clue span（說明文字）縮成 16px，改跟著 .clue i 的大字走 */
+.clue i .emo3dwrap{font-size:inherit}.clue i .emo3d{width:1.15em;height:1.15em;vertical-align:0}
