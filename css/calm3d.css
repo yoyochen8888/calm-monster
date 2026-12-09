@@ -197,3 +197,22 @@
 @keyframes c3rainS{0%{transform:translateY(0);opacity:0}15%{opacity:.78}82%{opacity:.78}100%{transform:translateY(228px);opacity:0}}
 @media (max-height:760px){#actArea .rainbox .drop{animation-name:c3rainS}}
 @media (prefers-reduced-motion:reduce){#actArea .rainbox .drop{animation:none;display:none}}
+
+/* ---------- v127 3–5 歲呼吸：外圈很淡的呼吸光環＋中間的花／泡泡（js/calm3d.js 的 actBreathe） ----------
+   ① 球只剩光環：很淡的怪獸色、半透明、邊緣柔光，沒有實心底、沒有立體陰影；照原本吸 3 秒變大、吐 5 秒變小
+   ② 花、泡泡不跟著光環放大：吸氣時花慢慢放大一點；吐氣時花淡出、泡泡淡入並慢慢往上飄開
+   ③ 冷靜流程不彈、不閃：只用淡入淡出和慢慢縮放 */
+#actArea .ball.b3halo{
+  background:radial-gradient(circle,color-mix(in srgb,var(--mc) 5%,transparent) 0 52%,color-mix(in srgb,var(--mc) 14%,transparent) 72%,color-mix(in srgb,var(--mc) 6%,transparent) 88%,transparent 100%);
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--mc) 12%,transparent),0 0 28px color-mix(in srgb,var(--mc) 14%,transparent)}
+#actArea .b3y{position:relative}
+#actArea .b3pic{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+#actArea .b3pic>*{grid-area:1/1}
+#actArea .b3flower{width:96px;height:96px;transition:transform 3s ease-in-out,opacity 1.2s ease-in-out}
+#actArea .b3bubs{opacity:0;transition:opacity 1.2s ease-in-out}
+#actArea .b3bubs img{display:block;width:92px;height:92px;transform:translateY(8px) scale(.92);transition:transform 5s ease-out}
+#actArea .b3in .b3flower{transform:scale(1.14)}
+#actArea .b3out .b3flower{opacity:0;transform:scale(1)}
+#actArea .b3out .b3bubs{opacity:1}
+#actArea .b3out .b3bubs img{transform:translateY(-26px) scale(1.08)}
+@media (prefers-reduced-motion:reduce){#actArea .b3flower,#actArea .b3bubs,#actArea .b3bubs img{transition-duration:.01s}}

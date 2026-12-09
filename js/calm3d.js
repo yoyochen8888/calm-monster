@@ -15,3 +15,25 @@ const CALM3D={tuck:['turtle_out','turtle_in'],wallpush:['wallpush'],campfire:['f
     return `<span class="cico c3pic c3-${name}" style="--s:${size}px" aria-hidden="true">${
       f.map((n,i)=>`<img class="c3f c3f${i}" src="img/calm/${n}.webp" alt="" draggable="false" decoding="async">`).join('')}</span>`};
 })();
+
+/* v127 3–5 歲呼吸：不再把花包在實心球裡
+   - 球（#ball）只當外圈很淡的呼吸光環，照原本的程式吸氣變大、吐氣變小
+   - 花和泡泡另外疊在舞台正中間（.b3pic），不跟著光環放大：吸氣時花微微放大，吐氣時淡出換成泡泡、慢慢往上飄開
+   - ballRun() 原本用 ball.textContent='🌸'／'🫧' 換圖：這裡把這顆球的 textContent 改成「切換 .b3in／.b3out」，ballRun 不用改
+   - 6–8 歲氣球、9–12 歲方塊不動；拿掉這一段就回到 v126 */
+if(typeof actBreathe==='function'){
+  const _breathe=actBreathe;
+  actBreathe=function(){
+    _breathe.apply(this,arguments);
+    if(S.age!=='young')return;
+    const ball=document.getElementById('ball'),box=ball&&ball.parentElement;if(!box)return;
+    ball.classList.add('b3halo');ball.innerHTML='';
+    box.classList.add('b3y');
+    box.insertAdjacentHTML('beforeend',`<div class="b3pic" aria-hidden="true">
+      <img class="b3flower" src="img/ico/flower.webp" alt="" draggable="false" decoding="async">
+      <span class="b3bubs"><img src="img/ico/bubbles.webp" alt="" draggable="false" decoding="async"></span></div>`);
+    Object.defineProperty(ball,'textContent',{configurable:true,
+      get(){return ''},
+      set(v){const out=v==='🫧';box.classList.toggle('b3out',out);box.classList.toggle('b3in',!out)}});
+  };
+}
