@@ -46,8 +46,9 @@ function closeSos2(){const o=$('#sos2');if(o)o.hidden=true;document.body.classLi
 const _renderActSos2=renderAct;
 renderAct=function(){_renderActSos2.apply(this,arguments);
   if(!S.sos){closeSos2();return}
-  const bar=document.querySelector('#sosAdult .sosadult');if(!bar)return;
-  bar.insertAdjacentHTML('beforeend','<button class="sos2link" id="sos2Open">孩子還不要？大人看這裡 ›</button>');
+  /* v117：給大人條收合了，這個連結放在收合卡外面，收著也看得到 */
+  const box=$('#sosAdult');if(!box||!box.querySelector('.sosadult'))return;
+  box.insertAdjacentHTML('beforeend','<button class="sos2link" id="sos2Open">孩子還不要？大人看這裡 ›</button>');
   $('#sos2Open').onclick=openSos2};
 /* 離開冷靜流程就收起來 */
 const _goSos2=go;go=function(){closeSos2();return _goSos2.apply(this,arguments)};
