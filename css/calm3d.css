@@ -183,3 +183,17 @@
 #actArea #bStart{--face:var(--t-paper);--edge:var(--t-line-2);background-color:var(--face)}
 [data-step="3"]:has(#bStart:not([style*="none"])) #actDone{--face:var(--t-mint);--edge:var(--t-mint-d)}
 @media (max-width:600px){#actHint{min-height:2.85em}}
+
+/* ---------- v126 陪雨下一會兒：雨滴從細線改成圓潤、半透明的小水滴 ----------
+   ① 形狀：上窄下圓的小水滴，淡藍（難過怪獸色混卡片色）半透明＋左下一點亮光，跟軟陶畫面一致
+   ② 雨滴退到雲和怪獸後面（原本會穿過雲和怪獸的頭）
+   ③ 從上面慢慢淡入、落到舞台下方前淡出（原本落到一半就突然不見）；不彈、不閃
+   拿掉這一段就回到 v125 的細線雨 */
+#actArea .rainbox .raincloud,#actArea .rainbox .rainmon{z-index:2}
+#actArea .rainbox .drop{z-index:1;top:-14px;width:8px;height:12px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;
+  background:radial-gradient(circle at 36% 66%,var(--t-rim) 0 18%,transparent 36%),color-mix(in srgb,var(--m-sad) 62%,var(--t-card));
+  opacity:1;animation-name:c3rain;animation-timing-function:linear}
+@keyframes c3rain{0%{transform:translateY(0);opacity:0}15%{opacity:.78}82%{opacity:.78}100%{transform:translateY(270px);opacity:0}}
+@keyframes c3rainS{0%{transform:translateY(0);opacity:0}15%{opacity:.78}82%{opacity:.78}100%{transform:translateY(228px);opacity:0}}
+@media (max-height:760px){#actArea .rainbox .drop{animation-name:c3rainS}}
+@media (prefers-reduced-motion:reduce){#actArea .rainbox .drop{animation:none;display:none}}
