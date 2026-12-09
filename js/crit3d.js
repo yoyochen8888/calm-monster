@@ -28,6 +28,7 @@ if(typeof y2Bird==='function'){
 if(typeof g2Bfly==='function')g2Bfly=function(c){return `<g class="cr3">${crBfly(c)}</g>`};
 if(typeof g3Bee==='function')g3Bee=function(){return `<g class="cr3 bee">${cr2('bee_a','bee_b',-7,-10.3,14,13.9)}</g>`};
 
-/* 菜園：小牌子（圖 160×177，木樁底在 y=26 的地面上，作物圖示放在牌面中間） */
+/* 菜園：小牌子（圖 160×177，木樁底在 y=26 的地面上，牌面貼 3D 軟陶作物圖取代扁平表情符號） */
 if(typeof g3Sign==='function')g3Sign=function(C,c){
-  return `<g transform="translate(298 206)"><ellipse cx="0" cy="26" rx="7" ry="2.4" fill="url(#g3Sh)" opacity=".9"/><image href="img/crit/sign.webp" x="-15" y="-6.6" width="30" height="33.2"/>${c?`<text x="0" y="11.4" text-anchor="middle" font-size="11">${CROPS[c.k][0]}</text>`:`<text x="0" y="10.8" text-anchor="middle" font-size="9.5" fill="#8A6640">?</text>`}</g>`};
+  const ck=c&&c.k?(c.k==='tomato'||c.k==='corn'?c.k:'carrot'):'';
+  return `<g transform="translate(298 206)"><ellipse cx="0" cy="26" rx="7" ry="2.4" fill="url(#g3Sh)" opacity=".9"/><image href="img/crit/sign.webp" x="-15" y="-6.6" width="30" height="33.2"/>${ck?`<image href="img/garden/c_${ck}.webp" x="-7" y="-.2" width="14" height="14"/>`:`<text x="0" y="10.8" text-anchor="middle" font-size="9.5" fill="#8A6640">?</text>`}</g>`};

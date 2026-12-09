@@ -6,7 +6,7 @@
       全院子 12 秒最多一次；同一對要先分開才會再冒。
    泡泡掛在 #y2fx，跟葉子、波紋、小鳥一起算 Y2_MAX（最多 6 個）。減少動態、晚上、布置模式、離開家園都不開。
    不計分、不收集、不跳提示。拿掉這個檔案和 css/yard3.css 就回到 v100 */
-const Y3_BUB=['💛','🎵','✨','💧'],Y3_CHANCE=.15,Y3_GAP=12000;
+const Y3_BUB=['heart','sparkle','flower','star'],Y3_CHANCE=.15,Y3_GAP=12000;
 let y3T=null,y3Bi=0;
 /* 長椅（Y_DECOR 的 bench：腳在 120,178）右邊的草地；鳥停長椅的位置是 Y2_PERCH[1] */
 const Y3_BENCH=[148,182],Y3_PERCH=Y2_PERCH[1].slice();
@@ -40,7 +40,7 @@ function y3Bubble(fx,x,y){if(fx.childElementCount>=Y2_MAX)return;
   const e=Y3_BUB[y3Bi++%Y3_BUB.length];
   const g=y2El('g',{transform:`translate(${x.toFixed(1)} ${y.toFixed(1)})`},`<g class="y3bub">
     <path class="y3bub-bg" d="M-7.5 -16 h15 a5.5 5.5 0 0 1 5.5 5.5 v1 a5.5 5.5 0 0 1 -5.5 5.5 h-5.5 l-2 3 l-2 -3 h-5.5 a5.5 5.5 0 0 1 -5.5 -5.5 v-1 a5.5 5.5 0 0 1 5.5 -5.5Z"/>
-    <text x="0" y="-7.4" text-anchor="middle" font-size="8.4">${e}</text></g>`);
+    <image href="img/ico/${e}.webp" x="-5" y="-15" width="10" height="10"/></g>`);
   y2Gone(g,g.firstChild,2200);fx.appendChild(g)}
 
 function y3Start(){y3Stop();

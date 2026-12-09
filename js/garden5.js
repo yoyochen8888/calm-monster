@@ -41,8 +41,9 @@ g3Crops=function(B,c,lf,sh){
       const sz=(st===0?34:st===1?38:st===2?44:48)*(idx>=3?1.06:.96);
       const flip=idx%2?'-1':'1';
       out+=lf(cx.toFixed(1),cy.toFixed(1),`${sh(cx,cy+1,sz*.28,3.6,.95)}<g transform="translate(${cx.toFixed(1)} ${cy.toFixed(1)}) scale(${flip} 1) translate(${(-cx).toFixed(1)} ${(-cy).toFixed(1)})"><image href="${src}" x="${(cx-sz/2).toFixed(1)}" y="${(cy-sz*.92).toFixed(1)}" width="${sz.toFixed(1)}" height="${sz.toFixed(1)}"/></g>`);
-      /* 還沒長好：格子角落放小小的作物記號，看得出哪格種什麼 */
-      if(st<3)out+=`<text x="${(cx+B.w*.09).toFixed(1)}" y="${(cy+B.h*.05).toFixed(1)}" text-anchor="middle" font-size="11" pointer-events="none">${CROPS[x.k][0]}</text>`;
+      /* 還沒長好：格子角落放小小的 3D 軟陶作物記號，看得出哪格種什麼 */
+      if(st<3){const bx=cx+B.w*.09,by=cy+B.h*.015,ck=x.k==='tomato'||x.k==='corn'?x.k:'carrot';
+        out+=`<g pointer-events="none"><circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="7.2" fill="#FFFDF8" opacity=".9" stroke="#E3D3B8" stroke-width=".9"/><image href="img/garden/c_${ck}.webp" x="${(bx-6).toFixed(1)}" y="${(by-6).toFixed(1)}" width="12" height="12"/></g>`;}
     }else if(!allEmpty||G5.pick){
       out+=`<ellipse cx="${cx.toFixed(1)}" cy="${(cy-3).toFixed(1)}" rx="5" ry="2.2" fill="#8A5E3B" opacity=".45" pointer-events="none"/>`;
     }

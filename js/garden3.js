@@ -67,9 +67,8 @@ gardenSvg=function(m,sway){
     <filter id="g3f3" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values=".88"/></filter>
   </defs>`;
 
-  /* 1. 底景層 */
-  const bg=`<image href="img/garden/bg.webp" x="0" y="0" width="360" height="250" preserveAspectRatio="xMidYMid slice"/>
-    <g class="g2-cloud" pointer-events="none" opacity=".75">${typeof g2Cloud==='function'?g2Cloud(68,26,.62):''}</g>`;
+  /* 1. 底景層（底圖已含 3D 軟陶雲，不再疊舊版平面 SVG 白雲） */
+  const bg=`<image href="img/garden/bg.webp" x="0" y="0" width="360" height="250" preserveAspectRatio="xMidYMid slice"/>`;
 
   /* 2. 中景植物層（有買才出現，沿用現有 3D 黏土圖） */
   let mid='';
