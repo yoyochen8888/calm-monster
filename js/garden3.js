@@ -1,9 +1,9 @@
 /* v98：菜園小角落 2.5D 紙娃娃分層（覆寫 gardenSvg 與院子裡的 yGardenCrops）。
    五層結構：
-     1. 遠景底圖：img/garden/bg.jpg（3D 軟陶花園全景，中間留空）
+     1. 遠景底圖：img/garden/bg.webp（3D 軟陶花園全景，中間留空）
      2. 中景植物：沿用院子現有蘋果樹（依季節）與花圃（套用翻轉、縮放與色調微調）
      3. 木框土床：沿用 img/y_garden.webp，疊一層半透明 #soil 濕土遮罩（完全相容 corners.js 澆水變深）
-     4. 作物紙娃娃：6 格木框依 store.crop 與成長階段 st=0–3 貼 img/garden/c_*.png，保留 data-leaf 摸葉彈跳
+     4. 作物紙娃娃：6 格木框依 store.crop 與成長階段 st=0–3 貼 img/garden/c_*.webp，保留 data-leaf 摸葉彈跳
      5. 微生態與互動：沿用 corners2.css 的下雨雲（.pour）、蝴蝶／蜜蜂、澆水後水珠與 #drops
    拿掉 js/garden3.js 與 css/garden3.css 即可回到 v97。 */
 const G3_BED={x:76,y:122,w:208,h:124.3};/* img/y_garden.webp 420×251 等比 */
@@ -12,11 +12,11 @@ const G3_FLOWERS=[[38,144,44,1,0],[76,154,38,-1,1],[26,174,40,1,2],[62,188,34,-1
 
 function g3CropSrc(crop){
   const st=(crop&&crop.st)||0;
-  if(st<=0)return 'img/garden/c_seed.png';
-  if(st===1)return 'img/garden/c_sprout1.png';
-  if(st===2)return 'img/garden/c_sprout2.png';
+  if(st<=0)return 'img/garden/c_seed.webp';
+  if(st===1)return 'img/garden/c_sprout1.webp';
+  if(st===2)return 'img/garden/c_sprout2.webp';
   const k=crop&&crop.k;
-  return `img/garden/c_${k==='tomato'||k==='corn'?k:'carrot'}.png`;
+  return `img/garden/c_${k==='tomato'||k==='corn'?k:'carrot'}.webp`;
 }
 
 function g3TreeSrc(){
@@ -68,7 +68,7 @@ gardenSvg=function(m,sway){
   </defs>`;
 
   /* 1. 底景層 */
-  const bg=`<image href="img/garden/bg.jpg" x="0" y="0" width="360" height="250" preserveAspectRatio="xMidYMid slice"/>
+  const bg=`<image href="img/garden/bg.webp" x="0" y="0" width="360" height="250" preserveAspectRatio="xMidYMid slice"/>
     <g class="g2-cloud" pointer-events="none" opacity=".75">${typeof g2Cloud==='function'?g2Cloud(68,26,.62):''}</g>`;
 
   /* 2. 中景植物層（有買才出現，沿用現有 3D 黏土圖） */
