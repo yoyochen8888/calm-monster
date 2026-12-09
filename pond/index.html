@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>情緒怪獸家園・池塘</title>
+<link rel="stylesheet" href="../css/tokens.css">
 <style>
   button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;width:100%;height:100%;position:fixed;inset:0;background:#cfe9e6;overflow:hidden;-webkit-touch-callout:none;
@@ -11,11 +12,11 @@
   canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
   .bar{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));
     display:flex;justify-content:center;gap:8px;pointer-events:none;padding:0 10px}
-  .btn{pointer-events:auto;border:0;border-radius:999px;padding:12px 15px;font-size:15px;font-weight:700;
-    color:#7a5232;background:#fff4e3;font-family:inherit;letter-spacing:.03em;white-space:nowrap;
-    box-shadow:0 4px 0 #e8cfa9,0 10px 20px rgba(45,95,105,.28);-webkit-tap-highlight-color:transparent}
-  .btn:active{transform:translateY(3px);box-shadow:0 1px 0 #e8cfa9,0 5px 10px rgba(45,95,105,.25)}
-  .btn.on{background:#e3f4ea;color:#2f6b55;box-shadow:0 4px 0 #b9dcc7,0 10px 20px rgba(45,95,105,.28)}
+  .btn{pointer-events:auto;border:0;border-radius:var(--t-r-pill);padding:12px 15px;font-size:15px;font-weight:700;
+    color:var(--t-ink);background:var(--t-paper);font-family:inherit;letter-spacing:.03em;white-space:nowrap;
+    box-shadow:0 4px 0 var(--t-line-2),0 10px 20px rgba(45,95,105,.24);-webkit-tap-highlight-color:transparent}
+  .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--t-line-2),0 5px 10px rgba(45,95,105,.22)}
+  .btn.on{background:var(--t-mint-l);color:var(--t-accent);box-shadow:0 4px 0 var(--t-mint),0 10px 20px rgba(45,95,105,.24)}
   .btn.pulse{animation:pulse 1.4s ease-in-out infinite}
   @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
   .mute{position:fixed;top:calc(12px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right));
@@ -31,34 +32,34 @@
   .shells.bump{animation:bump .5s}
   @keyframes bump{0%,100%{transform:scale(1)}40%{transform:scale(1.25)}}
   .shop{position:fixed;left:50%;bottom:calc(82px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);
-    width:min(420px,92vw);max-height:72vh;overflow:auto;background:#fff8ec;border-radius:26px;padding:16px 16px 12px;
-    box-shadow:0 12px 30px rgba(45,95,105,.3);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:4;
+    width:min(420px,92vw);max-height:72vh;overflow:auto;background:var(--t-card);border-radius:var(--t-r-l);padding:16px 16px 12px;
+    box-shadow:0 12px 30px rgba(45,95,105,.26);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:4;
     -webkit-overflow-scrolling:touch;box-sizing:border-box}
   .shop.show{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
-  .shop h3{margin:0 0 4px;font-size:18px;color:#7a5232;display:flex;justify-content:space-between;align-items:center}
+  .shop h3{margin:0 0 4px;font-size:18px;color:var(--t-ink);display:flex;justify-content:space-between;align-items:center}
   .shop h3 span{display:flex;align-items:center;gap:4px;font-size:16px}
   .shop h3 img{width:24px;height:24px}
-  .shop .how{font-size:12.5px;color:#9b8a7a;margin:0 0 10px;line-height:1.5}
+  .shop .how{font-size:12.5px;color:var(--t-ink-soft);margin:0 0 10px;line-height:1.5}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;margin-bottom:12px}
-  .card{background:#fff;border-radius:16px;padding:8px 6px 8px;text-align:center;box-shadow:0 2px 6px rgba(122,82,50,.12)}
+  .card{background:var(--t-paper);border:1.5px solid var(--t-line);border-radius:var(--t-r-m);padding:8px 6px 8px;text-align:center;box-shadow:0 2px 6px var(--t-drop)}
   .card img.f{height:64px;display:block;margin:2px auto 4px}
-  .card b{display:block;font-size:13.5px;color:#6b5040}
-  .card button{margin-top:6px;border:0;border-radius:999px;padding:6px 10px;font-weight:700;font-size:13.5px;font-family:inherit;
-    background:#ffe3c2;color:#7a5232;display:inline-flex;align-items:center;gap:3px}
+  .card b{display:block;font-size:13.5px;color:var(--t-ink)}
+  .card button{margin-top:6px;border:0;border-radius:var(--t-r-pill);padding:6px 10px;font-weight:700;font-size:13.5px;font-family:inherit;
+    background:var(--t-butter-l);color:var(--t-ink);box-shadow:0 2px 0 var(--t-butter-d);display:inline-flex;align-items:center;gap:3px}
   .card button img{width:18px;height:18px}
   .card button:disabled{opacity:.45}
-  .card .need{display:block;font-size:11.5px;color:#b39a85;margin-top:3px}
-  .mine{font-size:13.5px;color:#6b5040}
-  .mine h4{margin:4px 0 6px;font-size:14px;color:#7a5232}
+  .card .need{display:block;font-size:11.5px;color:var(--t-ink-soft);margin-top:3px}
+  .mine{font-size:13.5px;color:var(--t-ink)}
+  .mine h4{margin:4px 0 6px;font-size:14px;color:var(--t-ink)}
   .mine .row{display:flex;align-items:center;gap:8px;padding:4px 0}
   .mine .row img{height:30px;width:30px;object-fit:contain}
-  .mine .gbar{flex:1;height:8px;border-radius:99px;background:#f1e4d2;overflow:hidden}
-  .mine .gbar i{display:block;height:100%;background:#9fd3a8;border-radius:99px}
+  .mine .gbar{flex:1;height:8px;border-radius:var(--t-r-pill);background:var(--t-line);overflow:hidden}
+  .mine .gbar i{display:block;height:100%;background:var(--t-mint-d);border-radius:var(--t-r-pill)}
   .mine .row span{flex:1}
-  .mine .row small{color:#9b8a7a;white-space:nowrap;text-align:right}
-  .ver{display:block;text-align:center;font-size:11px;color:#b8a898;margin:2px 0 0}
+  .mine .row small{color:var(--t-ink-soft);white-space:nowrap;text-align:right}
+  .ver{display:block;text-align:center;font-size:11px;color:var(--t-ink-soft);opacity:.7;margin:2px 0 0}
   .loading{flex-direction:column;gap:6px}
-  .shop .close{display:block;margin:6px auto 0;border:0;background:none;color:#9b8a7a;font-size:14px;font-family:inherit;padding:6px 14px}
+  .shop .close{display:block;margin:6px auto 0;border:0;background:none;color:var(--t-ink-soft);font-size:14px;font-family:inherit;padding:6px 14px}
   .hint{position:fixed;top:calc(66px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);
     background:rgba(255,250,240,.88);color:#2f6b73;font-size:14px;padding:7px 14px;border-radius:999px;
     pointer-events:none;transition:opacity 1.2s;white-space:nowrap;box-shadow:0 4px 12px rgba(45,95,105,.18)}
@@ -70,17 +71,17 @@
   .guide small{display:block;font-size:14px;font-weight:500;color:#4f8088}
   .guide.show{opacity:1}
   .sheet{position:fixed;left:50%;bottom:calc(82px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);
-    background:#fff8ec;border-radius:26px;padding:16px 18px 14px;box-shadow:0 12px 30px rgba(45,95,105,.3);
+    background:var(--t-card);border-radius:var(--t-r-l);padding:16px 18px 14px;box-shadow:0 12px 30px rgba(45,95,105,.26);
     opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;text-align:center;width:min(340px,88vw)}
   .sheet.show{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
-  .sheet h3{margin:0 0 12px;font-size:17px;color:#7a5232}
+  .sheet h3{margin:0 0 12px;font-size:17px;color:var(--t-ink)}
   .stones{display:flex;justify-content:space-around;margin-bottom:10px}
-  .stone{border:0;background:none;font-family:inherit;font-size:15px;font-weight:700;color:#6b5040;
+  .stone{border:0;background:none;font-family:inherit;font-size:15px;font-weight:700;color:var(--t-ink);
     display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px;-webkit-tap-highlight-color:transparent}
   .stone i{width:58px;height:50px;border-radius:50% 50% 46% 54%/55% 52% 48% 45%;display:block;
     box-shadow:inset -6px -8px 12px rgba(0,0,0,.15),inset 6px 6px 10px rgba(255,255,255,.45),0 5px 10px rgba(45,95,105,.25)}
   .stone:active i{transform:scale(.92)}
-  .cancel{border:0;background:none;color:#9b8a7a;font-size:14px;font-family:inherit;padding:6px 12px}
+  .cancel{border:0;background:none;color:var(--t-ink-soft);font-size:14px;font-family:inherit;padding:6px 12px}
   .loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#2f6b73;font-size:16px;background:#cfe9e6;z-index:9}
 </style>
 </head>

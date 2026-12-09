@@ -9,7 +9,7 @@
 .turtlepic.in .cico{animation:tbreath 8s ease-in-out infinite}
 @keyframes tbreath{0%,100%{transform:scale(1)}45%{transform:scale(1.04)}}
 .tstop{position:absolute;top:4px;right:calc(50% - 120px);background:var(--coral,var(--t-coral));color:var(--t-paper);border-radius:var(--t-r-pill);padding:6px 14px;font-size:var(--t-fs-l);
-  box-shadow:0 3px 0 var(--coral-d,var(--t-coral-d));opacity:0;transform:scale(.6);transition:opacity .3s,transform .3s var(--boing,ease)}
+  box-shadow:0 3px 0 var(--coral-d,var(--t-coral-d));opacity:0;transform:scale(.92);transition:opacity .35s,transform .35s var(--t-soften)}
 .turtlepic.stop .tstop{opacity:1;transform:scale(1)}
 .tsteps{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:6px 0 2px}
 .tsteps i{font-style:normal;font-size:var(--t-fs-xs);color:var(--soft);background:var(--paper,var(--t-paper));border:2px solid var(--line);border-radius:var(--t-r-pill);padding:3px 10px 3px 4px;display:flex;align-items:center;gap:5px}
