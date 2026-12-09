@@ -57,8 +57,11 @@ const _goSos2=go;go=function(){closeSos2();return _goSos2.apply(this,arguments)}
    只包 🆘 的按鈕（parent.js）：已經在冷靜流程中、選好怪獸的不算「先穩住」（S.sos 是 false），不開 */
 const _sosClickV94=$('#sos').onclick;
 /* 原本按 🆘 會先唸一句、又馬上被換頁停掉（iOS 可能漏出半個字），所以按的當下先不唸；孩子可以了再唸 */
+/* v120：孩子畫面那邊（go(3)、renderAct 任一層）出錯時，以前程式停在這裡、大人頁不會出現；
+   現在先把錯誤攔下來（只記在主控台，危機中不跳訊息給大人），照樣開大人頁。
+   parent.js 在設 S.sos=true 之前只有 ac()（自己有防護）和 resetFlow()（只清變數），不會先出錯 */
 $('#sos').onclick=function(){const sp=speak;speak=function(){};
-  try{_sosClickV94.apply(this,arguments)}finally{speak=sp}
+  try{_sosClickV94.apply(this,arguments)}catch(e){console.error('先穩住：孩子畫面出錯，照樣開大人頁',e)}finally{speak=sp}
   if(S.sos)openSos2()};
 
 /* v95：?sos 直達。從主畫面的「先穩住」圖示打開（sos.webmanifest 的起始網址是 ./?sos），或任何帶 ?sos 的網址：
