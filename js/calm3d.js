@@ -48,3 +48,30 @@ if(typeof actButterfly==='function'){
     ['wl','wr'].forEach(id=>{const w=document.getElementById(id);if(w&&!w.querySelector('.b3tag'))w.innerHTML=`<b class="b3tag">${w.textContent}</b>`});
   };
 }
+
+/* v129 擠檸檬：擠的時候冒小水滴；3 次都擠完，檸檬慢慢變成一杯檸檬水
+   - 把 #lemon 包進 .lmwrap（同樣 170 大小，版面不動），水滴、檸檬水圖、星星都放在 .lmwrap 裡，按鈕換字時不會被洗掉
+   - 按住時（#lemon 有 .hold）每 0.5 秒從檸檬邊緣冒一顆淡黃水滴，往外飄、淡掉
+   - 原本完成時按鈕字會變成「完成！」：看到這個就加 .lmdone（樣式慢慢換成檸檬水、星星慢慢亮再淡掉），換說明句、唸出來、多兩個輕輕的音
+   - 冷靜流程不彈、不閃；拿掉這一段就回到 v128 */
+const LEMON_DONE='擠完囉！檸檬變成一杯好喝的檸檬水，手變軟軟的';
+if(typeof actSqueeze==='function'){
+  const _sq=actSqueeze;
+  actSqueeze=function(){
+    _sq.apply(this,arguments);
+    const L=document.getElementById('lemon');if(!L)return;
+    const W=document.createElement('div');W.className='lmwrap';L.replaceWith(W);W.appendChild(L);
+    W.insertAdjacentHTML('beforeend',`<img class="lmade" src="img/calm/lemonade.webp" alt="" aria-hidden="true" draggable="false" decoding="async">
+      <span class="lmstars" aria-hidden="true"><img src="img/ico/sparkle.webp" alt=""><img src="img/ico/sparkle.webp" alt=""><img src="img/ico/sparkle.webp" alt=""></span>`);
+    let n=0,going=false;
+    const drop=()=>{if(!document.body.contains(W)||!L.classList.contains('hold')){going=false;return}going=true;
+      if(!RM&&W.querySelectorAll('.lmdrop').length<6){const a=(n++*137.5+Math.random()*30)%360,d=document.createElement('i');d.className='lmdrop';d.style.setProperty('--a',a+'deg');
+        d.addEventListener('animationend',()=>d.remove());W.appendChild(d)}
+      later(drop,500)};
+    L.addEventListener('pointerdown',()=>{if(!going)later(drop,300)});
+    new MutationObserver(()=>{if(W.classList.contains('lmdone')||!/完成/.test(L.textContent))return;
+      W.classList.add('lmdone');W.querySelectorAll('.lmdrop').forEach(d=>d.remove());
+      const bw=document.getElementById('bw');if(bw)bw.textContent=LEMON_DONE;
+      later(()=>tone(784,.25,'sine',.06),1300);later(()=>tone(988,.4,'sine',.06),1550);later(()=>speak(LEMON_DONE),2100)}).observe(L,{childList:true});
+  };
+}

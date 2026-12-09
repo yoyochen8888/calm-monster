@@ -239,3 +239,33 @@
 #actArea #wl .b3tag{margin-left:calc(var(--t-sp-3) / 2)}
 #actArea #wr .b3tag{margin-left:calc(-1 * var(--t-sp-3) / 2)}
 @media (prefers-reduced-motion:reduce){#actArea .wing.on::before{rotate:none}}
+
+/* ---------- v129 擠檸檬：擠的時候冒淡黃水滴；擠完慢慢變成一杯檸檬水（js/calm3d.js 的 actSqueeze） ----------
+   ① .lmwrap 跟原本的檸檬按鈕一樣 170 大，版面不動
+   ② 水滴：從檸檬邊緣往外飄到進度環外面、慢慢淡掉（1.1 秒）
+   ③ 完成（.lmdone）：檸檬和進度環慢慢淡掉，檸檬水從 0.92 倍慢慢長到原大（不衝過頭、不彈）；三顆小星星慢慢亮起再淡掉（不閃）
+   拿掉這一段就回到 v128 */
+#actArea .lmwrap{position:relative;width:170px;height:170px;margin:10px auto}
+#actArea .lmwrap .lemon{margin:0}
+#actArea .lmdrop{
+  position:absolute;left:50%;top:50%;width:10px;height:14px;margin:-7px 0 0 -5px;pointer-events:none;
+  border-radius:50% 50% 50% 50%/62% 62% 38% 38%;
+  background:radial-gradient(circle at 36% 66%,var(--t-rim) 0 18%,transparent 36%),var(--t-butter-d);
+  box-shadow:0 1px 2px var(--t-drop);opacity:0;transform:rotate(var(--a)) translateY(-58px);animation:lmdrop 1.1s ease-out forwards}
+@keyframes lmdrop{0%{opacity:0;transform:rotate(var(--a)) translateY(-58px)}25%{opacity:.95}70%{opacity:.8}100%{opacity:0;transform:rotate(var(--a)) translateY(-106px)}}
+#actArea .lmade{position:absolute;left:50%;top:50%;width:auto;height:150px;translate:-50% -52%;
+  opacity:0;scale:.92;pointer-events:none;filter:drop-shadow(0 8px 8px var(--t-drop));
+  transition:opacity 1.2s var(--t-soften) .5s,scale 1.6s var(--t-soften) .5s}
+#actArea .lmdone .lmade{opacity:1;scale:1}
+#actArea .lmdone .lemon{color:transparent}
+#actArea .lmdone .lemon::before,#actArea .lmdone .lemon::after{opacity:0;transition:opacity 1s var(--t-soften)}
+#actArea .lmstars{position:absolute;inset:0;pointer-events:none}
+#actArea .lmstars img{position:absolute;width:30px;height:30px;opacity:0}
+#actArea .lmstars img:nth-child(1){left:6%;top:8%}
+#actArea .lmstars img:nth-child(2){right:4%;top:22%;width:24px;height:24px}
+#actArea .lmstars img:nth-child(3){left:14%;bottom:12%;width:20px;height:20px}
+#actArea .lmdone .lmstars img{animation:lmstar 3.2s ease-in-out 1.4s forwards}
+#actArea .lmdone .lmstars img:nth-child(2){animation-delay:1.8s}
+#actArea .lmdone .lmstars img:nth-child(3){animation-delay:2.2s}
+@keyframes lmstar{0%{opacity:0}35%{opacity:.9}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){#actArea .lmdrop{display:none}#actArea .lmdone .lmstars img{animation:none}#actArea .lmade{transition-duration:.01s;transition-delay:0s}}
