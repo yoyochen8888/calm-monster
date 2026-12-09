@@ -5,8 +5,8 @@
    - 戳泡泡：拿掉小遊戲的天空、草地和一直飄的雲，改成淡霧底；「啵！」只淡掉不放大
    - 紅綠燈：暖木色軟黏土盒，燈號用柔和的紅／黃／綠，每顆燈加字「停／吸／想」（色弱也分得出）
    - 蝴蝶抱：亮起時只變亮、發柔光，不再放大
-   v109 擠檸檬換成軟陶檸檬圖、v110 蝴蝶抱換成軟陶翅膀圖（img/calm/）
-   之後 v111–v113 的冷靜流程換圖樣式也放這裡；整個拿掉就回到舊版
+   v109 擠檸檬換成軟陶檸檬圖、v110 蝴蝶抱換成軟陶翅膀圖、v111 烏龜法換成兩張軟陶烏龜（img/calm/、js/calm3d.js）
+   之後 v112–v113 的冷靜流程換圖樣式也放這裡；整個拿掉就回到舊版
    ========================================================= */
 
 /* ---- 呼吸球（3–5 歲花／泡泡、6–8 歲氣球） ---- */
@@ -126,7 +126,17 @@
   mask:radial-gradient(farthest-side,transparent calc(100% - 9px),var(--t-ink) calc(100% - 8px));
 }
 
+/* ---- 烏龜法（v111）：js/calm3d.js 把大圖換成兩張軟陶烏龜（.c3f0 探頭在上層、.c3f1 縮進殼在下層）
+   縮殼時先讓殼的那張出現，再慢慢淡掉頭和腳；探頭時反過來，殼不會變透明 ---- */
+.c3pic{position:relative;display:block;width:var(--s);height:var(--s)}
+.c3pic .c3f{position:absolute;left:0;bottom:4%;width:100%;height:auto}
+.c3-tuck .c3f0{z-index:1;opacity:1;transition:opacity .6s var(--t-soften)}
+.c3-tuck .c3f1{opacity:0;transition:opacity 1.1s var(--t-soften) .3s}
+.turtlepic.in .c3-tuck .c3f0{opacity:0;transition:opacity 1.1s var(--t-soften) .3s}
+.turtlepic.in .c3-tuck .c3f1{opacity:1;transition:opacity .6s var(--t-soften)}
+
 @media (prefers-reduced-motion:reduce){
+  .c3pic .c3f{transition:none!important}
   #actArea .tlight i,#actArea .tlight i::after,#actArea .wing,#actArea .wing::before,#actArea .lemon::before{transition:none}
   #actArea .lemon.hold::before{transform:none}
   #actArea .pop{animation:none;opacity:0}
