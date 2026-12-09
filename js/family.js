@@ -75,8 +75,8 @@ function actRain(){
   $('#actHint').textContent='哭一哭沒關係。看著雨，慢慢呼吸，雨會慢慢停';
   const A=$('#actArea');const reduce=RM;
   A.innerHTML=`<div class="rainbox" id="rainbox"><div class="raincloud">☁️</div><div class="rainmon">${monster(S.emo,96,'',{mood:2})}</div>${reduce?'':Array.from({length:22},(_,i)=>`<i class="drop" style="left:${4+i*4.3}%;animation-delay:-${(i*.37)%1.4}s;animation-duration:${1+(i%5)*.12}s"></i>`).join('')}</div>
-    <div class="breath-word" id="bw" style="font-size:1.2rem">準備好了，就按開始</div>
-    <div class="row"><button class="btn" id="bStart">開始看雨</button></div>`;
+    <div class="breath-word" id="bw">準備好了，就按開始</div>
+    <div class="actslot"><div class="count" id="bc"></div><div class="row"><button class="btn" id="bStart">開始看雨</button></div></div>`;
   $('#rainbox').classList.add('paused');
   $('#bStart').onclick=()=>{$('#bStart').style.display='none';const box=$('#rainbox');box.classList.remove('paused');rainStart();
     const lines=['雨在下，哭一哭沒關係','我在這裡陪你','慢慢吸氣……慢慢吐氣……','雨慢慢變小了','快要停了……'];let i=0;
