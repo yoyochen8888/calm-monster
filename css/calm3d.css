@@ -5,8 +5,8 @@
    - 戳泡泡：拿掉小遊戲的天空、草地和一直飄的雲，改成淡霧底；「啵！」只淡掉不放大
    - 紅綠燈：暖木色軟黏土盒，燈號用柔和的紅／黃／綠，每顆燈加字「停／吸／想」（色弱也分得出）
    - 蝴蝶抱：亮起時只變亮、發柔光，不再放大
-   v109 擠檸檬換成軟陶檸檬圖、v110 蝴蝶抱換成軟陶翅膀圖、v111 烏龜法換成兩張軟陶烏龜、v112 推牆換成軟陶牆（img/calm/、js/calm3d.js）
-   之後 v113 的冷靜流程換圖樣式也放這裡；整個拿掉就回到舊版
+   v109 擠檸檬換成軟陶檸檬圖、v110 蝴蝶抱換成軟陶翅膀圖、v111 烏龜法換成兩張軟陶烏龜、v112 推牆換成軟陶牆、v113 火龍呼吸換成軟陶營火（img/calm/、js/calm3d.js）
+   整個拿掉就回到舊版
    ========================================================= */
 
 /* ---- 呼吸球（3–5 歲花／泡泡、6–8 歲氣球） ---- */
@@ -144,6 +144,19 @@
   transform:scale(.96);
   filter:drop-shadow(0 5px 5px var(--t-drop)) drop-shadow(0 0 16px color-mix(in srgb,var(--t-coral) 40%,transparent));
 }
+
+/* ---- 火龍呼吸（v113）：木柴（.c3f0）＋火焰（.c3f1）兩層；火焰照 --f 從底部（木柴堆中間，63.8%）慢慢縮小
+   吹氣時再壓矮一點，做完剩一小朵；跟舊版 .flame 同樣的比例和秒數，不彈不閃 ---- */
+.c3-campfire .c3f0,.c3-campfire .c3f1{bottom:2%}
+/* 營火多了一圈石頭、推牆是橫的：在 .actpic 固定高度（200／手機 170）裡放寬一點，版面高度不變 */
+.firepic .c3-campfire,.pushpic .c3-wallpush{width:190px;height:170px}
+.c3-campfire .c3f1{
+  transform-origin:50% 63.8%;transform:scale(var(--f));
+  filter:drop-shadow(0 0 14px color-mix(in srgb,var(--t-butter) 70%,transparent));
+  transition:transform 4.5s var(--t-soften),opacity 2s var(--t-soften);
+}
+.firepic.blow .c3-campfire .c3f1{transform:scale(calc(var(--f) * .92),calc(var(--f) * .8))}
+.firepic.out .c3-campfire .c3f1{transform:scale(.18);opacity:.55;transition:transform 2s var(--t-soften),opacity 2s var(--t-soften)}
 
 @media (prefers-reduced-motion:reduce){
   .c3pic .c3f{transition:none!important}
