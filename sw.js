@@ -4,7 +4,7 @@
    - 程式（CODE：html、js、css）放 calm-monster-code-版本，每版整包重抓；抓不齊就不換版，舊版照常用。
      平常先用存好的（整版一致）；新版在背景裝好後，頁面回到家園時自動重新整理換版（js/backup.js）
    - 圖（MEDIA：檔名＋內容指紋）放 calm-monster-media，跨版本沿用，只抓新的或內容變了的圖 */
-const VERSION='v108';
+const VERSION='v109';
 const CODE=[
   './',
   'index.html',
@@ -107,6 +107,7 @@ const MEDIA={
   'img/angryg2.webp':'7945da16',
   'img/angryg3.webp':'ea603022',
   'img/angryg4.webp':'33111b12',
+  'img/calm/lemon.webp':'f686deff',
   'img/crit/bee_a.webp':'6db9d648',
   'img/crit/bee_b.webp':'3de1ecde',
   'img/crit/bf_pink_a.webp':'3e9bc637',
