@@ -58,7 +58,7 @@
 - `js/weekneed.js` 週摘要加「我原本想要」、用過的辦法、跟小朋友有關的次數（v78），包住 `reviewHtml`、`reviewText`
 - `js/clues.js` 三條線索、詞彙、工具箱、猜猜是誰、三小步
 - `js/wish.js` 願望罐（v23，在首頁「今天」裡）：v134 罐子換成 3D 圖 `img/ico/wish_0–3.webp`（0 顆空罐、未滿一半、一半以上、裝滿綁蝴蝶結＋`.jar.full` 微光）；`jarSvg()` 名稱沿用、改回傳 `<img>`，高度照舊 size×1.15。原圖 `_生圖參考/圖示/wish_jars.png`，`canvas_cut.py --key g --box 四等分 --scale 0.3956 --fit 216,300 --anchor bottom --erode 6`
-- `js/co2.js` 陪伴模式；`js/learn2.js` 學習區、求助；`js/print.js` 列印測試包
+- `js/co2.js` 陪伴模式；`js/learn2.js` 學習區、求助（v136 手掌小腦袋的手換成 3D 軟陶圖 `img/calm/hand_{open,thumb,fold,flip}.webp`：`handPics()` 四張疊放，`css/learn2.css` 照 `.handstage.s-{動作}` 淡入淡出，新的先淡入、舊的晚 0.3 秒才淡掉；四張同倍率 0.587、以手腕對齊切成 368×460，原圖 `_生圖參考/圖示/hand_brain.png`；圖例手指圓點改 `--t-mint-d`）；`js/print.js` 列印測試包
 - `js/yard.js` 2.5D 院子與主角；`js/season.js` 四季；`js/corners.js`、`js/corners2.js` 小角落；`pond/` 全螢幕軟陶魚池
 - `js/icons.js`、`js/icons2.js` 自己畫的黏土圖示（`CICO`、`clayIcon()`）
 - `js/ico3d.js`（v79）3D 黏土圖示：包住 `clayIcon()`，`img/ico/{名稱}.webp` 有就用圖（`ICO3D`、`ICO3D_ALIAS`）；冷靜流程大圖會動的（推牆、營火、烏龜縮頭）維持程式畫；底部導覽、上方按鈕、🆘 也換。新圖示用 `python3 -I tools/icon_cut.py` 切。**原本寫 `xxx svg{width…}` 的樣式，要在 `css/ico3d.css` 補一條 `.ico3d` 的**。v124 加 18 個（回顧身體 `fist`／`hotface`／`tears`／`tummy`、想要什麼、我可以說、解決辦法卡；`tent` 從程式畫的換成圖）：這台 Mac 沒有 Pillow，`icon_cut.py` 跑不動，改用 `canvas_cut.py` 一格一格切——原圖先用 `sips -s format png` 轉 PNG（Gemini 給的是 TIFF），每格 `--key g --box x0,0,x1,1 --fit 128,128 --anchor center --pad 0.064 --erode 3 --minfrac 0.00008`，加 `--h 128`（橫的改 `--w 128`）；`--minfrac` 要調低，不然聲波、箭頭這種分開的小零件會被丟掉

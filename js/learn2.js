@@ -56,20 +56,16 @@ const HAND_STEPS={
   young:[['open','這是你的「手掌小腦袋」。跟著一起比比看！'],['thumb','大拇指收進手心：這裡住著感覺。'],['fold','四根手指蓋下來：這是「想一想」。'],['flip','情緒太大，蓋子打開了！很難停下來想。'],['fold','先呼吸、動一動，可以幫蓋子慢慢蓋回來。']],
   mid:[['open','這是你的「手掌小腦袋」。伸出手，跟著一起比比看！'],['thumb','大拇指收進手心：這裡住著感覺——開心、生氣、難過、害怕。'],['fold','四根手指蓋下來：這是「想一想」的地方。蓋子蓋好，就能好好想、好好說。'],['flip','情緒太大的時候，蓋子會掀開！很難停下來想。這不是你不好，是蓋子開了。'],['fold','先呼吸、動一動身體，可以幫蓋子慢慢蓋回來。蓋好了，我們再一起說。']]};
 HAND_STEPS.old=HAND_STEPS.mid.map((s,i)=>i===3?['flip','情緒太大時，蓋子會掀開：感覺衝上來，「想一想」暫時接不上。這時候說的話、做的事，常常不是你真正想要的。']:s);
-const handSvg=()=>`<svg class="handsvg" viewBox="0 0 120 150" aria-hidden="true">
-  <ellipse cx="60" cy="144" rx="32" ry="4" fill="#B98A4E" opacity=".14"/>
-  <rect x="40" y="104" width="40" height="38" rx="12" fill="#FFE2CB" stroke="#E9A985" stroke-width="1.6"/>
-  <rect x="28" y="58" width="64" height="56" rx="20" fill="#FFE2CB" stroke="#E9A985" stroke-width="1.6"/>
-  <ellipse cx="44" cy="70" rx="8" ry="3.4" fill="#fff" opacity=".5"/>
-  <g class="hthumb"><rect x="86" y="62" width="15" height="38" rx="7.5" fill="#F8B9AE" stroke="#E29486" stroke-width="1.6"/><path d="M90 74 q3.5 3 7 0" fill="none" stroke="#C9705F" stroke-width="1.6" stroke-linecap="round"/></g>
-  <g class="hfing">${[30,45,60,75].map((x,i)=>`<rect x="${x}" y="${[22,14,16,26][i]}" width="14" height="${[44,52,50,40][i]}" rx="7" fill="#A8DCC5" stroke="#74BFA2" stroke-width="1.6"/>`).join('')}
-    <path d="M37 30 v6 M52 22 v6 M67 24 v6 M82 34 v6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".55"/></g></svg>`;
+/* v136：手換成 3D 軟陶圖 img/calm/hand_{open,thumb,fold,flip}.webp（同倍率、手腕對齊切），四張疊在一起；
+   draw() 照舊換 .handstage 的 s-{動作}，css/learn2.css 決定哪張顯示、柔和淡入淡出 */
+const HAND_POSES=['open','thumb','fold','flip'];
+const handPics=()=>`<div class="handpics" aria-hidden="true">${HAND_POSES.map(k=>`<img class="hp-${k}" src="img/calm/hand_${k}.webp" width="184" height="230" alt="" draggable="false" decoding="async">`).join('')}</div>`;
 function showHand(){const old=$('.handov');if(old)old.remove();const steps=HAND_STEPS[S.age||'mid'];let i=0;
   const d=document.createElement('div');d.className='restov handov';
   /* v123：關閉改成右上角 ✕（跟「我可以說」、給大人抽屜一樣），標題列在卡片捲動時黏在上面；拿掉底部的「關閉」 */
   d.innerHTML=`<div class="card handcard"><div class="handhead"><p class="q" style="margin:0">✋ 手掌小腦袋</p><button class="xbtn" id="hClose" aria-label="關閉">✕</button></div>
-    <div class="handstage" id="hStage">${handSvg()}</div>
-    <div class="handkey"><span><i style="background:#F8B9AE"></i>大拇指＝感覺</span><span><i style="background:#A8DCC5"></i>四根手指＝想一想</span></div>
+    <div class="handstage" id="hStage">${handPics()}</div>
+    <div class="handkey"><span><i style="background:var(--t-coral)"></i>大拇指＝感覺</span><span><i style="background:var(--t-mint-d)"></i>四根手指＝想一想</span></div>
     <p class="handtx" id="hTx"></p><div class="dots" id="hDots"></div>
     <div class="row"><button class="btn ghost small" id="hPrev">上一步</button><button class="speak" id="hSay">🔊</button><button class="btn small" id="hNext">下一步</button></div>
     <details class="adultbox" style="text-align:left"><summary>👀 給大人</summary>
