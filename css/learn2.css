@@ -12,15 +12,14 @@
   padding:0 48px;background:var(--t-card);box-shadow:0 calc(-1 * var(--t-sp-6)) 0 var(--t-card)}
 .handhead .xbtn{position:absolute;right:0;top:50%;transform:translateY(-50%)}
 .handstage{display:flex;justify-content:center;margin:6px 0 2px}
-.handsvg{width:190px;height:230px;overflow:visible}
-.handsvg .hfing{transform-box:view-box;transform-origin:50% 41.33%;transition:transform .9s var(--boing,ease)}
-.handsvg .hthumb{transform-box:view-box;transform-origin:77.5% 65.33%;transform:rotate(22deg);transition:transform .8s var(--boing,ease)}
-.handstage.s-thumb .hthumb,.handstage.s-fold .hthumb,.handstage.s-flip .hthumb{transform:rotate(-82deg)}
-.handstage.s-fold .hfing{transform:scaleY(-.5)}
+/* v136：3D 軟陶手四張疊放（手腕對齊），現在的動作那張在上面淡入；上一張晚一點才淡掉，手掌不會變透明 */
+.handpics{position:relative;width:184px;height:230px}
+.handpics img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .45s var(--t-soften) .3s}
+.handstage.s-open .hp-open,.handstage.s-thumb .hp-thumb,.handstage.s-fold .hp-fold,.handstage.s-flip .hp-flip{opacity:1;z-index:1;transition:opacity .45s var(--t-soften)}
 .handkey{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:.85rem;color:var(--soft)}
 .handkey i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 .handtx{font-size:var(--t-fs-l);line-height:1.7;min-height:3.4em;margin:10px 4px 4px}
-@media (prefers-reduced-motion:reduce){.handsvg .hfing,.handsvg .hthumb{transition:none}}
+@media (prefers-reduced-motion:reduce){.handcard .handstage .handpics img{transition:none}}
 
 .helpbox{text-align:left;margin-top:12px}
 .helpbox ul{margin:6px 0 8px;padding-left:20px;line-height:1.7}
