@@ -285,6 +285,9 @@ button:focus:not(:focus-visible){outline:none}
    top:-14px 抵掉 .drawer 上方 14px 留白，黏住時貼齊抽屜頂端，上面不會露出捲過去的字；
    上下各留 8px，用負的 margin 抵掉，沒捲動時位置跟原本一樣 */
 .drawer-head{position:sticky;top:-14px;z-index:3;background:var(--t-card);padding:var(--t-sp-2) 0;margin:calc(-1 * var(--t-sp-2)) 0}
+/* v123：彈窗的 ✕ 關閉統一長這樣（照「我可以說」的 .cs-x）：給大人抽屜、手掌小腦袋都放右上角 */
+.xbtn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:none;border-radius:var(--t-r-round);
+  background:var(--t-paper);color:var(--t-ink-soft);font:inherit;font-size:var(--t-fs-l);line-height:1;cursor:pointer}
 .say{background:var(--mint-l);border-radius:18px;padding:12px 14px}
 .avoid{background:var(--coral-l);border-radius:var(--t-r-m);padding:12px 14px}
 .timer{background:var(--butter-l);border-radius:22px;padding:14px 16px}

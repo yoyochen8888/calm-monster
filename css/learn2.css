@@ -6,6 +6,11 @@
 .icenote{display:block;color:var(--soft);font-size:var(--t-fs-xs);margin-top:4px}
 
 .handov .handcard{max-width:440px;width:calc(100% - 32px);text-align:center;max-height:92vh;overflow:auto}
+/* v123：標題列＋右上角 ✕。卡片在矮螢幕會捲動，標題列黏在卡片上方留白的下緣，✕ 隨時按得到；
+   上面那段留白（手機、iPad 不一樣）用同色陰影補滿，捲過去的字不會從上面露出來；左右各留 ✕ 的寬度，標題維持置中 */
+.handhead{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:center;min-height:44px;
+  padding:0 48px;background:var(--t-card);box-shadow:0 calc(-1 * var(--t-sp-6)) 0 var(--t-card)}
+.handhead .xbtn{position:absolute;right:0;top:50%;transform:translateY(-50%)}
 .handstage{display:flex;justify-content:center;margin:6px 0 2px}
 .handsvg{width:190px;height:230px;overflow:visible}
 .handsvg .hfing{transform-box:view-box;transform-origin:50% 41.33%;transition:transform .9s var(--boing,ease)}

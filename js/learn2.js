@@ -66,7 +66,8 @@ const handSvg=()=>`<svg class="handsvg" viewBox="0 0 120 150" aria-hidden="true"
     <path d="M37 30 v6 M52 22 v6 M67 24 v6 M82 34 v6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".55"/></g></svg>`;
 function showHand(){const old=$('.handov');if(old)old.remove();const steps=HAND_STEPS[S.age||'mid'];let i=0;
   const d=document.createElement('div');d.className='restov handov';
-  d.innerHTML=`<div class="card handcard"><p class="q" style="margin:0">✋ 手掌小腦袋</p>
+  /* v123：關閉改成右上角 ✕（跟「我可以說」、給大人抽屜一樣），標題列在卡片捲動時黏在上面；拿掉底部的「關閉」 */
+  d.innerHTML=`<div class="card handcard"><div class="handhead"><p class="q" style="margin:0">✋ 手掌小腦袋</p><button class="xbtn" id="hClose" aria-label="關閉">✕</button></div>
     <div class="handstage" id="hStage">${handSvg()}</div>
     <div class="handkey"><span><i style="background:#F8B9AE"></i>大拇指＝感覺</span><span><i style="background:#A8DCC5"></i>四根手指＝想一想</span></div>
     <p class="handtx" id="hTx"></p><div class="dots" id="hDots"></div>
@@ -74,8 +75,7 @@ function showHand(){const old=$('.handov');if(old)old.remove();const steps=HAND_
     <details class="adultbox" style="text-align:left"><summary>👀 給大人</summary>
       <p>這是 Daniel Siegel「手掌大腦」的<b>簡化比喻</b>，不是真的大腦構造。用來和孩子建立共同語言：「蓋子打開了」。</p>
       <p>孩子掀蓋的時候，先陪冷靜、不講道理；蓋回來了再談。這頁請在平靜的時候一起看，不要在情緒當下解釋。</p>
-      <p>大人也會掀蓋。可以跟孩子說：「我剛剛蓋子也打開了，我先呼吸一下。」</p></details>
-    <div class="row"><button class="btn ghost small" id="hClose">關閉</button></div></div>`;
+      <p>大人也會掀蓋。可以跟孩子說：「我剛剛蓋子也打開了，我先呼吸一下。」</p></details></div>`;
   document.body.appendChild(d);
   const draw=()=>{const [st,tx]=steps[i];$('#hStage').className='handstage s-'+st;$('#hTx').textContent=tx;
     $('#hDots').innerHTML=steps.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('');
