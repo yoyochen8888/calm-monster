@@ -281,6 +281,10 @@ button:focus:not(:focus-visible){outline:none}
 .drawer h3,.adult h4,.intro h4{color:var(--accent)}
 .drawer h3{font-size:var(--t-fs-m);margin:22px 0 6px}
 .drawer p,.drawer li{max-width:40em}
+/* v119：往下看時，標題和「關閉」停在抽屜最上面，看完不用捲回去才能關。拿掉這段就回到 v118
+   top:-14px 抵掉 .drawer 上方 14px 留白，黏住時貼齊抽屜頂端，上面不會露出捲過去的字；
+   上下各留 8px，用負的 margin 抵掉，沒捲動時位置跟原本一樣 */
+.drawer-head{position:sticky;top:-14px;z-index:3;background:var(--t-card);padding:var(--t-sp-2) 0;margin:calc(-1 * var(--t-sp-2)) 0}
 .say{background:var(--mint-l);border-radius:18px;padding:12px 14px}
 .avoid{background:var(--coral-l);border-radius:var(--t-r-m);padding:12px 14px}
 .timer{background:var(--butter-l);border-radius:22px;padding:14px 16px}
