@@ -1,6 +1,7 @@
 /* v79：3D 黏土圖示（使用者用 Gemini 生成 60 個，Claude 用 tools/icon_cut.py 去背，存在 img/ico/）
    做法：包住 clayIcon()——有 3D 圖就用圖，沒有就用原本程式畫的（少一張也不會壞）
-   例外：冷靜流程大圖裡會動的（營火的火焰）維持原本的動畫版；烏龜縮頭（v111）、推牆（v112）改由 calm3d.js 換成軟陶圖
+   例外：冷靜流程大圖裡會動的（烏龜縮頭、推牆、營火）不用這裡的圖：v111–v113 起由 calm3d.js 換成冷靜流程專用的軟陶圖；
+   ICO3D_ANIM 留著，拿掉 calm3d.js 時會回到程式畫的動畫版
    也把底部導覽、上方按鈕、回家園、🆘 換成 3D 圖示
    載入在 icons2.js 後面 */
 const ICO3D=new Set([/* v86 安靜觀察小動物與其他 */'squirrel','hedgehog','deer','owl','frog','duck','otter','crab','hermit','octopus','dolphin','whale','moon','sparkle','paw','mushroom','home','calm','games','shop','dex','star','adult','sos','speak','talk','print','back',
