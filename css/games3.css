@@ -25,3 +25,22 @@
 .wscene{border-radius:var(--t-r-l);box-shadow:inset 0 2px 0 var(--t-rim),0 var(--t-thick) 0 var(--t-line-2)}
 .crit .ico3d{width:58px;height:58px;filter:drop-shadow(0 4px 4px var(--t-drop))}
 .alb .big .ico3d{width:52px;height:52px}
+
+/* ---------- v131 顏色泡泡：3D 軟陶泡泡＋輕輕左右搖＋戳破時有光澤的小水珠（js/games3.js 補 data-k） ----------
+   泡泡本身（.bub）照舊往上飄、點錯會搖頭；圖放在 ::before，自己左右搖（2.6 秒來回，每顆起點不同）
+   戳破的小點（games2.js 的 .bpop b）改成半透明、有亮點的小水珠，飄得再遠一點 */
+#cbPond .bub[data-k]{background:none;border:0;box-shadow:none;opacity:1}
+#cbPond .bub[data-k]::before{
+  content:'';position:absolute;inset:-3%;background:center/contain no-repeat;
+  filter:drop-shadow(0 8px 6px color-mix(in srgb,var(--t-sky-d) 55%,transparent));
+  animation:b3sway 2.6s ease-in-out var(--sw,0s) infinite alternate}
+#cbPond .bub[data-k=angry]::before{background-image:url(../img/game/bub_angry.webp)}
+#cbPond .bub[data-k=sad]::before{background-image:url(../img/game/bub_sad.webp)}
+#cbPond .bub[data-k=defiant]::before{background-image:url(../img/game/bub_defiant.webp)}
+#cbPond .bub[data-k=stuck]::before{background-image:url(../img/game/bub_stuck.webp)}
+#cbPond .bub[data-k=scared]::before{background-image:url(../img/game/bub_scared.webp)}
+@keyframes b3sway{from{translate:-5px 0;rotate:-4deg}to{translate:5px 0;rotate:4deg}}
+#cbPond .bpop b{width:12px;height:12px;left:-6px;top:-6px;opacity:.9;
+  background:radial-gradient(circle at 34% 30%,var(--t-rim) 0 22%,transparent 40%),color-mix(in srgb,var(--bc) 65%,var(--t-paper));
+  box-shadow:0 1px 3px var(--t-drop)}
+@media (prefers-reduced-motion:reduce){#cbPond .bub[data-k]::before{animation:none}}
