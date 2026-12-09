@@ -4,7 +4,7 @@
    - 程式（CODE：html、js、css）放 calm-monster-code-版本，每版整包重抓；抓不齊就不換版，舊版照常用。
      平常先用存好的（整版一致）；新版在背景裝好後，頁面回到家園時自動重新整理換版（js/backup.js）
    - 圖（MEDIA：檔名＋內容指紋）放 calm-monster-media，跨版本沿用，只抓新的或內容變了的圖 */
-const VERSION='v124';
+const VERSION='v125';
 const CODE=[
   './',
   'index.html',
@@ -202,6 +202,7 @@ const MEDIA={
   'img/ico/bandage.webp':'c1052934',
   'img/ico/bubbles.webp':'e17779a3',
   'img/ico/butterfly.webp':'ddc61a4c',
+  'img/ico/calendar.webp':'f5253585',
   'img/ico/calm.webp':'3c0bae05',
   'img/ico/campfire.webp':'751e90d5',
   'img/ico/cards.webp':'6da70479',
@@ -210,6 +211,7 @@ const MEDIA={
   'img/ico/clock.webp':'478fb94a',
   'img/ico/cloud.webp':'5873dca1',
   'img/ico/cookie.webp':'46a494e3',
+  'img/ico/cover.webp':'7c396ced',
   'img/ico/crab.webp':'105f64bc',
   'img/ico/cup.webp':'f93ef949',
   'img/ico/deer.webp':'5b209fa5',
@@ -229,6 +231,7 @@ const MEDIA={
   'img/ico/hands.webp':'441bbcca',
   'img/ico/handshake.webp':'87b331c5',
   'img/ico/heart.webp':'f6571f95',
+  'img/ico/heartbeat.webp':'d1cd038a',
   'img/ico/hedgehog.webp':'6fb339ec',
   'img/ico/hermit.webp':'de3f3714',
   'img/ico/home.webp':'0f40bce8',
@@ -249,6 +252,8 @@ const MEDIA={
   'img/ico/meet.webp':'76f0fc58',
   'img/ico/moon.webp':'adfb2cc2',
   'img/ico/mushroom.webp':'ae82f29e',
+  'img/ico/mute.webp':'1ada5e6a',
+  'img/ico/notebook.webp':'e0543fd8',
   'img/ico/octopus.webp':'e446258a',
   'img/ico/otter.webp':'abd42324',
   'img/ico/owl.webp':'9f4abb49',
@@ -287,6 +292,7 @@ const MEDIA={
   'img/ico/turtlewalk.webp':'41d885f0',
   'img/ico/volcano.webp':'af0ca585',
   'img/ico/wallpush.webp':'10f42269',
+  'img/ico/wand.webp':'0ef31a62',
   'img/ico/wave.webp':'80e05d1e',
   'img/ico/whale.webp':'7bfd95f9',
   'img/ico/wind.webp':'70bfba65',
