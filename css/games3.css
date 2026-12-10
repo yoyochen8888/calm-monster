@@ -26,6 +26,21 @@
 .crit .ico3d{width:58px;height:58px;filter:drop-shadow(0 4px 4px var(--t-drop))}
 .alb .big .ico3d{width:52px;height:52px}
 
+/* ---------- v144 安靜觀察：前景遮罩（js/games3.js 放 .wfg＋兩半 .fl／.fr） ----------
+   左右兩半各自貼齊下角，高度是場景的 80%（前景圖下面約 38% 才有東西）：手機場景接近正方形也不會裁掉兩側，iPad 中間留空
+   兩半靠中間那側淡出（遮罩只看透明度），森林的地面在中間接起來才不會有一條切線
+   疊在小動物前面、取景框／呼吸圈／閃光後面；不擋點擊。小動物出現時從下面 18px 慢慢滑上來，離開時滑回去（減少動態沒有 .peek，不滑） */
+.wscene .crit{z-index:1;transition:opacity 1.4s ease,transform .5s ease,translate 1.4s ease}
+.wscene .crit.peek:not(.on){translate:0 18px}
+.wscene .wfg{position:absolute;inset:0;z-index:2;pointer-events:none}
+.wscene .wbreath,.wscene .vf,.wscene .flash{z-index:3}
+.wfg i{position:absolute;bottom:0;height:80%;aspect-ratio:550/619;max-width:50%;background:no-repeat 0 100%/auto 100%}
+.wfg .fl{left:0;-webkit-mask-image:linear-gradient(to right,var(--t-ink) 85%,transparent);mask-image:linear-gradient(to right,var(--t-ink) 85%,transparent)}
+.wfg .fr{right:0;background-position:100% 100%;-webkit-mask-image:linear-gradient(to left,var(--t-ink) 85%,transparent);mask-image:linear-gradient(to left,var(--t-ink) 85%,transparent)}
+.wfg[data-s=forest] i{background-image:url(../img/scene/watch_fg_forest.webp)}
+.wfg[data-s=pond] i{background-image:url(../img/scene/watch_fg_pond.webp)}
+.wfg[data-s=sea] i{background-image:url(../img/scene/watch_fg_sea.webp)}
+
 /* ---------- v131 顏色泡泡：3D 軟陶泡泡＋輕輕左右搖＋戳破時有光澤的小水珠（js/games3.js 補 data-k） ----------
    泡泡本身（.bub）照舊往上飄、點錯會搖頭；圖放在 ::before，自己左右搖（2.6 秒來回，每顆起點不同）
    戳破的小點（games2.js 的 .bpop b）改成半透明、有亮點的小水珠，飄得再遠一點 */
