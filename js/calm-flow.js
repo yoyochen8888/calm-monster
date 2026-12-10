@@ -110,7 +110,7 @@ function renderAct(){
   const e=EMO[S.emo];
   /* 4–5 級（v26）：只給身體的方法，選項少、不用想 */
   const big=!S.sos&&!S.practice&&S.lv>=4;
-  const list=S.sos?['breathe','butterfly','squeeze']:S.practice?['breathe','dragon','push','turtle','snail','light','bubbles','squeeze','senses','butterfly','fish','rain','kind']:big?((typeof BODY_EMO!=='undefined'&&BODY_EMO[S.emo])||famOf(S.emo).body).slice():e.acts.slice();
+  const list=S.sos?(typeof sosActs==='function'?sosActs():['breathe','butterfly','squeeze']):S.practice?['breathe','dragon','push','turtle','snail','light','bubbles','squeeze','senses','butterfly','fish','rain','kind']:big?((typeof BODY_EMO!=='undefined'&&BODY_EMO[S.emo])||famOf(S.emo).body).slice():e.acts.slice();
   /* v58：烏龜法給 3–8 歲，9–12 歲不顯示 */
   if(S.age==='old'&&list.includes('turtle')&&!(S.practice&&S.act==='turtle'))list.splice(list.indexOf('turtle'),1);
   if(!S.act||!list.includes(S.act))S.act=list[0];

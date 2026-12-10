@@ -34,7 +34,7 @@
 6. 一版只做一件事（使用者偏好一版一版做）。
 
 ## 載入順序（v111）
-程式：data → family → art → icons → core → calm-flow → home → records → games → corners → corners2 → parent → ambient → intro → wish → review → joy → joy2 → clues → adult2 → emo4 → emo8 → emo12 → emo14 → flow2 → co2 → flow3 → solve → games2 → icons2 → ico3d → emo3d → games3 → learn2 → review3 → yard → season → yard2 → yard3 → garden3 → crit3d → garden5 → garden4 → print → cansay → words → mediate → weekneed → gamend → motion → sos2 → calm3d → backup → main
+程式：data → family → art → icons → core → calm-flow → home → records → games → corners → corners2 → parent → ambient → intro → wish → review → joy → joy2 → clues → adult2 → emo4 → emo8 → emo12 → emo14 → flow2 → co2 → flow3 → solve → games2 → icons2 → ico3d → emo3d → games3 → learn2 → review3 → yard → season → yard2 → yard3 → garden3 → crit3d → garden5 → garden4 → print → cansay → words → mediate → weekneed → gamend → motion → sos2 → sos3 → calm3d → backup → main
 樣式：tokens → style → clay → corners2 → games2 → games3 → adult2 → flow2 → co2 → flow3 → solve → learn2 → review3 → season → print → cansay → words → mediate → gamend → motion → sos2 → ico3d → yard2 → yard3 → garden3 → crit3d → garden4 → calm3d → phone（phone 永遠最後）
 
 - 後面的檔案用「覆蓋或包住前面的函式」的方式加功能（例如 `const _old=renderX; renderX=function(){...}`）。新功能優先開新檔，不大改舊檔，方便單獨拿掉。
@@ -66,6 +66,7 @@
 - `js/gamend.js`（v82）小遊戲共通結束卡：包住 `gameReward()`，記憶翻牌、烏龜兔子石頭、顏色泡泡、猜猜是誰玩完跳同一張卡（主角＋描述＋星星＋再玩一次／回遊戲區）；新遊戲加進 `GEND`
 - `js/sos2.js`、`css/sos2.css`（v91）「先穩住」（原 🆘 馬上冷靜）大人版：包住 `renderAct()`，S.sos 時在孩子畫面下方加「孩子還不要？」→ 全螢幕大人頁 `openSos2()`（安全、你先慢下來、只說一句 `SOS2_SAY`、依年齡陪 `SOS2_AGE`、先不要、再邀請、找專業）；第一次用說明 `store.sosSeen`；規格見 Project〈SOS大人版規格卡〉。**v94 起按 🆘 先開大人頁**（包住 `#sos` 的 onclick，`S.sos` 時 `openSos2()`），最下面固定「孩子可以了，一起呼吸」（`.sos2bar`），按了才到孩子畫面並唸；第一次用的說明拿掉。**v117 起孩子畫面的給大人條（`js/flow3.js` 的 `#sosAdult`）收成一行**：`<details class="adultbox sosadult">`「👀 給大人：先做這三件事」，放在「我好一點了」下面（`#actAdult` 前面，跟一般情緒的給大人卡同一個位置），「孩子還不要？大人看這裡 ›」（`#sos2Open`）接在收合卡外面一直看得到
 - `sos.html`、`sos.webmanifest`、`icons/sos-192.png`（v95）外出用的第二個主畫面圖示「先穩住」：設定檔起始網址 `./?sos`；`js/sos2.js` 最下面看到 `?sos` 就不跳新手說明、自動按 🆘 開大人頁；網址保留 `?sos`（背景被收掉重新載入還是大人頁），只有自動換版那次（`cmUpdated`）不跳；還沒選年齡就離開會先到選年齡。iOS 每個主畫面圖示的資料分開，這個圖示裡沒有年齡、主角、紀錄。`tools/sync_sw.py` 的 CODE 固定加這兩個檔
+- `js/sos3.js`（v140）先穩住常用 3 招：孩子畫面最多 3 個方法，第一招固定呼吸（大人頁「孩子可以了，一起呼吸」、語音都接呼吸），另外 1–2 招大人在「給大人」（`#openCo` 後面插入 `#sosPickChips`）從抱抱拍拍／擠檸檬／推牆壁／火龍呼吸選，存 `store.sosPick`（沒設或資料不對就用預設 `butterfly`、`squeeze`）；`js/calm-flow.js` 的 `renderAct()` 在 `S.sos` 時叫 `sosActs()`。主畫面「先穩住」圖示資料分開，沒在那裡設就是預設
 - `js/yard2.js`、`css/yard2.css`（v97）院子微生態：包住 `scene()`，花叢／灌木／蕨類依自己的位置固定地翻轉、0.86–1.14 倍、微調色調（`#y2f1–3` 濾鏡）、搖擺錯開；包住 `bindScene()`，白天才有季節葉子飄過（冬天有雪就不飄，最多 4 片）、有池塘時水面偶爾一圈波紋（點池塘旁草地也會）、鳥屋／長椅偶爾停一隻小鳥，主角走近就飛走。`RM`、晚上、布置模式、換到別的畫面都停；同時最多 6 個；不計分、不收集
 - `js/yard3.js`、`css/yard3.css`（v101）院子家具與碰頭：包住 `bindScene()`，晃來晃去要決定下一步前約 15% 改去長椅右邊（`Y3_BENCH`）休息 6–9 秒（`rest`＋閉眼一下）或池塘邊（用 `yFix`）看水 5–7 秒＋一圈波紋；那裡有人就不去。長椅有人時把 `Y2_PERCH[1]` 換成鳥屋（小鳥只停鳥屋），小鳥停長椅時角色不去。兩個角色走到 36 以內各跳一下、一個冒小泡泡（`Y3_BUB` 💛🎵✨💧 輪替，1.8 秒淡掉）＋笑，全院 12 秒一次、同一對要先分開。泡泡掛 `#y2fx` 算 `Y2_MAX`；`RM`、晚上、布置、離開家園都停
 - `js/garden3.js`、`css/garden3.css`（v98）菜園 2.5D 紙娃娃分層：覆寫 `gardenSvg()` 與院子 `yGardenCrops()`，底圖 `img/garden/bg.jpg`、沿用 `img/y_garden.webp`＋季節蘋果樹＋花叢、6 格木框依 `store.crop` 與成長階段貼 `img/garden/c_*.png`（種子／小芽／葉叢／紅蘿蔔／番茄／玉米），保留 `#soil` 濕土漸深、`data-leaf` 摸葉彈跳、`.pour` 下雨雲與 `#drops`
