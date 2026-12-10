@@ -13,7 +13,7 @@ const PRINT_HOW={
   push:'雙手推牆，用力 10 秒，再放鬆',
   dragon:'鼻子吸氣，嘴巴「呼——」慢慢吐',
   turtle:'想「停」，縮進殼裡深呼吸 3 次，再探出頭想辦法',
-  butterfly:'雙手交叉放胸前，左右輪流輕輕拍',
+  butterfly:'雙手抱自己，左拍、右拍，慢慢輪流',
   squeeze:'兩手握拳用力擠 4 秒，再放開',
   light:'紅燈停一停、黃燈深呼吸、綠燈想好再做',
   senses:'找找看：看得到、聽得到、摸得到的東西',
@@ -45,7 +45,7 @@ const prName=a=>PRINT_NAME[a]||ACT_NAME[a]||a;
 const prIco=(a,s)=>(PRINT_ICO[a]&&typeof clayIcon==='function'&&clayIcon(PRINT_ICO[a],s))||`<span class="pr-emo" style="font-size:${Math.round(s*.62)}px">${PRINT_EMOJI[a]||'⭐'}</span>`;
 const prMon=k=>HASART.has(k)?`<img src="img/${k}0.webp" alt="">`:monster(k,80,'',{grow:1,level:1});
 
-/* 預設勾選：先用工具箱裡對孩子有用的方法（不分怪獸），不夠再補呼吸、推牆、蝴蝶抱 */
+/* 預設勾選：先用工具箱裡對孩子有用的方法（不分怪獸），不夠再補呼吸、推牆、抱抱拍拍 */
 function printDefaults(){const id={};Object.keys(ACT_NAME).forEach(a=>id[ACT_NAME[a]]=a);const st={};
   (store.log||[]).filter(x=>x.lv2<x.lv0).forEach(x=>(x.acts||[]).forEach(n=>{const a=id[n];if(a&&PRINT_ACTS.includes(a))st[a]=(st[a]||0)+1}));
   const pick=Object.keys(st).sort((a,b)=>st[b]-st[a]).slice(0,3);

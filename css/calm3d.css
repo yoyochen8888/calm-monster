@@ -253,6 +253,28 @@
 #actArea #wr .b3tag{margin-left:calc(-1 * var(--t-sp-3) / 2)}
 @media (prefers-reduced-motion:reduce){#actArea .wing.on::before{rotate:none}}
 
+/* ---------- v139 抱抱拍拍（原蝴蝶抱）：亮起那邊的翅膀輕輕搧一下＋身體跟著節奏微微浮動 ----------
+   ① 搧翅：以「靠身體那一邊」為軸 rotateY 往前搧 24 度、微放大 1.03 再慢慢回來，1 秒、ease-in-out（不彈）；
+      每拍（1.1 秒）只有亮起那邊搧一次，下一拍換邊。柔光沿用 v110 的 .wing.on::before
+      翅膀圖貼在格子靠身體那一側（#wl 右邊、#wr 鏡像後左邊），所以兩邊都用「中心點移到格子右緣 → rotateY → 移回」，
+      #wr 外面再包 scaleX(-1)，鏡像後軸心就落在左緣（身體那側）
+   ② 身體：拍的時候（.wings 裡有 .on）上下浮動 3px，2.2 秒一輪＝左右各拍一次
+   ③ 減少動態：不搧、不浮，只留亮起的柔光
+   拿掉這一段就回到 v138 */
+#actArea .wing{perspective:600px}/* 翅膀圖是 .wing 的 ::before，透視要放在它的父層 */
+#actArea #wl.on::before{animation:c3flapL 1s ease-in-out}
+#actArea #wr.on::before{animation:c3flapR 1s ease-in-out}
+@keyframes c3flapL{
+  0%,100%{transform:translateX(50%) rotateY(0) scale(1) translateX(-50%)}
+  45%{transform:translateX(50%) rotateY(24deg) scale(1.03) translateX(-50%)}}
+@keyframes c3flapR{
+  0%,100%{transform:scaleX(-1) translateX(50%) rotateY(0) scale(1) translateX(-50%)}
+  45%{transform:scaleX(-1) translateX(50%) rotateY(24deg) scale(1.03) translateX(-50%)}}
+#actArea .wings:has(.wing.on)::after{animation:c3float 2.2s ease-in-out infinite}
+@keyframes c3float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){
+  #actArea #wl.on::before,#actArea #wr.on::before,#actArea .wings:has(.wing.on)::after{animation:none}}
+
 /* ---------- v129 擠檸檬：擠的時候冒淡黃水滴；擠完慢慢變成一杯檸檬水（js/calm3d.js 的 actSqueeze） ----------
    ① .lmwrap 跟原本的檸檬按鈕一樣 170 大，版面不動
    ② 水滴：從檸檬邊緣往外飄到進度環外面、慢慢淡掉（1.1 秒）
