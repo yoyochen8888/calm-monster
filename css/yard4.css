@@ -1,0 +1,12 @@
+/* yard4.css（v141）家園點兩下才進去：池塘、菜園上方的氣泡按鈕（js/yard4.js）
+   - 氣泡疊在 #scene 上，底部中間有個小尾巴指著東西；家園可以 Q 彈：出現時從 0.85 倍彈到 1 倍
+   - 減少動態時只淡入淡出 */
+#scene{position:relative}
+.y4bub{position:absolute;z-index:6;transform:translate(-50%,-100%) scale(.85);transform-origin:50% 100%;opacity:0;
+  transition:opacity .2s ease-out,transform .35s var(--t-boing)}
+.y4bub.on{opacity:1;transform:translate(-50%,-100%) scale(1)}
+.y4bub.off{opacity:0;transition:opacity .2s ease-out}
+.y4bub .btn{display:block}
+.y4bub::after{content:'';position:absolute;left:50%;bottom:calc(-1 * var(--t-sp-2));translate:-50% 0;
+  border:var(--t-sp-2) solid transparent;border-bottom:0;border-top-color:var(--t-mint-d)}
+@media (prefers-reduced-motion:reduce){.y4bub,.y4bub.on{transform:translate(-50%,-100%);transition:opacity .2s ease-out}}
