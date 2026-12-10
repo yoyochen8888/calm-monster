@@ -9,7 +9,7 @@
    整個拿掉就回到舊版
    ========================================================= */
 
-/* ---- 呼吸球（3–5 歲花／泡泡、6–8 歲氣球） ---- */
+/* ---- 呼吸球（6–8 歲氣球；3–5 歲和先穩住 v137 起是蒲公英，在下面 v137 段） ---- */
 #actArea .ball{
   background:
     radial-gradient(circle at 34% 28%,var(--t-rim) 0 10%,transparent 34%),
@@ -198,24 +198,34 @@
 @media (max-height:760px){#actArea .rainbox .drop{animation-name:c3rainS}}
 @media (prefers-reduced-motion:reduce){#actArea .rainbox .drop{animation:none;display:none}}
 
-/* ---------- v127 3–5 歲呼吸：外圈很淡的呼吸光環＋中間的花／泡泡（js/calm3d.js 的 actBreathe） ----------
-   ① 球只剩光環：很淡的怪獸色、半透明、邊緣柔光，沒有實心底、沒有立體陰影；照原本吸 3 秒變大、吐 5 秒變小
-   ② 花、泡泡不跟著光環放大：吸氣時花慢慢放大一點；吐氣時花淡出、泡泡淡入並慢慢往上飄開
-   ③ 冷靜流程不彈、不閃：只用淡入淡出和慢慢縮放 */
-#actArea .ball.b3halo{
+/* ---------- v137 吹蒲公英呼吸（3–5 歲、先穩住；js/calm3d.js 的 actBreathe／dlRun／dlSeeds，取代 v127 花／泡泡） ----------
+   ① 舞台一個主角：蒲公英站在舞台下方（高 --ph），頭的正後方一圈很淡的怪獸色光環（沿用 v127 光環的顏色）
+   ② 吸 3 秒 .dlin：光環放大到 1.6 倍、蒲公英 1.05 倍＋往左傾 3 度（以莖底為軸）；吐 5 秒 .dlout：光環收回、蒲公英往右 2 度
+   ③ 種子（.dlseed）由程式一顆一顆放進 .dlseeds（頭的中心點），用 Web Animations 飄；舞台 overflow:hidden，飄出框外就看不到
+   ④ 做完 .dldone：蒲公英後面一圈暖黃微光 2.4 秒慢慢亮起，停在那裡（不閃）
+   ⑤ 冷靜流程不彈、不閃：只用慢慢縮放和淡入淡出；減少動態時只剩淡入淡出 */
+#actArea .breath-box.dl{--ph:190px;--hy:calc(14px + var(--ph) * .69);display:block;overflow:hidden}
+@media (max-height:760px){#actArea .breath-box.dl{--ph:160px}}
+#actArea .dl>*{position:absolute;left:50%;pointer-events:none}
+#actArea .dlglow{z-index:0;width:calc(var(--ph) * 1.1);aspect-ratio:1;bottom:calc(var(--hy) - var(--ph) * .55);translate:-50% 0;border-radius:50%;
+  background:radial-gradient(circle,color-mix(in srgb,var(--t-butter) 70%,transparent) 0 28%,color-mix(in srgb,var(--t-butter) 30%,transparent) 50%,transparent 70%);
+  opacity:0;transition:opacity 2.4s ease-in-out}
+#actArea .dlhalo{z-index:1;width:calc(var(--ph) * .72);aspect-ratio:1;bottom:calc(var(--hy) - var(--ph) * .36);translate:-50% 0;border-radius:50%;
   background:radial-gradient(circle,color-mix(in srgb,var(--mc) 5%,transparent) 0 52%,color-mix(in srgb,var(--mc) 14%,transparent) 72%,color-mix(in srgb,var(--mc) 6%,transparent) 88%,transparent 100%);
-  box-shadow:0 0 0 1px color-mix(in srgb,var(--mc) 12%,transparent),0 0 28px color-mix(in srgb,var(--mc) 14%,transparent)}
-#actArea .b3y{position:relative}
-#actArea .b3pic{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
-#actArea .b3pic>*{grid-area:1/1}
-#actArea .b3flower{width:96px;height:96px;transition:transform 3s ease-in-out,opacity 1.2s ease-in-out}
-#actArea .b3bubs{opacity:0;transition:opacity 1.2s ease-in-out}
-#actArea .b3bubs img{display:block;width:92px;height:92px;transform:translateY(8px) scale(.92);transition:transform 5s ease-out}
-#actArea .b3in .b3flower{transform:scale(1.14)}
-#actArea .b3out .b3flower{opacity:0;transform:scale(1)}
-#actArea .b3out .b3bubs{opacity:1}
-#actArea .b3out .b3bubs img{transform:translateY(-26px) scale(1.08)}
-@media (prefers-reduced-motion:reduce){#actArea .b3flower,#actArea .b3bubs,#actArea .b3bubs img{transition-duration:.01s}}
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--mc) 12%,transparent),0 0 28px color-mix(in srgb,var(--mc) 14%,transparent);
+  opacity:.75;transition:transform 3s ease-in-out,opacity 3s ease-in-out}
+#actArea .dlplant{z-index:2;bottom:14px;height:var(--ph);width:auto;translate:-50% 0;transform-origin:50% 100%;
+  filter:drop-shadow(0 3px 5px color-mix(in srgb,var(--t-ink) 16%,transparent));transition:transform 3s ease-in-out}
+#actArea .dlseeds{z-index:3;bottom:var(--hy);width:0;height:0}
+#actArea .dlseed{position:absolute;width:auto;opacity:0;filter:drop-shadow(0 2px 3px color-mix(in srgb,var(--t-ink) 18%,transparent))}
+#actArea .dlin .dlhalo{transform:scale(1.6);opacity:1}
+#actArea .dlin .dlplant{transform:scale(1.05) rotate(-3deg)}
+#actArea .dlout .dlhalo,#actArea .dlout .dlplant{transition-duration:5s}
+#actArea .dlout .dlplant{transform:rotate(2deg)}
+#actArea .dldone .dlglow{opacity:1}
+@media (prefers-reduced-motion:reduce){
+  #actArea .dl .dlhalo,#actArea .dl .dlplant{transform:none}
+  #actArea .dlout .dlhalo{opacity:.45}}
 
 /* ---------- v128 蝴蝶抱：軟陶身體＋翅膀下的「左／右」徽章＋亮起那邊微傾 ----------
    ① 中間的扁平長條換成軟陶身體 img/calm/butterfly_body.webp，兩邊翅膀接在身體後面（身體疊在上面）
