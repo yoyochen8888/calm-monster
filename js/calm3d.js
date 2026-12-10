@@ -16,26 +16,68 @@ const CALM3D={tuck:['turtle_out','turtle_in'],wallpush:['wallpush'],campfire:['f
       f.map((n,i)=>`<img class="c3f c3f${i}" src="img/calm/${n}.webp" alt="" draggable="false" decoding="async">`).join('')}</span>`};
 })();
 
-/* v127 3–5 歲呼吸：不再把花包在實心球裡
-   - 球（#ball）只當外圈很淡的呼吸光環，照原本的程式吸氣變大、吐氣變小
-   - 花和泡泡另外疊在舞台正中間（.b3pic），不跟著光環放大：吸氣時花微微放大，吐氣時淡出換成泡泡、慢慢往上飄開
-   - ballRun() 原本用 ball.textContent='🌸'／'🫧' 換圖：這裡把這顆球的 textContent 改成「切換 .b3in／.b3out」，ballRun 不用改
-   - 6–8 歲氣球、9–12 歲方塊不動；拿掉這一段就回到 v126 */
+/* v137 吹蒲公英呼吸（取代 v127 的聞花／吹泡泡）：3–5 歲，和「先穩住」（S.sos，不分年齡）都用
+   - 舞台只有一個主角：軟陶蒲公英（img/calm/dandelion_full.webp），後面一圈很淡的怪獸色呼吸光環
+   - 吸氣 3 秒（.dlin）：光環慢慢變大、蒲公英微微變大、往左後一點點蓄氣
+   - 吐氣 5 秒（.dlout）：光環慢慢收回、蒲公英被風推向右邊一點，頭上飄出 6–8 顆種子（dandelion_seed.webp），
+     大小、角度都不同，轉著往右上方慢慢飄走、淡掉
+   - 做完 5 次（.dldone）：蒲公英後面慢慢亮起一圈暖黃微光（不閃），換結語、輕輕唸出來
+   - 減少動態時：光環、蒲公英不縮放不傾斜，只淡淡變亮變暗；種子不飛，停在頭的右上方淡入淡出
+   - 不叫原本的 actBreathe／ballRun；6–8 歲氣球、9–12 歲方塊（平常練習、選怪獸後的呼吸）照舊
+   - 拿掉這一段＋css/calm3d.css 的 v137 段，就回到原本程式畫的花／泡泡球（v127 之前） */
+const DL_SAY={
+  hint:'吸 3 秒、慢慢吹 5 秒，把蒲公英的種子吹飛，做 5 次',
+  speech:'我們來吹蒲公英。用鼻子慢慢吸一口氣，準備好——。再用嘴巴輕輕吹，呼——，把種子吹去旅行。',
+  in:'吸一口氣，準備吹蒲公英～',
+  out:'呼～～把蒲公英吹飛囉～',
+  done:'種子飛去旅行囉。感覺看看，身體有沒有慢下來？'};
 if(typeof actBreathe==='function'){
   const _breathe=actBreathe;
   actBreathe=function(){
-    _breathe.apply(this,arguments);
-    if(S.age!=='young')return;
-    const ball=document.getElementById('ball'),box=ball&&ball.parentElement;if(!box)return;
-    ball.classList.add('b3halo');ball.innerHTML='';
-    box.classList.add('b3y');
-    box.insertAdjacentHTML('beforeend',`<div class="b3pic" aria-hidden="true">
-      <img class="b3flower" src="img/ico/flower.webp" alt="" draggable="false" decoding="async">
-      <span class="b3bubs"><img src="img/ico/bubbles.webp" alt="" draggable="false" decoding="async"></span></div>`);
-    Object.defineProperty(ball,'textContent',{configurable:true,
-      get(){return ''},
-      set(v){const out=v==='🫧';box.classList.toggle('b3out',out);box.classList.toggle('b3in',!out)}});
+    if(!(S.age==='young'||S.sos))return _breathe.apply(this,arguments);
+    const e=EMO[S.emo],c=e?e.color:'var(--t-mint)';
+    actSpeech=DL_SAY.speech;$('#actHint').textContent=DL_SAY.hint;
+    $('#actArea').innerHTML=`<div class="breath-box dl" style="--mc:${c}" aria-hidden="true">
+        <i class="dlglow"></i><i class="dlhalo"></i>
+        <img class="dlplant" src="img/calm/dandelion_full.webp" alt="" draggable="false" decoding="async">
+        <span class="dlseeds"></span></div>
+      <div class="breath-word" id="bw">準備好了嗎？</div>
+      <div class="actslot"><div class="count" id="bc"></div><div class="row"><button class="btn" id="bStart">開始</button></div></div>`;
+    $('#bStart').onclick=()=>{$('#bStart').style.display='none';dlRun(0)};
   };
+}
+function dlRun(i){
+  const box=document.querySelector('#actArea .dl'),bw=$('#bw'),bc=$('#bc');if(!box||!bw)return;
+  const total=5,inT=3000,outT=5000;
+  if(i>=total){
+    box.classList.remove('dlin','dlout');box.classList.add('dldone');
+    bw.textContent=DL_SAY.done;bc.textContent='';chime();later(()=>speak(DL_SAY.done),1400);return}
+  bc.textContent=`第 ${i+1} / ${total} 次`;
+  box.classList.remove('dlout');box.classList.add('dlin');bw.textContent=DL_SAY.in;tone(392,.3,'sine',.08);
+  later(()=>{
+    box.classList.remove('dlin');box.classList.add('dlout');bw.textContent=DL_SAY.out;tone(294,.3,'sine',.08);dlSeeds(box);
+    later(()=>dlRun(i+1),outT+400)},inT);
+}
+/* 吐氣時從蒲公英頭的右上半邊飄出 6–8 顆種子；每顆飄完就拿掉，同時最多 8 顆 */
+function dlSeeds(box){
+  const L=box.querySelector('.dlseeds'),P=box.querySelector('.dlplant');if(!L||!P)return;
+  const rm=typeof RM!=='undefined'&&RM,R=P.offsetHeight*.3,n=6+Math.floor(Math.random()*3);
+  for(let k=0;k<n;k++){
+    const a=(-100+100*(k+Math.random()*.8)/n)*Math.PI/180,r=R*(.7+Math.random()*.25);
+    const x=Math.cos(a)*r,y=Math.sin(a)*r,h=26+Math.round(Math.random()*18),r0=Math.round(-20+Math.random()*40);
+    const s=document.createElement('img');s.className='dlseed';s.src='img/calm/dandelion_seed.webp';s.alt='';s.draggable=false;
+    s.style.cssText=`height:${h}px;left:${(x-h*.365).toFixed(1)}px;top:${(y-h/2).toFixed(1)}px`;
+    L.appendChild(s);
+    const dx=70+Math.random()*90,dy=-(40+Math.random()*80),r1=r0+40+Math.random()*90;
+    /* 減少動態：種子停在頭外面一點（不然白色種子疊在白色頭上看不到），只淡入淡出 */
+    const still=`translate(${(dx*.5).toFixed(1)}px,${(dy*.5).toFixed(1)}px) rotate(${r0}deg)`;
+    const kf=rm?[{opacity:0,transform:still},{opacity:.9,offset:.3},{opacity:.9,offset:.65},{opacity:0,transform:still}]
+      :[{opacity:0,transform:`translate(0,0) rotate(${r0}deg) scale(.85)`},{opacity:.95,offset:.15},
+        {opacity:.9,transform:`translate(${(dx*.5).toFixed(1)}px,${(dy*.35).toFixed(1)}px) rotate(${((r0+r1)/2).toFixed(1)}deg) scale(1)`,offset:.55},
+        {opacity:0,transform:`translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px) rotate(${r1.toFixed(1)}deg) scale(1)`}];
+    const an=s.animate(kf,{duration:rm?3000:3600+Math.random()*900,delay:k*150+Math.random()*150,easing:rm?'ease-in-out':'cubic-bezier(.3,.5,.4,1)',fill:'both'});
+    an.onfinish=()=>s.remove();
+  }
 }
 
 /* v128 蝴蝶抱：「左／右」從翅膀上移到翅膀下面，變成小圓角徽章（.b3tag）
