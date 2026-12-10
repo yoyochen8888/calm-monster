@@ -243,8 +243,8 @@ function actSenses(){
 }
 
 function actButterfly(){
-  actSpeech='蝴蝶抱。兩手交叉放在胸前，像蝴蝶的翅膀。左邊拍一下，右邊拍一下，慢慢地，跟著亮起來的翅膀拍。';
-  $('#actHint').textContent='雙手交叉放胸前，跟著亮起來的翅膀，左右輪流輕輕拍';
+  actSpeech='抱抱拍拍。雙手抱抱自己，跟著亮起來的翅膀，左邊拍一下，右邊拍一下，慢慢地拍。';
+  $('#actHint').textContent='雙手抱自己，跟著翅膀左拍、右拍';
   $('#actArea').innerHTML=`<div class="wings"><div class="wing" id="wl">左</div><div class="wing" id="wr">右</div></div>
     <div class="breath-word" id="bw">一邊拍，一邊慢慢呼吸</div>
     <div class="actslot"><div class="count" id="bc"></div><div class="row"><button class="btn" id="bStart">開始拍拍</button></div></div>`;
