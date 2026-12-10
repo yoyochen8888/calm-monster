@@ -68,7 +68,7 @@ function renderRoutine(){
     const tk=()=>{const left=Math.max(0,Math.round((S.rEnd-Date.now())/1000));$('#rTimer').textContent=left?`⏱ ${fmt(left)}`:'⏰ 時間到，可以進下一步了';if(left===0&&!S.rRang){S.rRang=true;chime()}if(left>0)later(tk,1000)};tk()};
   const bindNext=()=>{$('#rNext').onclick=()=>{S.rStage=st+1;S.rEnd=0;S.rRang=false;stopAct();renderRoutine();window.scrollTo({top:0})}};
   if(st===0){B.innerHTML=`<div class="intro"><p>每天固定一個時間，例如晚餐後，跟大人一起玩 10 分鐘：</p>
-    <p>1️⃣ <b>熱身 2 分鐘</b>：音樂定格或紅綠燈，先動一動<br>2️⃣ <b>專注 4 分鐘</b>：記憶翻牌、烏龜兔子、顏色泡泡<br>3️⃣ <b>情緒 3 分鐘</b>：抽怪獸卡、說一件今天的事、吹泡泡呼吸<br>4️⃣ <b>收尾 1 分鐘</b>：說一件「今天我做到的事」</p>
+    <p>1️⃣ <b>熱身 2 分鐘</b>：音樂定格或紅綠燈，先動一動<br>2️⃣ <b>專注 4 分鐘</b>：記憶翻牌、烏龜兔子、顏色泡泡<br>3️⃣ <b>情緒 3 分鐘</b>：抽怪獸卡、說一件今天的事、吹蒲公英呼吸<br>4️⃣ <b>收尾 1 分鐘</b>：說一件「今天我做到的事」</p>
     <p class="hint" style="text-align:left">${ageTime()}時間只是參考，孩子玩得開心比準時重要。</p></div>`+next('開始！');bindNext();return}
   if(st===1){timer();B.innerHTML=`<p class="hint">一起動一動！選一個玩：</p><div class="gdetail"><b>🎵 音樂定格</b>：音樂播放就跳舞，一停就變雕像<div id="rFz"></div></div>
     <div class="gdetail"><b>🚦 紅綠燈</b>：大人喊「綠燈」走，「紅燈」定住，「黃燈」慢慢走</div>`+next();freezeMusic($('#rFz'));bindNext();return}
@@ -78,14 +78,16 @@ function renderRoutine(){
     <div class="gdetail" id="rLRd" style="display:none">兩手各拿一樣東西，聽大人說：「襪子舉起來、牙刷放下來」。</div>`+next();
     $('#rMem').onclick=()=>go(19);$('#rTR').onclick=()=>go(20);$('#rCB').onclick=()=>go(21);$('#rLR').onclick=()=>$('#rLRd').style.display='';bindNext();return}
   if(st===3){timer();B.innerHTML=`<p class="hint">① 抽一張怪獸卡，說一件今天的事</p><div id="rFace"></div>
-    <p class="hint" style="margin-top:14px">② 吹泡泡呼吸 3 次：吸 3 秒，慢慢吐 5 秒</p>
-    <div class="breath-box" style="height:200px"><div class="ball" id="rBall" style="--mc:#8FC9C0">🫧</div></div><div class="breath-word" id="rBw"></div>
+    <p class="hint" style="margin-top:14px">② 吹蒲公英呼吸 3 次：吸 3 秒，慢慢吹 5 秒</p>
+    <div class="breath-box dl" id="rDl" style="height:200px;--ph:140px;--mc:#8FC9C0" aria-hidden="true"><i class="dlglow"></i><i class="dlhalo"></i>
+      <img class="dlplant" src="img/calm/dandelion_full.webp" alt="" draggable="false" decoding="async"><span class="dlseeds"></span></div><div class="breath-word" id="rBw"></div>
     <div class="row"><button class="btn small" id="rBreath">開始呼吸</button></div>`+next();
     faceCard($('#rFace'));
-    $('#rBreath').onclick=()=>{$('#rBreath').style.display='none';let i=0;const ball=$('#rBall');
-      const go1=()=>{if(i>=3){$('#rBw').textContent='做完了。感覺看看，身體變平靜了嗎？';chime();ball.style.transform='scale(1)';return}
-        ball.style.transitionDuration='3000ms';ball.style.transform='scale(1.8)';$('#rBw').textContent=`第 ${i+1} 次：吸～`;
-        later(()=>{ball.style.transitionDuration='5000ms';ball.style.transform='scale(1)';$('#rBw').textContent=`第 ${i+1} 次：慢慢吹泡泡～`;i++;later(go1,5300)},3000)};go1()};
+    /* v138 吹蒲公英（跟冷靜流程 v137 同一套：樣式在 css/calm3d.css 的 v137 段，飄種子用 js/calm3d.js 的 dlSeeds） */
+    $('#rBreath').onclick=()=>{$('#rBreath').style.display='none';let i=0;const box=$('#rDl');
+      const go1=()=>{if(i>=3){box.classList.remove('dlin','dlout');box.classList.add('dldone');$('#rBw').textContent='做完了。感覺看看，身體變平靜了嗎？';chime();return}
+        box.classList.remove('dlout');box.classList.add('dlin');$('#rBw').textContent=`第 ${i+1} 次：吸一口氣～`;
+        later(()=>{box.classList.remove('dlin');box.classList.add('dlout');if(typeof dlSeeds==='function')dlSeeds(box);$('#rBw').textContent=`第 ${i+1} 次：呼～把蒲公英吹飛～`;i++;later(go1,5300)},3000)};go1()};
     bindNext();return}
   if(st===4){timer();B.innerHTML=`<p class="q" style="font-size:1.2rem">今天我做到的一件事</p><div class="chips" id="rWins"></div>
     <input id="rWinIn" class="namein" style="margin-top:10px;width:260px" maxlength="20" placeholder="或自己寫">
